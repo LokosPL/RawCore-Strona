@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c1216">
+  <title>Panel administracyjny — RawCraft</title>
+  <link rel="icon" href="/assets/favicon-96-v1.png" type="image/png">
+  <link rel="stylesheet" href="/admin.css?v=guest-orders-3">
+  <link rel="stylesheet" href="/aktualnosci.css?v=forum-2">
+  <script src="/news-view.js?v=forum-2" defer></script>
+  <script src="/admin-tools.js?v=compact-4" defer></script>
+  <script src="/admin.js?v=guest-orders-5" defer></script>
+</head>
+<body>
+  <div class="admin-backdrop" aria-hidden="true"></div>
+  <a class="skip" href="#workspace">Przejdź do zawartości</a>
+  <header class="admin-header">
+    <a href="/" class="brand" aria-label="RawCraft — strona główna"><img src="/assets/rawcraft-castle-small-v2.webp" width="64" height="64" alt="RawCraft"></a>
+    <div class="header-right"><a href="/" target="_blank" rel="noopener" class="link-out">Otwórz stronę <span aria-hidden="true">↗</span></a><div id="identity" class="identity">Weryfikowanie konta…</div></div>
+  </header>
+  <div id="access-state" class="access-state" role="status"><span class="loader" aria-hidden="true"></span><h1>Sprawdzamy Twoje uprawnienia</h1><p>Potwierdzamy aktualną rangę na serwerze Minecraft.</p></div>
+  <div class="admin-layout" id="panel" hidden>
+    <aside class="sidebar">
+      <p class="nav-caption">ZARZĄDZANIE</p>
+      <nav aria-label="Panel administracyjny">
+        <button data-tab="overview" class="nav-button active" aria-current="page"><span data-icon="grid"></span>Przegląd</button>
+        <button data-tab="news" class="nav-button"><span data-icon="news"></span>Aktualności</button>
+        <button data-tab="media" class="nav-button"><span data-icon="grid"></span>Biblioteka grafik</button>
+        <button data-tab="diagnostics" class="nav-button"><span data-icon="shield"></span>Diagnostyka integracji</button>
+        <button data-tab="faq" class="nav-button"><span data-icon="help"></span>Pytania i odpowiedzi</button>
+        <button data-tab="comments" class="nav-button"><span data-icon="news"></span>Komentarze</button>
+        <button data-tab="orders" class="nav-button"><span data-icon="receipt"></span>Płatności</button>
+        <button data-tab="audit" class="nav-button"><span data-icon="clock"></span>Historia działań</button>
+      </nav>
+      <div class="sidebar-note"><span data-icon="shield"></span><strong>Połączone z Minecraftem</strong></div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <div class="page-heading"><div><p class="eyebrow">TWÓJ SERWER, TWOJA SPOŁECZNOŚĆ</p><h1 id="view-title">Przegląd</h1></div><button id="refresh" class="button secondary small"><span data-icon="refresh"></span>Odśwież</button></div>
+      <div id="view"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"><button id="close-dialog" class="icon-button close-dialog" aria-label="Zamknij">×</button><div id="dialog-body"></div></dialog>
+</body>
+</html>

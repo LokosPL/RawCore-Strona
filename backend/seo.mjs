@@ -1,0 +1,38 @@
+import '../dist/seo-data.js';
+import '../dist/news-view.js';
+const seo=globalThis.RawCraftSeoData;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const text=items=>(Array.isArray(items)?items:[]).filter(x=>typeof x==='string').map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
+export function metaHead(value){
+ const meta=(attr,key,content)=>`<meta ${attr}="${key}" content="${esc(content)}">`;
+ return ['<title>'+esc(value.title)+'</title>',meta('name','description',value.description),meta('name','robots',value.robots),'<link rel="canonical" href="'+esc(value.canonical)+'">',
+ ...Object.entries({'og:type':'website','og:site_name':value.siteName,'og:locale':'pl_PL','og:title':value.title,'og:description':value.description,'og:url':value.canonical,'og:image':value.image,'og:image:secure_url':value.image,'og:image:type':'image/png','og:image:width':'1200','og:image:height':'630','og:image:alt':value.imageAlt}).map(([k,v])=>meta('property',k,v)),
+ ...Object.entries({'twitter:card':'summary_large_image','twitter:title':value.title,'twitter:description':value.description,'twitter:image':value.image,'twitter:image:alt':value.imageAlt}).map(([k,v])=>meta('name',k,v)),
+ '<script type="application/ld+json" id="seo-jsonld">'+JSON.stringify(value.structured).replace(/</g,'\\u003c')+'</script>'].join('\n');
+}
+export function createSeoRenderer({html,configuration={}}){
+ const news=seo.published(configuration),home=html.match(/<template id="home-template">([\s\S]*?)<\/template>/)?.[1]||'';
+ function body(url,meta){
+  if(url.pathname==='/'){
+    const latest=news[0],preview=latest?`<a class="news-preview" href="/aktualnosci?post=${encodeURIComponent(latest.id)}"><div class="news-thumbnail"></div><div><h3>${esc(latest.title)}</h3><p>${esc(latest.excerpt)}</p><span class="tag">${esc(latest.category)}</span></div></a>`:'<div class="news-preview"><p>Brak aktualności. Zajrzyj tu wkrótce.</p></div>';
+    return home.replace(/<a class="news-preview"[\s\S]*?<\/a>/,preview);
+  }
+  const heading=configuration.pages?.[meta.key]?.title||meta.label,description=configuration.pages?.[meta.key]?.description||meta.description;
+  const hero=`<section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Strona główna</a><span>/</span>${esc(meta.label)}</div><h1>${esc(heading)}</h1><p>${esc(description)}</p></div></section>`;
+  let content='';
+  if(meta.key==='rules'||meta.key==='privacy')content='<article class="prose panel">'+text(configuration[meta.key==='rules'?'rules':'privacy'])+'</article>';
+  else if(meta.key==='faq')content=(configuration.faq||[]).map(item=>`<details class="faq-item"><summary>${esc(item.question)}</summary><div>${esc(item.answer).replace(/\n/g,'<br>')}</div></details>`).join('');
+  else if(meta.key==='news')return hero+globalThis.RawCraftNewsView.render(news,meta.entry?.id);
+  else if(meta.key==='shop')content=`<section class="prose panel"><h2>Doładuj portfel gracza RawCraft</h2>${text(configuration.home?.shopDescription)}<p>Kwotę i dostępny bonus sprawdzisz w sklepie po załadowaniu strony. Aby kupić doładowanie bez logowania, podaj nick odbiorcy i adres e-mail. Środki trafią na konto gracza na serwerze.</p><p>Przed zakupem zapoznaj się z <a href="/regulamin">regulaminem</a> oraz <a href="/polityka-prywatnosci">polityką prywatności</a>.</p><noscript><p>Do zalogowania i obsługi płatności wymagany jest JavaScript.</p></noscript></section>`;
+  else if(meta.key==='contact')content=`<section class="contact-box panel"><h2>Discord RawCraft</h2><p>Pomoc administracji w sprawach gry, konta Minecraft i doładowań portfela.</p>${/^https:\/\/(discord\.gg|discord\.com)\//.test(configuration.discordUrl||'')?'<a class="button button-primary" href="'+esc(configuration.discordUrl)+'">Dołącz do Discorda</a>':''}<p><a href="/faq">Sprawdź pytania i odpowiedzi</a></p></section>`;
+  return hero+'<div class="container page-body">'+content+'</div>';
+ }
+ function render(input){
+  const url=new URL(input,seo.origin),meta=seo.metadata(url,configuration);
+  let document=html.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/,'<!-- seo:start -->\n'+metaHead(meta)+'\n<!-- seo:end -->');
+  document=document.replace('<main id="main" tabindex="-1"></main>','<main id="main" tabindex="-1">'+body(url,meta)+'</main>');
+  return{html:document,robots:meta.robots};
+ }
+ const urls=[...seo.routes.map(p=>seo.origin+p),...news.map(n=>seo.origin+'/aktualnosci?post='+encodeURIComponent(n.id))];
+ return{render,sitemap:()=>`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url=>'<url><loc>'+esc(url)+'</loc></url>').join('')}</urlset>`,robots:()=>`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${seo.origin}/sitemap.xml\n`};
+}

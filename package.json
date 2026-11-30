@@ -1,0 +1,18 @@
+{
+  "name": "rawcraft-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Strona serwera Minecraft RawCraft",
+  "scripts": {
+    "start": "node server.mjs",
+    "config:check": "node scripts/check-config.mjs",
+    "sprawdz-config": "node scripts/check-config.mjs",
+    "check": "node --check server.mjs && node --check backend/api.mjs && node --check backend/core-auth.mjs && node --check backend/core-bridge.mjs && node --check backend/core-client.mjs && node --check backend/core-payments.mjs && node --check backend/order-history.mjs && node --check backend/paybylink.mjs && node --check backend/session-policy.mjs && node --check backend/skins.mjs && node --check backend/store.mjs && node --check dist/app.js && node --check dist/config-adapter.js && node --check dist/doladowania.js && node --check dist/effects.js && node --check dist/konfiguracja.js && node --check dist/konto.js && node --check dist/minecraft-icons.js && node --check dist/monety.js && node --check dist/server-status.js && node --check dist/site-content.js && node --check dist/skin-motion.js && node --check dist/skin-renderer.js && node --check dist/skiny.js && node --check dist/skrzynia.js && node scripts/check-config.mjs && node --check dist/nowa-glowna.js && node --check podglad.mjs && node --check backend/admin-policy.mjs && node --check backend/admin-api.mjs && node --check backend/content-store.mjs && node --check backend/seo.mjs && node --check backend/static-site.mjs && node --check dist/admin.js && node --check backend/admin-page.mjs",
+    "start:produkcyjny": "node --env-file=.env server.mjs",
+    "podglad": "node podglad.mjs"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

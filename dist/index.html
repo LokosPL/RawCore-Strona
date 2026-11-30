@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <style>html.site-booting .header,html.site-booting #main,html.site-booting .footer{visibility:hidden}html.site-booting{background:#090d10}html.site-booting .world-backdrop{opacity:0}</style>
+  <script>
+    (()=>{
+      if(location.hash.startsWith('#/')){try{const legacy=new URL(location.hash.slice(1),location.origin);if(legacy.origin===location.origin)history.replaceState(history.state,'',legacy.pathname+legacy.search+legacy.hash);}catch{}}
+      const root=document.documentElement;root.classList.add('site-booting');let done=false,resolve;
+      const ready=new Promise(r=>resolve=r);
+      const release=()=>{if(done)return;done=true;clearTimeout(timer);resolve();requestAnimationFrame(()=>root.classList.remove('site-booting'));};
+      const timer=setTimeout(release,2400);window.RawCraftBoot={ready};
+      document.addEventListener('DOMContentLoaded',()=>{
+        const fonts=document.fonts?.ready||Promise.resolve(),image=new Image();image.src='assets/hero-minecraft-v2.webp';
+        const art=location.pathname==='/'&&image.decode?image.decode().catch(()=>{}):Promise.resolve();
+        Promise.allSettled([fonts,art]).then(()=>requestAnimationFrame(release));
+      },{once:true});
+      window.addEventListener('pageshow',event=>{if(event.persisted)release();});
+    })();
+  </script>
+  <meta name="theme-color" content="#090d10">
+  <!-- seo:start -->
+<title>RawCraft.pl — serwer Minecraft | Survival i ekonomia</title>
+<meta name="description" content="Oficjalna strona serwera Minecraft RawCraft. Survival, ekonomia, wydarzenia i aktualności. Dołącz do społeczności i odkryj swój świat na RawCraft.pl.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.rawcraft.pl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RawCraft">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="RawCraft.pl — serwer Minecraft | Survival i ekonomia">
+<meta property="og:description" content="Oficjalna strona serwera Minecraft RawCraft. Survival, ekonomia, wydarzenia i aktualności. Dołącz do społeczności i odkryj swój świat na RawCraft.pl.">
+<meta property="og:url" content="https://www.rawcraft.pl/">
+<meta property="og:image" content="https://www.rawcraft.pl/assets/rawcraft-social-v1.png">
+<meta property="og:image:secure_url" content="https://www.rawcraft.pl/assets/rawcraft-social-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo RawCraft.pl z zamkiem i wyspami Minecraft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RawCraft.pl — serwer Minecraft | Survival i ekonomia">
+<meta name="twitter:description" content="Oficjalna strona serwera Minecraft RawCraft. Survival, ekonomia, wydarzenia i aktualności. Dołącz do społeczności i odkryj swój świat na RawCraft.pl.">
+<meta name="twitter:image" content="https://www.rawcraft.pl/assets/rawcraft-social-v1.png">
+<meta name="twitter:image:alt" content="Logo RawCraft.pl z zamkiem i wyspami Minecraft">
+<script type="application/ld+json" id="seo-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.rawcraft.pl/#website","name":"RawCraft","alternateName":["RawCraft.pl","rawcraft.pl"],"url":"https://www.rawcraft.pl/","inLanguage":"pl-PL"},{"@type":"WebPage","@id":"https://www.rawcraft.pl/#webpage","url":"https://www.rawcraft.pl/","name":"RawCraft.pl — serwer Minecraft | Survival i ekonomia","description":"Oficjalna strona serwera Minecraft RawCraft. Survival, ekonomia, wydarzenia i aktualności. Dołącz do społeczności i odkryj swój świat na RawCraft.pl.","inLanguage":"pl-PL","isPartOf":{"@id":"https://www.rawcraft.pl/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.rawcraft.pl/assets/rawcraft-social-v1.png","width":1200,"height":630}}]}</script>
+  <!-- seo:end -->
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96-v1.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-v1.png">
+  <link rel="preload" as="image" href="assets/hero-minecraft-v2.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="fonts/inter-variable.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=loading-20261104-1">
+  <link rel="stylesheet" href="polish.css?v=loading-20261104-1">
+  <link rel="stylesheet" href="shop-panel.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="atmosphere.css?v=loading-20261104-1">
+  <link rel="stylesheet" href="sklep.css">
+  <link rel="stylesheet" href="odswiezenie.css?v=loading-20261104-1">
+  <link rel="stylesheet" href="doladowania.css">
+  <link rel="stylesheet" href="konto.css?v=discord-feedback-1">
+  <link rel="stylesheet" href="brand-refresh.css?v=mrugniecie-13">
+  <link rel="stylesheet" href="nowa-glowna.css?v=loading-20261104-1">
+  <link rel="stylesheet" href="zlote-akcenty.css?v=2">
+  <link rel="stylesheet" href="responsive.css?v=glowki-wejscie-2">
+  <link rel="stylesheet" href="motion-polish.css?v=chest-ambient-5">
+  <link rel="stylesheet" href="wydarzenia.css?v=reminders-9">
+  <link rel="stylesheet" href="rankingi.css?v=podium-glow-3">
+  <link rel="stylesheet" href="aktualnosci.css?v=smooth-zoom-7">
+  <link rel="stylesheet" href="ui-polish.css?v=windows-1">
+  <link rel="stylesheet" href="checkout.css?v=inline-2">
+  <link rel="stylesheet" href="powiadomienia.css?v=events-delete-3">
+  <script src="konfiguracja.js?v=guest-checkout-2" defer></script>
+  <script src="config-adapter.js?v=loading-20261104-1" defer></script>
+  <script src="doladowania.js" defer></script>
+  <script src="/content-data.js" defer></script>
+  <script src="site-content.js?v=loading-20261104-1" defer></script>
+  <script src="minecraft-icons.js?v=ludzik-19" defer></script>
+  <script src="monety.js?v=na-zywo-5" defer></script>
+  <script src="seo-data.js?v=podium-1" defer></script>
+  <script src="rankingi.js?v=podium-glow-9" defer></script>
+  <script src="news-view.js?v=loading-20261104-1" defer></script>
+  <script src="app.js?v=loading-20261104-1" defer></script>
+  <script src="seo.js?v=1" defer></script>
+  <script src="server-status.js?v=sciezki-20261029-1" defer></script>
+  <script src="effects.js?v=loading-20261104-1" defer></script>
+  <script src="chest-renderer.js?v=chest-ambient-5" defer></script>
+  <script src="skrzynia.js?v=chest-ambient-5" defer></script>
+  <script src="skin-renderer.js?v=motion-20261028-1" defer></script>
+  <script src="skin-motion.js?v=rank-static-1" defer></script>
+  <script src="skiny.js?v=guest-head-1" defer></script>
+  <script src="nowa-glowna.js?v=steve-6" defer></script>
+  <script src="konto.js?v=inline-checkout-8" defer></script>
+  <script src="news-community.js?v=notifications-5" defer></script>
+  <script src="wydarzenia.js?v=reminders-8" defer></script>
+  <script src="powiadomienia.js?v=events-delete-2" defer></script>
+</head>
+<body>
+  <div class="world-backdrop" aria-hidden="true"><div class="world-backdrop-art"></div></div>
+  <div class="scene-load-line" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="RawCraft — strona główna"><img class="header-logo" src="assets/rawcraft-castle-small-v2.webp" alt="RawCraft" width="1254" height="1254" fetchpriority="high"></a>
+      <nav class="desktop-nav" aria-label="Nawigacja główna">
+        <a href="/" data-route="home"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/></svg>Strona główna</a>
+        <a href="/sklep" data-route="sklep"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Sklep</a>
+        <a href="/aktualnosci" data-route="aktualnosci"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h15v18H6zM6 7H2v12a2 2 0 0 0 4 0M10 7h7m-7 4h7m-7 4h7"/></svg>Aktualności</a>
+        <a href="/faq" data-route="faq"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3h.01"/></svg>FAQ</a>
+        <a href="/kontakt" data-route="kontakt"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>Kontakt</a>
+      </nav>
+      <div class="header-actions"><button type="button" class="notification-bell" data-notifications-open aria-label="Powiadomienia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-notifications-count hidden>0</span></button><div class="account-nav"><button class="profile-button" data-account="toggle" aria-expanded="false" aria-controls="account-menu"><span class="account-trigger-avatar" data-account-head><span class="skin-stage skin-guest skin-guest-head"><span class="skin-placeholder" aria-hidden="true">?</span><canvas data-skin="guest-head" width="96" height="96" role="img" aria-label="Minecraftowa główka ze znakiem zapytania — konto niezalogowane"></canvas></span></span><span class="account-trigger-identity"><span id="header-nickname">Twój profil</span><small data-account-session>Niezalogowano</small></span><span class="account-chevron" aria-hidden="true"><i data-icon="chevron"></i></span></button><section id="account-menu" class="account-dropdown" aria-label="Twoje konto Minecraft" hidden><div class="account-dropdown-top"><span class="account-menu-avatar" data-account-head><span class="skin-stage skin-guest skin-guest-head"><span class="skin-placeholder" aria-hidden="true">?</span><canvas data-skin="guest-head" width="96" height="96" role="img" aria-label="Minecraftowa główka ze znakiem zapytania — konto niezalogowane"></canvas></span></span><div><small>TWOJE KONTO</small><strong data-menu-name>Witaj na RawCraft</strong><span data-menu-rank>Połącz konto Minecraft</span></div><button type="button" class="account-refresh" data-account="refresh-menu" data-account-tools aria-label="Odśwież dane" title="Odśwież dane" hidden><i data-icon="refresh"></i></button></div><div data-account-member hidden><div class="account-dropdown-balance"><span>Portfel gracza</span><strong data-menu-balance>—</strong></div><div class="account-dropdown-links"><button type="button" data-account="details"><i data-icon="profile"></i><span>Szczegółowe informacje<small>Skin, ranga i statystyki</small></span><i data-icon="arrow"></i></button><button type="button" data-account="history"><i data-icon="receipt"></i><span>Historia doładowań<small>Wpłaty, bonusy i status realizacji</small></span><i data-icon="arrow"></i></button><button type="button" data-account="wallet"><i data-icon="wallet"></i><span>Doładuj portfel<small>Zasil swoje konto na serwerze</small></span><i data-icon="arrow"></i></button></div><a href="/admin" data-admin-link hidden class="account-admin-link">Panel administracyjny <span aria-hidden="true">↗</span></a><button type="button" class="account-dropdown-logout" data-account="logout">Wyloguj się<i data-icon="arrow"></i></button></div><div class="account-dropdown-guest" data-account-guest><p>Zaloguj się kodem z gry, aby sprawdzić swój portfel i rangę.</p><button type="button" class="button button-outline" data-account="login">Połącz konto Minecraft<i data-icon="arrow"></i></button></div></section></div><button class="menu-toggle icon-button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-nav"><i data-icon="menu"></i></button></div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Nawigacja mobilna" hidden><a href="/" data-route="home">Strona główna</a><a href="/sklep" data-route="sklep">Sklep</a><a href="/aktualnosci" data-route="aktualnosci">Aktualności</a><a href="/faq" data-route="faq">FAQ</a><a href="/kontakt" data-route="kontakt">Kontakt</a></nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer"><div class="container footer-inner">
+    <div class="footer-crown"><span class="footer-rail" aria-hidden="true"></span><a class="brand footer-brand" href="/" aria-label="RawCraft — strona główna"><img class="server-emblem" src="assets/rawcraft-castle-small-v2.webp" width="1254" height="1254" alt="RawCraft" loading="lazy"></a><span class="footer-rail" aria-hidden="true"></span></div>
+    <div class="footer-columns"><div class="footer-copy"><p>© <span id="year">2026</span> RawCraft. Wszystkie prawa zastrzeżone.</p><p>Survival, ekonomia i własne miejsce na serwerze.</p></div><div class="footer-navigation"><h2>Na skróty</h2><nav class="footer-links" aria-label="Nawigacja w stopce"><a href="/">Strona główna</a><a href="/sklep">Sklep</a><a href="/regulamin">Regulamin</a><a href="/polityka-prywatnosci">Polityka prywatności</a><a href="/faq">FAQ</a><a href="/kontakt">Kontakt</a></nav></div><div class="footer-community"><h2>Społeczność</h2><button type="button" class="footer-discord" data-action="discord"><span class="footer-discord-symbol discord-button-icon"><i data-icon="discord"></i></span><span>Discord RawCraft<small>Dołącz do społeczności</small></span><i data-icon="arrow"></i></button></div></div>
+  </div></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><button class="dialog-close icon-button" aria-label="Zamknij okno"><i data-icon="close"></i></button><div id="modal-content"></div></dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <template id="home-template">
+    <div class="home-intro"><section class="hero" aria-labelledby="hero-title"><div class="hero-art"></div><div class="hero-shade"></div><div class="hero-particles" aria-hidden="true"></div><div class="container hero-inner"><div class="hero-copy"><div class="hero-modes nova-kicker">PRZETRWANIE <b>•</b> EKONOMIA <b>•</b> SPOŁECZNOŚĆ</div><h1 id="hero-title" class="hero-title nova-title"><span class="nova-title-line">Zbuduj swoją</span><span class="nova-title-line"><em>historię</em> na RawCraft</span></h1><p>Survival, ekonomia i własne miejsce na serwerze.<br>Dołącz do społeczności RawCraft.</p><div class="hero-buttons"><button class="button join-button discord-button" data-action="discord"><span class="discord-button-icon"><i data-icon="discord"></i></span><span>Dołącz do Discorda</span><i data-icon="arrow"></i></button><button type="button" class="button hero-server-button" data-action="copy" data-copy-address aria-label="Skopiuj adres serwera"><span class="server-address-label" aria-hidden="true">Adres serwera<i data-icon="arrow"></i></span><span class="server-address-value" aria-hidden="true"><span data-server-address>rawcraft.tasrv.com</span><span class="server-copy-icon"><i data-icon="copy"></i><i data-icon="check"></i></span></span></button></div></div><aside class="activity-panel panel"><div class="activity-heading"><div class="activity-icon"><i data-icon="nova-community"></i></div><div><span>Aktualnie na serwerze</span><strong aria-label="Sprawdzanie statusu serwera"><span class="player-count" data-player-count="" aria-hidden="true">—</span><span data-player-suffix aria-hidden="true"> graczy</span></strong></div><span class="live-label"><span class="live-dot"></span><span data-status-label>Łączenie</span></span></div><div class="recent-title"><span><svg class="icon nova-line-icon" data-recent-clock viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></svg>Ostatnie zakupy</span></div><div class="recent-purchases"><p class="recent-empty">Tutaj pojawią się ostatnie zakupy graczy.</p></div><a class="activity-link" href="/sklep"><svg class="icon nova-line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M18 20h.01"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Odkryj sklep serwera</span><span class="activity-link-arrow"><i data-icon="arrow"></i></span></a></aside></div></section>
+    <div class="container intro-benefits"><section class="benefits panel reveal-waiting" aria-label="Poznaj RawCraft"><div><span class="benefit-icon"><i data-icon="bolt"></i></span><p><strong>Stabilny serwer</strong><small>Bez lagów i przerw</small></p></div><div><span class="benefit-icon"><i data-icon="shield"></i></span><p><strong>Bezpieczeństwo</strong><small>Ochrona przed oszustami</small></p></div><div><span class="benefit-icon"><i data-icon="users"></i></span><p><strong>Aktywna społeczność</strong><small>Zawsze ktoś online</small></p></div><div><span class="benefit-icon"><i data-icon="diamond"></i></span><p><strong>Unikalne systemy</strong><small>Survival, Economy, Customy</small></p></div></section></div></div>
+    <div class="container home-content"><div class="spending-home" data-spending-home></div><div class="main-grid"><section class="shop-banner panel"><div class="shop-illustration" aria-hidden="true"><div class="treasure-glow"></div><img class="treasure treasure-image" src="assets/shop-treasure-v4.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="shop-banner-copy"><span class="eyebrow filled">ITEMSHOP</span><h2>Doładuj swój portfel</h2><p>Wybierz kwotę i otrzymaj bonus do portfela.<br>Środki wykorzystasz na serwerze Minecraft.</p><a class="button button-primary" href="/sklep">Przejdź do sklepu <i data-icon="arrow"></i></a></div><div class="payment-preview" aria-label="PayByLink i metody płatności"><div class="payment-brand"><svg class="paybylink-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00bac9" fill-rule="evenodd" d="M9 1h6l1 3h3l3 3v9l-3 3h-3l-1 3H9l-1-3H5l-3-3V7l3-3h3zm-2 7v8h10V8z"/><path d="M14 5h4v3h-4zM5 15h4v4H5z" fill="#19d6df"/></svg><span>PayByLink</span></div><div class="payment-method"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#0c1119" stroke="#647080" stroke-width="1.2"/><path d="M8 6v12h5a4 4 0 0 0 0-8h-2V6zm3 7h2a1.2 1.2 0 0 1 0 2.4h-2z" fill="#eef1f7"/><circle cx="16.5" cy="7" r="1.5" fill="#ee657d"/></svg><span>BLIK</span></div><div class="payment-method"><svg class="payment-method-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h18M6 15h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Karta płatnicza</span></div></div></section>
+    <aside class="profile-panel panel"><div class="section-mini-heading"><h2>Twój profil</h2><button class="text-button profile-edit" data-action="profile">Zaloguj się</button></div><div class="profile-main"><div class="avatar-stage"><span class="skin-stage skin-home skin-guest"><span class="skin-placeholder" aria-hidden="true">?</span><canvas data-skin="guest" width="320" height="440" role="img" aria-label="Animowana postać gościa — konto niezalogowane"></canvas></span></div><div class="profile-info"><div class="profile-name"><i data-icon="crown"></i><strong id="profile-nickname">Cześć, graczu!</strong></div><span class="profile-caption is-signed-out"><span class="live-dot"></span>Zaloguj się przez Minecrafta</span><div class="wallet-line"><div><small>Portfel</small><b data-profile-balance>—</b></div><button class="button button-small" data-action="wallet">Doładuj <i data-icon="arrow"></i></button></div></div></div><div class="profile-stats"><div><small>Ranga</small><b data-profile-rank>—</b></div><div><small>Czas gry</small><b data-profile-playtime>—</b></div><div><small data-profile-third-label>Liczba zabójstw</small><b data-profile-kills>—</b></div></div></aside></div>
+    <div class="lower-grid"><a class="news-card panel" href="/aktualnosci" aria-label="Zobacz wszystkie aktualności"><div class="section-mini-heading"><h2><i data-icon="news"></i>Aktualności</h2><span class="text-button">Wszystkie <i data-icon="arrow"></i></span></div><div class="news-preview"><div class="news-thumbnail"></div><div><span class="news-date" hidden></span><h3>Witaj na RawCraft!</h3><p>Poznaj serwer, sprawdź zasady gry i znajdź swoją ekipę.</p><span class="tag">OGŁOSZENIE</span></div></div></a><section class="events-tile panel" aria-labelledby="events-tile-title"><div class="events-tile-content"><div class="events-tile-heading"><span class="events-tile-symbol"><svg class="events-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18M7 15h3m4 0h3m-10 3h3"/></svg></span><h2 id="events-tile-title">Wydarzenia</h2></div><div class="events-tile-preview" data-events-preview><span class="events-tile-kicker">Wspólna przygoda</span><h3>Sprawdź, co przed nami</h3><p>Wydarzenia sezonowe, wyzwania i terminy — wszystko w jednym miejscu.</p></div><button type="button" class="mini-link events-tile-button" data-events-plan>Zobacz terminarz<svg class="events-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></section></div>
+
+</div>
+  </template>
+</body>
+</html>
+
+
+
+
+
