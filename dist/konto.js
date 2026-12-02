@@ -121,7 +121,7 @@
     if(shopRefreshing)return;
     shopRefreshing=true;
     try{availability=await api('/shop');renderRecent();}catch{availability.paymentsEnabled=false;}
-    finally{shopRefreshing=false;}
+    finally{shopRefreshing=false;window.dispatchEvent(new CustomEvent('rawcraft:promotion',{detail:availability.promotion||null}));}
   }
   async function refresh() {
     const previousPlayer=player?.uuid,shopRequest=refreshShop();
@@ -430,7 +430,7 @@
     if (id && /^[0-9a-f-]{36}$/.test(id)) status(id);
   }
   modal.addEventListener('close', () => { if(modal.open)return;generation++; clearTimeout(loginTimer);clearTimeout(orderTimer); });
-  window.RawCraftAccount = { open, render, checkoutMarkup, reviewCustomer, refresh, order:id=>{closeMenu();return status(id);}, dismissMenu:closeMenu, socialSession:()=>player?{csrf,nickname:player.nickname}:null, spendingPosition:()=>player?{position:player.spendingPosition||null}:null, wallet: () => { if (!player) { open(); return; } window.RawCraftNavigation.navigate('/sklep',{refresh:true}); } };
+  window.RawCraftAccount = { promotion:()=>availability.promotion||null, open, render, checkoutMarkup, reviewCustomer, refresh, order:id=>{closeMenu();return status(id);}, dismissMenu:closeMenu, socialSession:()=>player?{csrf,nickname:player.nickname}:null, spendingPosition:()=>player?{position:player.spendingPosition||null}:null, wallet: () => { if (!player) { open(); return; } window.RawCraftNavigation.navigate('/sklep',{refresh:true}); } };
   refresh().then(checkReturn);
   window.addEventListener('rawcraft:navigate',()=>closeMenu());
   window.addEventListener('rawcraft:route-ready',checkReturn);

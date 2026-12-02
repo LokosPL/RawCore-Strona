@@ -1,0 +1,130 @@
+/* Promocje portfela z Lobby (/lobby promocja): płynny gradient w kolorach wydarzenia na stronie i w sklepie. */
+@property --promo-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes promo-shift { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@keyframes promo-spin { to { --promo-angle: 360deg; } }
+@keyframes promo-breathe { from { opacity: .45; transform: scale(.96); } to { opacity: .9; transform: scale(1.04); } }
+@keyframes promo-sparks { from { background-position: 0 0, 0 0; } to { background-position: 120px -240px, -90px -180px; } }
+
+.promo-gradient {
+  background: linear-gradient(90deg, var(--promo-from, #ffe47a), var(--promo-to, #ff9f43), #fff6d8, var(--promo-to, #ff9f43), var(--promo-from, #ffe47a));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: promo-shift 3.4s linear infinite;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--promo-from, #ffe47a) 28%, transparent));
+}
+
+/* Banner na górze sklepu */
+.promo-banner {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+  margin: 0 0 22px; padding: 22px 28px; border-radius: 14px;
+  background: linear-gradient(120deg, #120f17f2, #0b1118f2);
+}
+.promo-banner::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; padding: 1.5px; border-radius: inherit;
+  background: conic-gradient(from var(--promo-angle), var(--promo-from), var(--promo-to), #fff3c4, var(--promo-to), var(--promo-from));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: promo-spin 4s linear infinite;
+}
+.promo-banner-glow {
+  position: absolute; z-index: -2; inset: -60% 30% -60% -20%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--promo-from) 30%, transparent), transparent);
+  filter: blur(28px); animation: promo-breathe 3.5s ease-in-out infinite alternate;
+}
+.promo-banner-sparks {
+  position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(2px 2px at 20% 80%, var(--promo-from), transparent),
+    radial-gradient(2px 2px at 70% 60%, var(--promo-to), transparent);
+  background-size: 120px 120px, 90px 90px;
+  animation: promo-sparks 9s linear infinite;
+}
+.promo-banner-main { min-width: 0; }
+.promo-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; color: #e9dcae; }
+.promo-eyebrow .icon { width: 13px; height: 13px; color: var(--promo-from); }
+.promo-title { display: block; margin: 4px 0 6px; font-size: clamp(26px, 3vw, 40px); font-weight: 900; letter-spacing: -.8px; line-height: 1.1; }
+.promo-banner p { color: #c4ccd6; font-size: 13px; line-height: 1.7; }
+.promo-banner p b { color: #f6f0dc; }
+.promo-multiplier { font-size: 1.35em; font-weight: 900; margin-right: 2px; }
+.promo-banner-clock {
+  flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  padding: 12px 16px; border-radius: 10px; background: #0007; border: 1px solid #ffffff14;
+}
+.promo-banner-clock span { font-size: 9px; letter-spacing: 1.2px; color: #9fabb8; text-transform: uppercase; }
+.promo-banner-clock strong { font-size: 18px; font-variant-numeric: tabular-nums; color: #fff4d0; }
+.promo-banner-clock small { font-size: 10px; color: #8d99a7; }
+
+/* Wyróżnienia w podsumowaniu, oknie i karcie bonusu */
+.promo-chip {
+  display: inline-flex; align-items: center; margin-left: 8px; padding: 2px 8px; border-radius: 999px; vertical-align: 1px;
+  font-size: 9px; font-weight: 850; letter-spacing: .6px; text-transform: uppercase; color: #160f05; white-space: nowrap;
+  background: linear-gradient(90deg, var(--promo-from), var(--promo-to), #fff4cf, var(--promo-to), var(--promo-from));
+  background-size: 200% 100%; animation: promo-shift 3.4s linear infinite;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--promo-from) 40%, transparent);
+}
+[data-topup-total].promo-gradient { font-weight: 900; }
+.topup-promo-note { margin: 10px 0 0; font-size: 11px; line-height: 1.6; color: #b5c0cc; }
+.topup-promo-note .promo-gradient { font-weight: 800; }
+.topup-bonus-callout.has-promotion {
+  position: relative; isolation: isolate; border-color: transparent;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--promo-from) 12%, transparent), transparent 70%);
+}
+.topup-bonus-callout.has-promotion::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; padding: 1px; border-radius: inherit;
+  background: linear-gradient(90deg, var(--promo-from), var(--promo-to), var(--promo-from)); background-size: 200% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: promo-shift 3.4s linear infinite;
+}
+.topup-bonus-callout.has-promotion strong .promo-gradient { font-weight: 900; }
+.topup-bonus-tag.promo-tag { color: var(--promo-from); }
+.promo-review {
+  display: flex; flex-direction: column; gap: 3px; margin: 14px 0 4px; padding: 12px 14px; border-radius: 10px;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--promo-from) 14%, transparent), #0000 80%);
+  border: 1px solid color-mix(in srgb, var(--promo-from) 40%, transparent);
+}
+.promo-review-title { font-size: 20px; font-weight: 900; letter-spacing: -.3px; }
+.promo-review > span:last-child { font-size: 11px; color: #c4ccd6; }
+.topup-review-total dd.promo-gradient { font-size: 24px; font-weight: 900; }
+
+/* Pływający pasek promocji na pozostałych podstronach (do ukrycia na czas wizyty) */
+@keyframes promo-rise { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.promo-ribbon {
+  position: fixed; z-index: 60; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; max-width: calc(100% - 24px);
+  padding: 4px 4px 4px 0; border-radius: 999px; isolation: isolate;
+  background: #0e0b13f2; box-shadow: 0 12px 40px #000a, 0 0 30px color-mix(in srgb, var(--promo-from) 22%, transparent);
+  animation: promo-rise .5s cubic-bezier(.2,.9,.3,1.2) both;
+}
+.promo-ribbon::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; padding: 1.5px; border-radius: inherit;
+  background: conic-gradient(from var(--promo-angle), var(--promo-from), var(--promo-to), #fff3c4, var(--promo-to), var(--promo-from));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: promo-spin 4s linear infinite;
+}
+.promo-ribbon-inner { display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 20px; font-size: 12px; color: #c9d1db; white-space: nowrap; }
+.promo-ribbon-title { font-weight: 900; font-size: 14px; letter-spacing: .3px; }
+.promo-ribbon-text b { font-weight: 900; font-size: 14px; }
+.promo-ribbon-left { color: #9aa6b4; font-variant-numeric: tabular-nums; }
+.promo-ribbon-left b { color: #f3ecd4; }
+.promo-ribbon-cta { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-weight: 800; color: #170f04;
+  background: linear-gradient(90deg, var(--promo-from), var(--promo-to)); transition: filter .2s; }
+.promo-ribbon-cta .icon { width: 13px; height: 13px; }
+.promo-ribbon-inner:hover .promo-ribbon-cta { filter: brightness(1.12); }
+.promo-ribbon-close { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #8995a3; }
+.promo-ribbon-close:hover { color: #fff; background: #ffffff12; }
+.promo-ribbon-close .icon { width: 14px; height: 14px; }
+
+@media (max-width: 760px) {
+  .promo-banner { flex-direction: column; align-items: flex-start; padding: 18px; }
+  .promo-banner-clock { align-items: flex-start; width: 100%; }
+  .promo-ribbon-left, .promo-ribbon-text { display: none; }
+  .promo-ribbon { bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-gradient, .promo-chip, .promo-banner::before, .promo-banner-glow, .promo-banner-sparks, .promo-ribbon::before,
+  .topup-bonus-callout.has-promotion::before, .promo-ribbon { animation: none; }
+}

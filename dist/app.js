@@ -42,6 +42,57 @@ let topupAmount=readStored('rawcraft-topup-amount',config.topup.defaultGrosze);
 try{window.RawCraftTopups.quote(topupAmount,config.topup);}catch{topupAmount=config.topup.defaultGrosze;}
 const shopConsents={documents:false,immediate:false};
 window.RawCraftShop=Object.freeze({getQuote:()=>window.RawCraftTopups.quote(topupAmount,config.topup),getConsents:()=>({...shopConsents,version:config.legal.version}),clearConsents});
+// ---- Wallet promotion from the Lobby (/lobby promocja): banner, ribbon and ×N in every top-up view ----
+let promotion=window.RawCraftAccount?.promotion?.()||null;
+const promoHex=value=>'#'+Number(value).toString(16).padStart(6,'0');
+const promoStyle=p=>`--promo-from:${promoHex(p.from)};--promo-to:${promoHex(p.to)}`;
+function promoActive(){return promotion&&promotion.until>Date.now()?promotion:null;}
+function promoEnds(p){return new Date(p.until).toLocaleString('pl-PL',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function promoLeft(p){let s=Math.max(0,Math.floor((p.until-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60),sec=String(s%60).padStart(2,'0');return d?`${d} d ${h} h ${m} min`:h?`${h} h ${m} min ${sec} s`:`${m} min ${sec} s`;}
+function topupView(base){return window.RawCraftTopups.promote(base,promoActive());}
+function promoBanner(){
+  const p=promoActive();if(!p)return '';
+  let shown;try{shown=topupView(window.RawCraftTopups.quote(topupAmount,config.topup));}catch{}
+  return `<section class="promo-banner" style="${promoStyle(p)}" aria-label="Promocja ${esc(p.label)}"><span class="promo-banner-glow" aria-hidden="true"></span><span class="promo-banner-sparks" aria-hidden="true"></span><div class="promo-banner-main"><span class="promo-eyebrow">${icon('bolt')} PROMOCJA TRWA</span><strong class="promo-gradient promo-title">${esc(p.label)}</strong><p><b class="promo-gradient promo-multiplier">×${p.multiplier}</b> wartości każdego doładowania portfela.${shown?` Wpłacasz <b>${money(shown.amountGrosze/100)}</b>, na portfel trafia <b class="promo-gradient" data-promo-example>${money(shown.totalCreditGrosze/100)}</b>.`:''}</p></div><div class="promo-banner-clock"><span>Kończy się za</span><strong data-promo-left>${promoLeft(p)}</strong><small>${esc(promoEnds(p))}</small></div></section>`;
+}
+function promoChip(p){return p?`<span class="promo-chip" style="${promoStyle(p)}">${esc(p.label)} ×${p.multiplier}</span>`:'';}
+function promoNote(quote){
+  const p=quote?.promotion;if(!p)return '';
+  const regular=quote.bonusGrosze?` Stały bonus ${config.topup.bonusPercent}% jest już w tej kwocie.`:'';
+  return `<span class="promo-gradient">${esc(p.label)}</span>: wartość doładowania ×${p.multiplier}, do ${esc(promoEnds(p))}.${regular}`;
+}
+function bonusCallout(quote){
+  const p=quote?.promotion;
+  if(p)return `<span class="topup-bonus-icon">${icon('nova-bonus')}</span><div><strong><span class="promo-gradient">${esc(p.label)}</span> · ×${p.multiplier} do portfela</strong><p>Na portfel trafi ${money(quote.totalCreditGrosze/100)} za ${money(quote.amountGrosze/100)}. Promocja kończy się za <b data-promo-left>${promoLeft(p)}</b>.</p></div><span class="topup-bonus-tag promo-tag">PROMOCJA ×${p.multiplier}</span>`;
+  return `<span class="topup-bonus-icon">${icon('nova-bonus')}</span><div><strong>+${config.topup.bonusPercent}% do portfela</strong><p data-bonus-message>${bonusMessage(quote)}</p></div><span class="topup-bonus-tag" data-bonus-tag>${quote.bonusGrosze?'BONUS AKTYWNY':'OD '+money(config.topup.bonusFromGrosze/100).replace(',00','')}</span>`;
+}
+const promoDismissKey=p=>'rawcraft-promo-hidden:'+p.id+':'+p.until;
+function promoRibbon(){
+  let ribbon=document.querySelector('.promo-ribbon');const p=promoActive();
+  let hidden=false;try{hidden=!!p&&sessionStorage.getItem(promoDismissKey(p))==='1';}catch{}
+  if(!p||hidden||location.pathname==='/sklep'){ribbon?.remove();return;}
+  if(!ribbon){ribbon=document.createElement('aside');ribbon.className='promo-ribbon';document.body.append(ribbon);}
+  ribbon.setAttribute('style',promoStyle(p));ribbon.setAttribute('aria-label',`Promocja ${p.label}: ×${p.multiplier} doładowania portfela`);
+  ribbon.innerHTML=`<a class="promo-ribbon-inner" href="/sklep"><span class="promo-gradient promo-ribbon-title">${esc(p.label)}</span><span class="promo-ribbon-text"><b class="promo-gradient">×${p.multiplier}</b> wartości doładowania</span><span class="promo-ribbon-left">jeszcze <b data-promo-left>${promoLeft(p)}</b></span><span class="promo-ribbon-cta">Doładuj ${icon('arrow')}</span></a><button type="button" class="promo-ribbon-close" data-promo-dismiss aria-label="Ukryj pasek promocji">${icon('close')}</button>`;
+  ribbon.querySelector('[data-promo-dismiss]').addEventListener('click',()=>{try{sessionStorage.setItem(promoDismissKey(p),'1');}catch{}ribbon.remove();});
+}
+function refreshPromotionViews(){
+  promoRibbon();
+  const slot=document.querySelector('[data-promo-banner]');
+  if(slot){slot.innerHTML=promoBanner();updateTopupUI(null);}
+}
+window.addEventListener('rawcraft:promotion',event=>{
+  const next=event.detail||null;
+  if(JSON.stringify(next)===JSON.stringify(promotion))return;
+  promotion=next;refreshPromotionViews();
+});
+window.addEventListener('rawcraft:route-ready',promoRibbon);
+setInterval(()=>{
+  if(!promotion)return;
+  if(!promoActive()){promotion=null;refreshPromotionViews();return;}
+  const left=promoLeft(promotion);document.querySelectorAll('[data-promo-left]').forEach(el=>{el.textContent=left;});
+},1000);
+
 const main=document.querySelector('main');
 const modal=document.querySelector('#modal');
 const modalContent=document.querySelector('#modal-content');
@@ -55,21 +106,22 @@ function updateProfile(){document.querySelectorAll('[data-server-address]').forE
 function shop(){
   const page=config.pages.shop, policy=config.topup;
   try{window.RawCraftTopups.quote(topupAmount,policy);}catch{topupAmount=policy.defaultGrosze;}
-  const quote=window.RawCraftTopups.quote(topupAmount,policy);
+  const quote=topupView(window.RawCraftTopups.quote(topupAmount,policy)),promo=quote.promotion;
   const amount=topupAmount/100;
   const percent=(topupAmount-policy.minGrosze)/(policy.maxGrosze-policy.minGrosze)*100;
   return `<div class="shop-page topup-page">
     <section class="page-hero shop-hero">${pageArt('shop')}<div class="container shop-hero-inner"><div class="shop-hero-copy"><div class="breadcrumbs"><a href="/">Strona główna</a><span>/</span>Sklep</div><span class="shop-eyebrow">PORTFEL · RAWCRAFT</span><h1>${esc(page.title)}</h1><p>${esc(page.description)}</p><ol class="shop-steps" aria-label="Jak doładować portfel"><li><span>1</span>Wybierz kwotę</li><li><span>2</span>Opłać doładowanie</li><li><span>3</span>Korzystaj w grze</li></ol></div></div></section>
     <div class="container page-body shop-body">
+      <div data-promo-banner>${promoBanner()}</div>
       <div class="topup-layout">
         <section class="topup-selector panel" aria-labelledby="topup-title"><div class="topup-heading"><span class="topup-symbol">${icon('nova-wallet')}</span><div><span class="shop-eyebrow">TWOJA NASTĘPNA PRZYGODA</span><h2 id="topup-title">Ile chcesz doładować?</h2></div></div><form id="shop-customer" class="shop-customer" aria-label="Dane odbiorcy doładowania" novalidate><div class="shop-customer-fields"><label for="shop-nickname">Nick<span class="shop-customer-input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v8H8zM5 21v-6h14v6M9 15v6m6-6v6"/></svg><input id="shop-nickname" class="input" name="nickname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="3" maxlength="16" placeholder="Twój nick w Minecraft" required aria-invalid="false" aria-describedby="shop-customer-feedback"></span></label><label for="shop-email">Adres e-mail<span class="shop-customer-input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><input id="shop-email" class="input" name="email" type="email" autocomplete="email" maxlength="254" placeholder="twoj@email.pl" required aria-invalid="false" aria-describedby="shop-customer-feedback"></span></label></div><div id="shop-customer-feedback" role="status"></div></form>
           <div class="topup-amount-row"><label for="topup-amount">Kwota doładowania</label><div class="topup-number-wrap"><input id="topup-amount" type="number" min="${policy.minGrosze/100}" max="${policy.maxGrosze/100}" step="${policy.stepGrosze/100}" value="${amount}" inputmode="decimal" aria-describedby="topup-error"><span>zł</span></div></div>
           <div class="topup-range-wrap"><input id="topup-range" class="topup-range" type="range" min="${policy.minGrosze/100}" max="${policy.maxGrosze/100}" step="${policy.stepGrosze/100}" value="${amount}" style="--range-fill:${percent}%" aria-label="Kwota doładowania" aria-valuetext="${money(amount)}"><div class="topup-range-labels"><span>${money(policy.minGrosze/100)}</span><span>${money(policy.maxGrosze/100)}</span></div></div>
           <div class="topup-presets" role="group" aria-label="Szybki wybór kwoty">${policy.presets.map(value=>`<button type="button" data-topup-preset="${value}" aria-pressed="${value===topupAmount}">${money(value/100).replace(',00','')}</button>`).join('')}</div>
           <p id="topup-error" class="topup-error" role="status"></p>
-          <div class="topup-bonus-callout ${quote.bonusGrosze?'has-bonus':''}" data-bonus-callout><span class="topup-bonus-icon">${icon('nova-bonus')}</span><div><strong>+${policy.bonusPercent}% do portfela</strong><p data-bonus-message>${bonusMessage(quote)}</p></div><span class="topup-bonus-tag" data-bonus-tag>${quote.bonusGrosze?'BONUS AKTYWNY':'OD '+money(policy.bonusFromGrosze/100).replace(',00','')}</span></div>
+          <div class="topup-bonus-callout ${quote.bonusGrosze||promo?'has-bonus':''} ${promo?'has-promotion':''}" data-bonus-callout ${promo?`style="${promoStyle(promo)}"`:''}>${bonusCallout(quote)}</div>
         </section>
-        <aside class="topup-summary panel" aria-labelledby="topup-summary-title"><span class="shop-eyebrow">TWOJE DOŁADOWANIE</span><h2 id="topup-summary-title">Więcej na Twoim koncie</h2><div class="topup-total-visual"><span class="topup-total-glow"></span>${window.RawCraftCoins?.markup(quote.amountGrosze,policy.maxGrosze)||icon('wallet')}<span>Na Twój portfel trafi</span><strong data-topup-total>${money(quote.totalCreditGrosze/100)}</strong></div><dl class="topup-breakdown"><div><dt>Twoja wpłata</dt><dd data-topup-paid>${money(quote.amountGrosze/100)}</dd></div><div class="topup-bonus-line"><dt>Bonus do portfela</dt><dd data-topup-bonus>+${money(quote.bonusGrosze/100)}</dd></div></dl>${purchaseConsents()}<button type="button" class="button button-primary topup-submit" data-action="topup">Doładuj portfel ${icon('arrow')}</button><p class="topup-payment-note">Płatność przez <strong>PayByLink</strong></p></aside>
+        <aside class="topup-summary panel" aria-labelledby="topup-summary-title"><span class="shop-eyebrow">TWOJE DOŁADOWANIE</span><h2 id="topup-summary-title">Więcej na Twoim koncie</h2><div class="topup-total-visual"><span class="topup-total-glow"></span>${window.RawCraftCoins?.markup(quote.amountGrosze,policy.maxGrosze)||icon('wallet')}<span>Na Twój portfel trafi</span><strong data-topup-total class="${promo?'promo-gradient':''}" ${promo?`style="${promoStyle(promo)}"`:''}>${money(quote.totalCreditGrosze/100)}</strong></div><dl class="topup-breakdown"><div><dt>Twoja wpłata</dt><dd data-topup-paid>${money(quote.amountGrosze/100)}</dd></div><div class="topup-bonus-line"><dt>Bonus do portfela<span data-promo-chip>${promoChip(promo)}</span></dt><dd data-topup-bonus>+${money(quote.walletBonusGrosze/100)}</dd></div></dl><p class="topup-promo-note" data-promo-note ${promo?`style="${promoStyle(promo)}"`:'hidden'}>${promoNote(quote)}</p>${purchaseConsents()}<button type="button" class="button button-primary topup-submit" data-action="topup">Doładuj portfel ${icon('arrow')}</button><p class="topup-payment-note">Płatność przez <strong>PayByLink</strong></p></aside>
       </div>
       <section class="topup-explainer" aria-label="Jak działa portfel"><div>${icon('nova-player')}<div><h3>Twoje konto z gry</h3><p>Doładowanie trafi na konto Minecraft o podanym nicku.</p></div></div><div>${icon('nova-wallet')}<div><h3>Środki na serwerze</h3><p>Po potwierdzeniu wpłaty środki automatycznie trafią do Twojego portfela.</p></div></div><div>${icon('nova-bonus')}<div><h3>Bonus od ${money(policy.bonusFromGrosze/100).replace(',00','')}</h3><p>Otrzymujesz ${policy.bonusPercent}% dodatkowych środków do wykorzystania w grze.</p></div></div></section>
     </div></div>`;
@@ -83,12 +135,17 @@ function bonusMessage(quote){return quote.bonusGrosze?`Do tej kwoty doliczamy ${
 function updateTopupUI(source){
   const field=document.querySelector('#topup-amount'), range=document.querySelector('#topup-range');if(!field||!range)return;
   let quote;
-  try{quote=window.RawCraftTopups.quote(topupAmount,config.topup);}catch{}
+  try{quote=topupView(window.RawCraftTopups.quote(topupAmount,config.topup));}catch{}
   const valid=!!quote;
   field.setAttribute('aria-invalid',String(!valid));
   document.querySelector('#topup-error').textContent=valid?'':`Wpisz kwotę od ${money(config.topup.minGrosze/100)} do ${money(config.topup.maxGrosze/100)}, co ${money(config.topup.stepGrosze/100)}.`;
   document.querySelector('.topup-submit').disabled=!valid;
-  for(const [key,value] of [['total',quote?.totalCreditGrosze],['paid',quote?.amountGrosze],['bonus',quote?.bonusGrosze]])document.querySelector('[data-topup-'+key+']').textContent=valid?(key==='bonus'?'+':'')+money(value/100):'—';
+  for(const [key,value] of [['total',quote?.totalCreditGrosze],['paid',quote?.amountGrosze],['bonus',quote?.walletBonusGrosze]])document.querySelector('[data-topup-'+key+']').textContent=valid?(key==='bonus'?'+':'')+money(value/100):'—';
+  const promo=quote?.promotion||null,total=document.querySelector('[data-topup-total]');
+  total.classList.toggle('promo-gradient',!!promo);if(promo)total.setAttribute('style',promoStyle(promo));else total.removeAttribute('style');
+  const chip=document.querySelector('[data-promo-chip]');if(chip)chip.innerHTML=promoChip(promo);
+  const note=document.querySelector('[data-promo-note]');if(note){note.hidden=!promo;note.innerHTML=promo?promoNote(quote):'';if(promo)note.setAttribute('style',promoStyle(promo));}
+  const example=document.querySelector('[data-promo-example]');if(example&&valid)example.textContent=money(quote.totalCreditGrosze/100);
   window.RawCraftCoins?.update(document.querySelector('[data-coin-pile]'),quote?.amountGrosze??null,config.topup.maxGrosze);
   if(!valid)return;
   if(source!==field)field.value=String(topupAmount/100);
@@ -96,9 +153,10 @@ function updateTopupUI(source){
   range.style.setProperty('--range-fill',(topupAmount-config.topup.minGrosze)/(config.topup.maxGrosze-config.topup.minGrosze)*100+'%');
   range.setAttribute('aria-valuetext',money(topupAmount/100));
   document.querySelectorAll('[data-topup-preset]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.topupPreset)===topupAmount)));
-  document.querySelector('[data-bonus-message]').textContent=bonusMessage(quote);
-  document.querySelector('[data-bonus-callout]').classList.toggle('has-bonus',quote.bonusGrosze>0);
-  document.querySelector('[data-bonus-tag]').textContent=quote.bonusGrosze?'BONUS AKTYWNY':'OD '+money(config.topup.bonusFromGrosze/100).replace(',00','');
+  const callout=document.querySelector('[data-bonus-callout]');
+  callout.innerHTML=bonusCallout(quote);
+  callout.classList.toggle('has-bonus',quote.bonusGrosze>0||!!promo);callout.classList.toggle('has-promotion',!!promo);
+  if(promo)callout.setAttribute('style',promoStyle(promo));else callout.removeAttribute('style');
   saveStored('rawcraft-topup-amount',topupAmount);
 }
 function chooseTopup(value,source){topupAmount=value;updateTopupUI(source);}
@@ -106,7 +164,9 @@ function reviewTopup(){
   if(window.RawCraftAccount?.reviewCustomer&&!window.RawCraftAccount.reviewCustomer())return;
   let quote;try{quote=window.RawCraftShop.getQuote();}catch{toast('Wybierz prawidłową kwotę doładowania.');return;}
   const validation=consentError();if(validation){const feedback=document.querySelector('#topup-consent-error');if(feedback)feedback.innerHTML='<div class="form-notice form-notice-error"><span class="form-notice-icon" aria-hidden="true">'+icon('info')+'</span><span>'+esc(validation)+'</span></div>';document.querySelectorAll('[data-consent]').forEach(input=>input.setAttribute('aria-invalid',String(!shopConsents[input.dataset.consent])));document.querySelector('[data-consent="'+(!shopConsents.documents?'documents':'immediate')+'"]')?.focus();return;}
-  openModal(`${dialogHeader('wallet','Doładowanie portfela')}<p>Sprawdź kwotę przed przejściem do płatności.</p><dl class="topup-breakdown topup-review"><div><dt>Twoja wpłata</dt><dd>${money(quote.amountGrosze/100)}</dd></div><div class="topup-bonus-line"><dt>Bonus do portfela</dt><dd>+${money(quote.bonusGrosze/100)}</dd></div><div class="topup-review-total"><dt>Na portfel trafi</dt><dd>${money(quote.totalCreditGrosze/100)}</dd></div></dl>${window.RawCraftAccount?.checkoutMarkup()||'<p>Trwa ładowanie połączenia z kontem…</p>'}`);
+  const shown=topupView(quote),promo=shown.promotion;
+  const promoHead=promo?`<div class="promo-review" style="${promoStyle(promo)}"><span class="promo-gradient promo-review-title">${esc(promo.label)}</span><span>×${promo.multiplier} wartości doładowania · kończy się za <b data-promo-left>${promoLeft(promo)}</b></span></div>`:'';
+  openModal(`${dialogHeader('wallet','Doładowanie portfela')}<p>Sprawdź kwotę przed przejściem do płatności.</p>${promoHead}<dl class="topup-breakdown topup-review"><div><dt>Twoja wpłata</dt><dd>${money(shown.amountGrosze/100)}</dd></div><div class="topup-bonus-line"><dt>Bonus do portfela${promoChip(promo)}</dt><dd>+${money(shown.walletBonusGrosze/100)}</dd></div><div class="topup-review-total"><dt>Na portfel trafi</dt><dd class="${promo?'promo-gradient':''}" ${promo?`style="${promoStyle(promo)}"`:''}>${money(shown.totalCreditGrosze/100)}</dd></div></dl>${promo?`<p class="topup-promo-note" style="${promoStyle(promo)}">${promoNote(shown)}</p>`:''}${window.RawCraftAccount?.checkoutMarkup()||'<p>Trwa ładowanie połączenia z kontem…</p>'}`);
 }
 
 const faqItems=config.faq;

@@ -16,6 +16,20 @@
     const bonusGrosze = amountGrosze >= policy.bonusFromGrosze ? Math.round(amountGrosze * policy.bonusPercent / 100) : 0;
     return { amountGrosze, walletCreditGrosze: amountGrosze, bonusGrosze, totalCreditGrosze: amountGrosze + bonusGrosze };
   }
+  /**
+   * Wallet promotion from the Lobby (/lobby promocja, e.g. Black Friday ×2): the wallet gets amount × multiplier.
+   * The regular bonus is part of that value (the Lobby credits max(amount × multiplier, amount + bonus)).
+   * Display only: the order and its bonus stay as quoted, the server adds the promotion when it credits.
+   */
+  function promote(base, promotion, now = Date.now()) {
+    if (!base) return base;
+    const multiplier = promotion && Number.isInteger(promotion.multiplier) && promotion.multiplier >= 2 && promotion.multiplier <= 10
+      && Number.isFinite(promotion.until) && promotion.until > now ? promotion.multiplier : 1;
+    if (multiplier === 1) return { ...base, promotionGrosze: 0, multiplier: 1, promotion: null, walletBonusGrosze: base.bonusGrosze };
+    const extra = Math.max(0, base.amountGrosze * multiplier - base.totalCreditGrosze);
+    const total = base.totalCreditGrosze + extra;
+    return { ...base, promotionGrosze: extra, totalCreditGrosze: total, walletBonusGrosze: total - base.amountGrosze, multiplier, promotion };
+  }
   const consentCopy = Object.freeze({ documents: 'Akceptuję regulamin i potwierdzam zapoznanie się z polityką prywatności.', immediate: 'Wyrażam zgodę na rozpoczęcie realizacji doładowania przed upływem 14 dni i przyjmuję do wiadomości utratę prawa do odstąpienia po jego pełnej realizacji.' });
-  root.RawCraftTopups = Object.freeze({ defaults, validate, quote, consentCopy });
+  root.RawCraftTopups = Object.freeze({ defaults, validate, quote, promote, consentCopy });
 })(typeof window !== 'undefined' ? window : globalThis);

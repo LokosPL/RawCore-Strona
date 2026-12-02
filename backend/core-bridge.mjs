@@ -4,6 +4,19 @@ import {validateCoreProfile,validateCoreIdentity,validateCheckoutRecipient} from
 import {createEventFeed} from './server-events.mjs';
 import {createRankingFeed} from './rankings.mjs';
 
+/** Wallet promotion announced by the Lobby (/lobby promocja): label, ×multiplier, end time and gradient colours. */
+export function parsePromotion(value,now=Date.now()){
+  if(value===null||value===undefined||typeof value!=='object'||Array.isArray(value))return null;
+  const {id,label,multiplier,until,from,to}=value;
+  const color=c=>Number.isInteger(c)&&c>=0&&c<=0xFFFFFF;
+  if(typeof id!=='string'||!/^[A-Z_]{2,24}$/.test(id))return null;
+  if(typeof label!=='string'||!label.trim()||label.length>32||/[\u0000-\u001f<>]/.test(label))return null;
+  if(!Number.isInteger(multiplier)||multiplier<2||multiplier>10)return null;
+  if(!Number.isSafeInteger(until)||until<=now||until>now+60*86400000)return null;
+  if(!color(from)||!color(to))return null;
+  return Object.freeze({id,label:label.trim(),multiplier,until,from,to});
+}
+
 export const bridgeToken=key=>createHmac('sha256',key).update('rawcraft/core-bridge/v1').digest('base64url');
 const unavailable=()=>Object.assign(new Error('Serwer Minecraft jest chwilowo niedostępny. Spróbuj ponownie za chwilę.'),{status:503});
 
@@ -13,6 +26,7 @@ export function createCoreBridge({key,now=Date.now,waitMs=7000,timeoutMs=11000,l
   const expected='Bearer '+bridgeToken(key),pending=new Map();
   const eventFeed=createEventFeed({now});
   const rankingFeed=createRankingFeed({now});
+  let promotion=null;
   let instance='',lastSeen=0,ready=false,waiting=null,closed=false,features={},lastSuccessAt=null,lastFailureAt=null,failures=0,successes=0;
   const available=()=>!closed&&ready&&!!instance&&now()-lastSeen<leaseMs;
   const reply=(res,status,value)=>{if(!res.destroyed&&!res.writableEnded){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value));}};
@@ -50,6 +64,7 @@ export function createCoreBridge({key,now=Date.now,waitMs=7000,timeoutMs=11000,l
     if(waiting){reply(res,409,{error:'Odbiór jest już aktywny.'});return true;}
     if(instance&&instance!==data.instance){eventFeed.clear();rankingFeed.clear();}
     instance=data.instance;lastSeen=now();ready=data.ready;features={walletTopups:data.features?.walletTopups===true,testMode:data.features?.testMode===true,liveMode:data.features?.liveMode===true,ownerIdentity:data.features?.ownerIdentity===true,guestCheckout:data.features?.guestCheckout===true};
+    if(data.promotion!==undefined)promotion=parsePromotion(data.promotion,now());
     if(data.events!==undefined)eventFeed.accept(data.events);
     if(data.rankings!==undefined)rankingFeed.accept(data.rankings);
     if(data.result!==undefined&&data.result!==null){
@@ -69,12 +84,12 @@ export function createCoreBridge({key,now=Date.now,waitMs=7000,timeoutMs=11000,l
     wake();return true;
   }
   function close(){
-    closed=true;ready=false;eventFeed.clear();rankingFeed.clear();
+    closed=true;ready=false;promotion=null;eventFeed.clear();rankingFeed.clear();
     if(waiting){clearTimeout(waiting.timer);reply(waiting.res,503,{error:'Most został zatrzymany.'});waiting=null;}
     for(const job of pending.values()){clearTimeout(job.timer);job.reject(unavailable());}pending.clear();
   }
   const supportsTopup=test=>available()&&features.walletTopups&&typeof test==='boolean'&&(test?features.testMode:features.liveMode);
-  return {get available(){return available();},get ownerIdentity(){return available()&&features.ownerIdentity;},get walletTopups(){return available()&&features.walletTopups&&(features.testMode||features.liveMode);},supportsTopup,handle,close,diagnostics:()=>({connected:available(),ready,lastSeenAt:lastSeen||null,leaseMs,pendingRequests:pending.size,lastSuccessAt,lastFailureAt,successes,failures,capabilities:{...features}}),events:()=>eventFeed.read(available()),rankings:()=>rankingFeed.read(available()),rankingSkinAllowed:rankingFeed.skinAllowed,
+  return {get available(){return available();},get ownerIdentity(){return available()&&features.ownerIdentity;},get walletTopups(){return available()&&features.walletTopups&&(features.testMode||features.liveMode);},supportsTopup,handle,close,diagnostics:()=>({connected:available(),ready,lastSeenAt:lastSeen||null,leaseMs,pendingRequests:pending.size,lastSuccessAt,lastFailureAt,successes,failures,capabilities:{...features}}),events:()=>eventFeed.read(available()),promotion:()=>available()&&promotion&&promotion.until>now()?{...promotion}:null,rankings:()=>rankingFeed.read(available()),rankingSkinAllowed:rankingFeed.skinAllowed,
     get guestCheckout(){return available()&&features.guestCheckout&&features.walletTopups;},
     recipient:nickname=>{
       if(!available()||!features.guestCheckout||typeof nickname!=='string'||!/^[A-Za-z0-9_]{3,16}$/.test(nickname))return Promise.reject(unavailable());
