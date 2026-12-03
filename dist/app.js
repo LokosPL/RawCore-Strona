@@ -49,11 +49,26 @@ const promoStyle=p=>`--promo-from:${promoHex(p.from)};--promo-to:${promoHex(p.to
 function promoActive(){return promotion&&promotion.until>Date.now()?promotion:null;}
 function promoEnds(p){return new Date(p.until).toLocaleString('pl-PL',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
 function promoLeft(p){let s=Math.max(0,Math.floor((p.until-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60),sec=String(s%60).padStart(2,'0');return d?`${d} d ${h} h ${m} min`:h?`${h} h ${m} min ${sec} s`:`${m} min ${sec} s`;}
+function promoParts(p){let s=Math.max(0,Math.floor((p.until-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;return {d,h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};}
+function promoClock(p){const t=promoParts(p),pad=v=>String(v).padStart(2,'0');const cell=(key,value,label)=>`<span class="promo-clock-cell"><b data-clock="${key}">${value}</b><i>${label}</i></span>`;return `<span class="promo-clock" data-promo-clock role="timer" aria-label="Do końca promocji ${promoLeft(p)}">${t.d?cell('d',t.d,'dni'):''}${cell('h',pad(t.h),'godz')}${cell('m',pad(t.m),'min')}${cell('s',pad(t.s),'sek')}</span>`;}
+function tickClocks(p){const t=promoParts(p),pad=v=>String(v).padStart(2,'0');document.querySelectorAll('[data-promo-clock]').forEach(el=>{for(const [k,v] of [['d',t.d],['h',pad(t.h)],['m',pad(t.m)],['s',pad(t.s)]]){const cell=el.querySelector(`[data-clock="${k}"]`);if(cell&&cell.textContent!==String(v)){cell.textContent=v;cell.classList.remove('tick');void cell.offsetWidth;cell.classList.add('tick');}}if(t.s===0)el.setAttribute('aria-label','Do końca promocji '+promoLeft(p));});}
+/** Home page: the shop banner turns into the promotion card while a Lobby promotion is live. */
+function homePromo(){
+  const copy=document.querySelector('.shop-banner-copy');if(!copy)return;
+  const banner=copy.closest('.shop-banner'),p=promoActive();
+  copy.querySelector('.home-promo')?.remove();banner.classList.toggle('has-promotion',!!p);
+  if(!p){banner.removeAttribute('style');return;}
+  banner.setAttribute('style',promoStyle(p));
+  let example='';try{const q=topupView(window.RawCraftTopups.quote(10000,config.topup));example=`Wpłacasz <b>${money(q.amountGrosze/100)}</b> → na portfel <b class="promo-gradient">${money(q.totalCreditGrosze/100)}</b>`;}catch{}
+  const box=document.createElement('div');box.className='home-promo';
+  box.innerHTML=`<span class="promo-chip">${icon('bolt')} ${esc(p.label)} ×${p.multiplier}</span><p>${example}</p>${promoClock(p)}`;
+  const title=copy.querySelector('h2');if(title)title.after(box);else copy.prepend(box);
+}
 function topupView(base){return window.RawCraftTopups.promote(base,promoActive());}
 function promoBanner(){
   const p=promoActive();if(!p)return '';
   let shown;try{shown=topupView(window.RawCraftTopups.quote(topupAmount,config.topup));}catch{}
-  return `<section class="promo-banner" style="${promoStyle(p)}" aria-label="Promocja ${esc(p.label)}"><span class="promo-banner-glow" aria-hidden="true"></span><span class="promo-banner-sparks" aria-hidden="true"></span><div class="promo-banner-main"><span class="promo-eyebrow">${icon('bolt')} PROMOCJA TRWA</span><strong class="promo-gradient promo-title">${esc(p.label)}</strong><p><b class="promo-gradient promo-multiplier">×${p.multiplier}</b> wartości każdego doładowania portfela.${shown?` Wpłacasz <b>${money(shown.amountGrosze/100)}</b>, na portfel trafia <b class="promo-gradient" data-promo-example>${money(shown.totalCreditGrosze/100)}</b>.`:''}</p></div><div class="promo-banner-clock"><span>Kończy się za</span><strong data-promo-left>${promoLeft(p)}</strong><small>${esc(promoEnds(p))}</small></div></section>`;
+  return `<section class="promo-banner" style="${promoStyle(p)}" aria-label="Promocja ${esc(p.label)}"><span class="promo-banner-glow" aria-hidden="true"></span><span class="promo-banner-sparks" aria-hidden="true"></span><div class="promo-banner-main"><span class="promo-eyebrow">${icon('bolt')} PROMOCJA TRWA</span><strong class="promo-gradient promo-title">${esc(p.label)}</strong><p><b class="promo-gradient promo-multiplier">×${p.multiplier}</b> wartości każdego doładowania portfela.${shown?` Wpłacasz <b>${money(shown.amountGrosze/100)}</b>, na portfel trafia <b class="promo-gradient" data-promo-example>${money(shown.totalCreditGrosze/100)}</b>.`:''}</p></div><div class="promo-banner-clock"><span>Kończy się za</span>${promoClock(p)}<small>do ${esc(promoEnds(p))}</small></div></section>`;
 }
 function promoChip(p){return p?`<span class="promo-chip" style="${promoStyle(p)}">${esc(p.label)} ×${p.multiplier}</span>`:'';}
 function promoNote(quote){
@@ -77,7 +92,7 @@ function promoRibbon(){
   ribbon.querySelector('[data-promo-dismiss]').addEventListener('click',()=>{try{sessionStorage.setItem(promoDismissKey(p),'1');}catch{}ribbon.remove();});
 }
 function refreshPromotionViews(){
-  promoRibbon();
+  promoRibbon();homePromo();
   const slot=document.querySelector('[data-promo-banner]');
   if(slot){slot.innerHTML=promoBanner();updateTopupUI(null);}
 }
@@ -86,11 +101,11 @@ window.addEventListener('rawcraft:promotion',event=>{
   if(JSON.stringify(next)===JSON.stringify(promotion))return;
   promotion=next;refreshPromotionViews();
 });
-window.addEventListener('rawcraft:route-ready',promoRibbon);
+window.addEventListener('rawcraft:route-ready',()=>{promoRibbon();homePromo();});
 setInterval(()=>{
   if(!promotion)return;
   if(!promoActive()){promotion=null;refreshPromotionViews();return;}
-  const left=promoLeft(promotion);document.querySelectorAll('[data-promo-left]').forEach(el=>{el.textContent=left;});
+  const left=promoLeft(promotion);document.querySelectorAll('[data-promo-left]').forEach(el=>{el.textContent=left;});tickClocks(promotion);
 },1000);
 
 const main=document.querySelector('main');
@@ -117,7 +132,7 @@ function shop(){
         <section class="topup-selector panel" aria-labelledby="topup-title"><div class="topup-heading"><span class="topup-symbol">${icon('nova-wallet')}</span><div><span class="shop-eyebrow">TWOJA NASTĘPNA PRZYGODA</span><h2 id="topup-title">Ile chcesz doładować?</h2></div></div><form id="shop-customer" class="shop-customer" aria-label="Dane odbiorcy doładowania" novalidate><div class="shop-customer-fields"><label for="shop-nickname">Nick<span class="shop-customer-input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v8H8zM5 21v-6h14v6M9 15v6m6-6v6"/></svg><input id="shop-nickname" class="input" name="nickname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="3" maxlength="16" placeholder="Twój nick w Minecraft" required aria-invalid="false" aria-describedby="shop-customer-feedback"></span></label><label for="shop-email">Adres e-mail<span class="shop-customer-input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><input id="shop-email" class="input" name="email" type="email" autocomplete="email" maxlength="254" placeholder="twoj@email.pl" required aria-invalid="false" aria-describedby="shop-customer-feedback"></span></label></div><div id="shop-customer-feedback" role="status"></div></form>
           <div class="topup-amount-row"><label for="topup-amount">Kwota doładowania</label><div class="topup-number-wrap"><input id="topup-amount" type="number" min="${policy.minGrosze/100}" max="${policy.maxGrosze/100}" step="${policy.stepGrosze/100}" value="${amount}" inputmode="decimal" aria-describedby="topup-error"><span>zł</span></div></div>
           <div class="topup-range-wrap"><input id="topup-range" class="topup-range" type="range" min="${policy.minGrosze/100}" max="${policy.maxGrosze/100}" step="${policy.stepGrosze/100}" value="${amount}" style="--range-fill:${percent}%" aria-label="Kwota doładowania" aria-valuetext="${money(amount)}"><div class="topup-range-labels"><span>${money(policy.minGrosze/100)}</span><span>${money(policy.maxGrosze/100)}</span></div></div>
-          <div class="topup-presets" role="group" aria-label="Szybki wybór kwoty">${policy.presets.map(value=>`<button type="button" data-topup-preset="${value}" aria-pressed="${value===topupAmount}">${money(value/100).replace(',00','')}</button>`).join('')}</div>
+          <div class="topup-presets" role="group" aria-label="Szybki wybór kwoty">${policy.presets.map(value=>`<button type="button" data-topup-preset="${value}" aria-pressed="${value===topupAmount}"><span>${money(value/100).replace(',00','')}</span><small data-preset-credit>${presetCredit(value)}</small></button>`).join('')}</div>
           <p id="topup-error" class="topup-error" role="status"></p>
           <div class="topup-bonus-callout ${quote.bonusGrosze||promo?'has-bonus':''} ${promo?'has-promotion':''}" data-bonus-callout ${promo?`style="${promoStyle(promo)}"`:''}>${bonusCallout(quote)}</div>
         </section>
@@ -132,6 +147,8 @@ function syncConsents(){document.querySelectorAll('[data-consent]').forEach(inpu
 function clearConsents(){shopConsents.documents=false;shopConsents.immediate=false;syncConsents();}
 
 function bonusMessage(quote){return quote.bonusGrosze?`Do tej kwoty doliczamy ${money(quote.bonusGrosze/100)} bonusu.`:`Do bonusu brakuje ${money((config.topup.bonusFromGrosze-quote.amountGrosze)/100)}.`;}
+/** What a preset really puts on the wallet (regular bonus and the live promotion included); empty when it is just the price. */
+function presetCredit(value){try{const q=topupView(window.RawCraftTopups.quote(value,config.topup));return q.totalCreditGrosze>q.amountGrosze?'→ '+money(q.totalCreditGrosze/100).replace(',00',''):'';}catch{return '';}}
 function updateTopupUI(source){
   const field=document.querySelector('#topup-amount'), range=document.querySelector('#topup-range');if(!field||!range)return;
   let quote;
@@ -143,7 +160,7 @@ function updateTopupUI(source){
   for(const [key,value] of [['total',quote?.totalCreditGrosze],['paid',quote?.amountGrosze],['bonus',quote?.walletBonusGrosze]])document.querySelector('[data-topup-'+key+']').textContent=valid?(key==='bonus'?'+':'')+money(value/100):'—';
   const promo=quote?.promotion||null,total=document.querySelector('[data-topup-total]');
   total.classList.toggle('promo-gradient',!!promo);if(promo)total.setAttribute('style',promoStyle(promo));else total.removeAttribute('style');
-  const chip=document.querySelector('[data-promo-chip]');if(chip)chip.innerHTML=promoChip(promo);
+  const presets=document.querySelector('.topup-presets');if(presets){if(promo)presets.setAttribute('style',promoStyle(promo));else presets.removeAttribute('style');}const chip=document.querySelector('[data-promo-chip]');if(chip)chip.innerHTML=promoChip(promo);
   const note=document.querySelector('[data-promo-note]');if(note){note.hidden=!promo;note.innerHTML=promo?promoNote(quote):'';if(promo)note.setAttribute('style',promoStyle(promo));}
   const example=document.querySelector('[data-promo-example]');if(example&&valid)example.textContent=money(quote.totalCreditGrosze/100);
   window.RawCraftCoins?.update(document.querySelector('[data-coin-pile]'),quote?.amountGrosze??null,config.topup.maxGrosze);
@@ -152,7 +169,7 @@ function updateTopupUI(source){
   range.value=String(topupAmount/100);
   range.style.setProperty('--range-fill',(topupAmount-config.topup.minGrosze)/(config.topup.maxGrosze-config.topup.minGrosze)*100+'%');
   range.setAttribute('aria-valuetext',money(topupAmount/100));
-  document.querySelectorAll('[data-topup-preset]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.topupPreset)===topupAmount)));
+  document.querySelectorAll('[data-topup-preset]').forEach(button=>{button.setAttribute('aria-pressed',String(Number(button.dataset.topupPreset)===topupAmount));const credit=button.querySelector('[data-preset-credit]');if(credit){credit.textContent=presetCredit(Number(button.dataset.topupPreset));button.classList.toggle('has-credit',!!credit.textContent);button.classList.toggle('is-promo',!!promo&&!!credit.textContent);}});
   const callout=document.querySelector('[data-bonus-callout]');
   callout.innerHTML=bonusCallout(quote);
   callout.classList.toggle('has-bonus',quote.bonusGrosze>0||!!promo);callout.classList.toggle('has-promotion',!!promo);
