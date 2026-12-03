@@ -608,7 +608,7 @@ ale nie jest formalnym warunkiem złożenia oświadczenia.
     {
       "dzial": "Pierwsze kroki",
       "pytanie": "Co mogę robić w Lobby, zanim wejdę na tryb?",
-      "odpowiedz": "W Lobby czeka parkour, codzienne Koło fortuny, ukryte prezenty i skrzynia Lobby. Wpisz /wyspa, aby dostać własną latającą wyspę: niszczysz magiczny blok, odblokowujesz 6 tierów, znajdujesz skrzynie z monetami RawCoins i kluczami, a od tieru 3 stawiasz osadę z generatorami RawCoins, które zbierają monety także, gdy jesteś offline."
+      "odpowiedz": "W Lobby czeka parkour, codzienne Koło fortuny, ukryte prezenty i Skrzynia Lobby otwierana za RawCoins. Wpisz /wyspa, aby dostać własną latającą wyspę: niszczysz magiczny blok, odblokowujesz 6 tierów, znajdujesz skrzynie z monetami RawCoins, a od tieru 3 stawiasz osadę z generatorami RawCoins, które zbierają monety także, gdy jesteś offline."
     },
     {
       "dzial": "Pomoc i społeczność",
