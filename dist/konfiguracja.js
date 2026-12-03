@@ -601,6 +601,16 @@ ale nie jest formalnym warunkiem złożenia oświadczenia.
       "odpowiedz": "Zamówienie zostało utworzone, ale strona nie otrzymała jeszcze potwierdzenia wpłaty. Niedokończone zamówienia z tym statusem są ukrywane w Twojej historii po 3 dniach. Samo ukrycie wpisu nie jest anulowaniem ani zwrotem płatności."
     },
     {
+      "dzial": "Sklep i doładowania",
+      "pytanie": "Czym są promocje portfela (np. Black Friday ×2)?",
+      "odpowiedz": "W czasie promocji każde doładowanie portfela jest mnożone, np. ×2: wpłacasz 100 zł, a na portfel trafia 200 zł. Trwającą promocję widać na pasku u dołu strony, na stronie głównej i w sklepie razem z licznikiem do końca. Promocja jest doliczana, gdy serwer potwierdzi wpłatę — opłać zamówienie przed końcem licznika."
+    },
+    {
+      "dzial": "Pierwsze kroki",
+      "pytanie": "Co mogę robić w Lobby, zanim wejdę na tryb?",
+      "odpowiedz": "W Lobby czeka parkour, codzienne Koło fortuny, ukryte prezenty i skrzynia Lobby. Wpisz /wyspa, aby dostać własną latającą wyspę: niszczysz magiczny blok, odblokowujesz 6 tierów, znajdujesz skrzynie z monetami RawCoins i kluczami, a od tieru 3 stawiasz osadę z generatorami RawCoins, które zbierają monety także, gdy jesteś offline."
+    },
+    {
       "dzial": "Pomoc i społeczność",
       "pytanie": "Gdzie sprawdzę wydarzenia na serwerze?",
       "odpowiedz": "Na stronie głównej otwórz kafelek „Wydarzenia”, aby zobaczyć terminarz. W grze wpisz /wydarzenia. Przy wydarzeniu sprawdzisz dostępne terminy i jego aktualny stan."
