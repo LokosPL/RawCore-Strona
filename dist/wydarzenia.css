@@ -146,3 +146,30 @@
 .event-plan-heading{padding-right:28px}.event-plan-heading h2{min-width:0;overflow-wrap:normal}#modal:has(.event-plan)>.dialog-close,#modal:has(.notifications-view)>.dialog-close{z-index:3}
 
 .event-reminder[aria-pressed="true"]{color:#f8d25d;border-color:#dfbf4a88;background:#dfbd3c12}.event-reminder[aria-busy="true"]{cursor:wait;opacity:.65}.event-reminder:focus-visible{outline:1px solid #e9c751;outline-offset:2px}.event-reminder.is-confirmed .events-icon{animation:event-reminder-confirm .38s ease-out}@keyframes event-reminder-confirm{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.event-reminder.is-confirmed .events-icon{animation:none}}
+
+/* Plan wydarzeń na dole strony głównej */
+.events-agenda{margin-top:22px;padding:22px 24px}
+.events-agenda .section-mini-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.events-agenda .section-mini-heading h2{display:flex;align-items:center;gap:10px;margin:0}
+.events-agenda-source{font-size:.82rem;color:var(--muted,#9aa8b8);display:inline-flex;align-items:center;gap:6px}
+.events-agenda-source.is-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#58d68d;box-shadow:0 0 0 4px rgba(88,214,141,.18);animation:agenda-pulse 2s ease-in-out infinite}
+@keyframes agenda-pulse{50%{box-shadow:0 0 0 7px rgba(88,214,141,0)}}
+.events-agenda-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.events-agenda-day h3{font-size:.86rem;letter-spacing:.02em;color:var(--muted,#9aa8b8);margin:0 0 8px;font-weight:600}
+.events-agenda-day ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.events-agenda-item{width:100%;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"icon title state" "time time clock";align-items:center;gap:2px 12px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.events-agenda-item:hover,.events-agenda-item:focus-visible{transform:translateY(-1px);border-color:rgba(255,201,77,.45);background:rgba(255,201,77,.06)}
+.events-agenda-item.is-active{border-color:rgba(88,214,141,.5);background:linear-gradient(120deg,rgba(88,214,141,.12),rgba(88,214,141,.02))}
+.events-agenda-item.is-paused{opacity:.7}
+.events-agenda-item time{grid-area:time;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted,#9aa8b8);margin-top:4px}
+.events-agenda-item .events-icon{grid-area:icon;width:22px;height:22px}
+.events-agenda-title{grid-area:title;display:grid;min-width:0}
+.events-agenda-title strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.events-agenda-title small{color:var(--muted,#9aa8b8);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.events-agenda-item .event-state{grid-area:state;justify-self:end}
+.events-agenda-time{grid-area:clock;justify-self:end;margin-top:4px;font-size:.78rem;color:var(--muted,#9aa8b8);font-variant-numeric:tabular-nums}
+.events-agenda-empty{margin:4px 0 0;color:var(--muted,#9aa8b8)}
+.events-agenda-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:.86rem;color:var(--muted,#9aa8b8)}
+.events-agenda-foot code{background:rgba(255,255,255,.07);padding:2px 7px;border-radius:6px;color:inherit}
+@media (max-width:560px){.events-agenda{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){.events-agenda-item,.events-agenda-source.is-live::before{transition:none;animation:none}}

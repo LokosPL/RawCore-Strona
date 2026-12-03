@@ -37,11 +37,27 @@
   const rows=entries(),status=feedStatus(),key=JSON.stringify([status,data?.automaticEnabled,rows.map(i=>[i.id,i.title,i.description,i.status,i.startsAt,i.endsAt,i.rewards,i.requirements])]);
   if(state.key===key){updateTimes();return;}state.key=key;
   if(document.querySelector('#modal[open] .event-plan'))plan(undefined,true);
-  renderCard(state,rows,status);
+  renderCard(state,rows,status);renderAgenda(state,rows,status);
   const track=state.host.querySelector('.events-track');
   if(rows.length){track.innerHTML=`<span class="events-group">${rows.map(i=>chip(i)).join('')}</span><span class="events-group events-clone" aria-hidden="true">${rows.map(i=>chip(i,true)).join('')}</span>`;}
   else track.innerHTML=`<span class="events-group"><span class="events-placeholder">${status!=='live'?'Plan wydarzeń z serwera · /wydarzenia':data?.automaticEnabled===false?'Automatyczne wydarzenia wstrzymane':'Brak nadchodzących wydarzeń'}</span></span>`;
   state.resize?.disconnect();state.resize?.observe(state.host.querySelector('.events-viewport'));state.resize?.observe(track.firstElementChild);measure(state);
+ }
+ function dayKey(time){try{return new Intl.DateTimeFormat('en-CA',{timeZone:data?.timeZone||'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(time);}catch{return '';}}
+ function hour(time){try{return new Intl.DateTimeFormat('pl-PL',{timeZone:data?.timeZone||'Europe/Warsaw',hour:'2-digit',minute:'2-digit'}).format(time);}catch{return '—';}}
+ function dayLabel(time){
+  const key=dayKey(time),today=dayKey(now()),tomorrow=dayKey(now()+86400000);
+  let name='';try{name=new Intl.DateTimeFormat('pl-PL',{timeZone:data?.timeZone||'Europe/Warsaw',weekday:'long',day:'numeric',month:'long'}).format(time);}catch{}
+  if(key!==today&&key!==tomorrow)name=name.charAt(0).toUpperCase()+name.slice(1);
+  return (key===today?'Dziś · ':key===tomorrow?'Jutro · ':'')+name;
+ }
+ /** Plan wydarzeń na dole strony głównej: najbliższe 7 dni prosto z Survivala, pogrupowane po dniach. */
+ function renderAgenda(state,rows,status){
+  const host=state.agenda;if(!host?.isConnected)return;
+  const source=status==='live'?'Na żywo z serwera Survival':status==='stale'?'Ostatni znany plan · czekamy na serwer':'Czekamy na terminarz z serwera';
+  const days=new Map();for(const item of rows){const start=item.status==='active'?now():item.startsAt;const key=dayKey(start);if(!days.has(key))days.set(key,{time:start,items:[]});days.get(key).items.push(item);}
+  const body=rows.length?[...days.values()].map(day=>`<div class="events-agenda-day"><h3>${safe(dayLabel(day.time))}</h3><ul>${day.items.map(item=>`<li><button type="button" class="events-agenda-item ${status==='live'&&item.status==='active'?'is-active':item.status==='paused'?'is-paused':''}" data-event-detail="${safe(item.id)}"><time datetime="${new Date(item.startsAt).toISOString()}">${hour(item.startsAt)}–${hour(item.endsAt)}</time>${svg(eventIcon(item.type))}<span class="events-agenda-title"><strong>${safe(item.title)}</strong><small>${safe(item.description||'')}</small></span><span class="event-state ${status==='live'&&item.status==='active'?'is-active':item.status==='paused'?'is-paused':''}">${stateLabel(item)}</span><span class="events-agenda-time" data-event-time="${safe(item.id)}">${timeLabel(item)}</span></button></li>`).join('')}</ul></div>`).join(''):`<p class="events-agenda-empty">${status==='live'?(data?.automaticEnabled===false?'Automatyczne wydarzenia są wstrzymane — administracja ogłosi kolejne terminy.':'Na razie nie ma zaplanowanych wydarzeń. Zajrzyj później!'):'Plan pojawi się, gdy serwer Survival prześle terminarz.'}</p>`;
+  host.innerHTML=`<div class="section-mini-heading"><h2 id="events-agenda-title">${svg('calendar')}Plan wydarzeń</h2><span class="events-agenda-source ${status==='live'?'is-live':''}">${source}</span></div><div class="events-agenda-days">${body}</div><div class="events-agenda-foot"><span>W grze wpisz <code>/wydarzenia</code> — tam zapiszesz się na przypomnienie.</span><button type="button" class="mini-link" data-events-plan>Szczegóły i przypomnienia ${svg('arrow')}</button></div>`;
  }
  function renderCard(state,rows,status){
   const preview=state.card?.querySelector('[data-events-preview]');if(!preview)return;
@@ -118,7 +134,9 @@
   const host=document.createElement('section');host.className='events-strip';host.setAttribute('aria-label','Wydarzenia na serwerze');
   host.innerHTML=`<span class="events-strip-label">${svg('calendar')}<span>Wydarzenia</span></span><div class="events-viewport"><div class="events-track"></div></div><div class="events-actions"><button class="events-pause" type="button" aria-label="Zatrzymaj przewijanie" aria-pressed="false" hidden>${svg('pause')}</button><button class="events-plan-button" type="button" data-events-plan>Plan ${svg('arrow')}</button></div>`;
   hero.closest('.home-intro').append(host);
-  const state={host,card:main.querySelector('.events-tile'),key:'',visible:true,visibleNodes:new Set(),fetching:false,timer:0,clock:0,controller:null,resize:null,visibility:null};current=state;
+  const content=main.querySelector('.home-content');let agenda=null;
+  if(content){agenda=document.createElement('section');agenda.className='events-agenda panel';agenda.setAttribute('aria-labelledby','events-agenda-title');content.append(agenda);}
+  const state={host,agenda,card:main.querySelector('.events-tile'),key:'',visible:true,visibleNodes:new Set(),fetching:false,timer:0,clock:0,controller:null,resize:null,visibility:null};current=state;
   if(typeof ResizeObserver==='function')state.resize=new ResizeObserver(()=>measure(state));
   if(typeof IntersectionObserver==='function'){state.visibility=new IntersectionObserver(entries=>{for(const entry of entries){const visible=entry.isIntersecting;visible?state.visibleNodes.add(entry.target):state.visibleNodes.delete(entry.target);if(entry.target===host){host.classList.toggle('is-in-view',visible);if(visible)host.classList.add('events-entered');}}state.visible=state.visibleNodes.size>0;if(state.visible&&Date.now()-fetchedAt>15000)refresh(state);});state.visibility.observe(host);if(state.card)state.visibility.observe(state.card);}else host.classList.add('is-in-view','events-entered');
   host.querySelector('.events-pause').addEventListener('click',event=>{const button=event.currentTarget,paused=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Wznów przewijanie':'Zatrzymaj przewijanie');button.innerHTML=svg(paused?'play':'pause');host.classList.toggle('is-paused',paused);});
