@@ -4,17 +4,29 @@ import {validateCoreProfile,validateCoreIdentity,validateCheckoutRecipient} from
 import {createEventFeed} from './server-events.mjs';
 import {createRankingFeed} from './rankings.mjs';
 
-/** Wallet promotion announced by the Lobby (/lobby promocja): label, ×multiplier, end time and gradient colours. */
+/**
+ * Wallet promotion announced by the Lobby (/lobby promocja or RAWCRAFT Control): label, end time, gradient colours and
+ * the bonus: a multiplier in percent (120 = ×1,2, 200 = ×2) or a fixed extra from a minimum top-up (grosze). Older
+ * Lobbies send only a whole "multiplier" (2–10).
+ */
 export function parsePromotion(value,now=Date.now()){
   if(value===null||value===undefined||typeof value!=='object'||Array.isArray(value))return null;
-  const {id,label,multiplier,until,from,to}=value;
+  const {id,label,until,from,to}=value;
   const color=c=>Number.isInteger(c)&&c>=0&&c<=0xFFFFFF;
   if(typeof id!=='string'||!/^[A-Z_]{2,24}$/.test(id))return null;
   if(typeof label!=='string'||!label.trim()||label.length>32||/[\u0000-\u001f<>]/.test(label))return null;
-  if(!Number.isInteger(multiplier)||multiplier<2||multiplier>10)return null;
   if(!Number.isSafeInteger(until)||until<=now||until>now+60*86400000)return null;
   if(!color(from)||!color(to))return null;
-  return Object.freeze({id,label:label.trim(),multiplier,until,from,to});
+  let percent=0,flat=0,min=0;
+  if(value.flat!==undefined){
+    flat=value.flat;min=value.min;
+    if(!Number.isSafeInteger(flat)||flat<100||flat>100000||!Number.isSafeInteger(min)||min<flat||min>1000000)return null;
+  }else if(value.percent!==undefined){
+    percent=value.percent;if(!Number.isInteger(percent)||percent<105||percent>1000)return null;
+  }else{
+    const m=value.multiplier;if(!Number.isInteger(m)||m<2||m>10)return null;percent=m*100;
+  }
+  return Object.freeze({id,label:label.trim(),until,from,to,percent,flat,min,multiplier:percent?percent/100:1});
 }
 
 export const bridgeToken=key=>createHmac('sha256',key).update('rawcraft/core-bridge/v1').digest('base64url');

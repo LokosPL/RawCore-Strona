@@ -603,7 +603,7 @@ ale nie jest formalnym warunkiem złożenia oświadczenia.
     {
       "dzial": "Sklep i doładowania",
       "pytanie": "Czym są promocje portfela (np. Black Friday ×2)?",
-      "odpowiedz": "W czasie promocji każde doładowanie portfela jest mnożone, np. ×2: wpłacasz 100 zł, a na portfel trafia 200 zł. Trwającą promocję widać na pasku u dołu strony, na stronie głównej i w sklepie razem z licznikiem do końca. Promocja jest doliczana, gdy serwer potwierdzi wpłatę — opłać zamówienie przed końcem licznika."
+      "odpowiedz": "W czasie promocji doładowanie portfela jest mnożone (np. ×1,2: wpłacasz 100 zł, a na portfel trafia 120 zł; ×2: 200 zł) albo dostaje stały dodatek od określonej kwoty (np. +50 zł do każdego doładowania od 100 zł). Promocje mają swój terminarz na cały rok — Walentynki, Wielkanoc, Majówka, Dzień Dziecka, wakacje, powrót do szkoły, Halloween, Black Friday, Mikołajki, Święta i Nowy Rok — i ruszają, gdy któryś tryb gry jest otwarty. Trwającą promocję widać na pasku u dołu strony, na stronie głównej i w sklepie razem z licznikiem do końca. Promocja jest doliczana, gdy serwer potwierdzi wpłatę — opłać zamówienie przed końcem licznika."
     },
     {
       "dzial": "Pierwsze kroki",

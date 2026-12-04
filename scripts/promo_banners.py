@@ -25,6 +25,11 @@ THEMES = {
     'wielkanoc': ('WIELKANOC', 0xFFF094, 0xEEB4FF, 'eggs', 'Jajko z niespodzianką'),
     'lato': ('LATO', 0xFFE98B, 0x89E5B0, 'sun', 'Słońce, plaża i większy portfel'),
     'nowy-rok': ('NOWY ROK', 0xFFF08C, 0xFFA94D, 'confetti', 'Zacznij rok z hukiem'),
+    'walentynki': ('WALENTYNKI', 0xFF8FB1, 0xFF5D8F, 'hearts', 'Portfel też dostaje serduszko'),
+    'majowka': ('MAJÓWKA', 0xFFE1E1, 0xFF5D5D, 'majowka', 'Grill, słońce i większy portfel'),
+    'dzien-dziecka': ('DZIEŃ DZIECKA', 0xFFD36B, 0x7FD6FF, 'balloons', 'Dziś każdy dostaje więcej'),
+    'powrot-do-szkoly': ('POWRÓT DO SZKOŁY', 0x9CF2FF, 0xFFD36B, 'school', 'Portfel wraca silniejszy'),
+    'mikolajki': ('MIKOŁAJKI', 0xFF6B6B, 0xFFF4D6, 'gifts', 'Mikołaj zajrzał do portfela'),
 }
 
 
@@ -88,6 +93,29 @@ def layer(theme, rnd, a, b):
         elif kind == 'sun':
             r = s * 1.4
             d.ellipse((x - r, y - r, x + r, y + r), fill=color[:3] + (alpha // 3,))
+        elif kind == 'hearts':
+            k = s * .9
+            c = rnd.choice([(255, 143, 177), (255, 93, 143), (255, 194, 212)]) + (alpha,)
+            d.ellipse((x - k, y - k * .6, x, y + k * .2), fill=c); d.ellipse((x, y - k * .6, x + k, y + k * .2), fill=c)
+            d.polygon([(x - k * .95, y - k * .05), (x + k * .95, y - k * .05), (x, y + k)], fill=c)
+        elif kind == 'majowka':
+            ang = rnd.uniform(0, math.pi); w, h = s * .7, s * .28
+            c = rnd.choice([(255, 255, 255), (255, 75, 75)]) + (alpha,)
+            d.polygon([(x + px * math.cos(ang) - py * math.sin(ang), y + px * math.sin(ang) + py * math.cos(ang)) for px, py in [(-w, -h), (w, -h), (w, h), (-w, h)]], fill=c)
+        elif kind == 'balloons':
+            r = s * .9
+            c = rnd.choice([(255, 211, 107), (127, 214, 255), (255, 143, 177), (137, 229, 176), (201, 167, 255)]) + (alpha,)
+            d.line((x, y + r * 1.2, x + 4, y + r * 2.6), fill=(230, 236, 245, alpha // 2), width=2)
+            d.ellipse((x - r * .8, y - r, x + r * .8, y + r * 1.2), fill=c)
+        elif kind == 'school':
+            d.text((x, y), rnd.choice('ABC123+=?'), font=ImageFont.truetype(FONT, int(s * 1.4)), fill=color, anchor='mm')
+        elif kind == 'gifts':
+            if rnd.random() < .35:
+                g = s * .8
+                d.rectangle((x - g, y - g * .7, x + g, y + g * .8), fill=(255, 107, 107, alpha))
+                d.rectangle((x - g * .15, y - g * .7, x + g * .15, y + g * .8), fill=(255, 212, 94, alpha))
+            else:
+                snowflake(d, x, y, s, (235, 246, 255, alpha), max(2, int(s / 9)))
         elif kind == 'confetti':
             ang = rnd.uniform(0, math.pi)
             w, h = s * .7, s * .28
@@ -117,7 +145,7 @@ def banner(theme):
     img.alpha_composite(layer(theme, rnd, a, b))
     d = ImageDraw.Draw(img)
     # title in a left-to-right gradient
-    font = ImageFont.truetype(FONT, 104 if len(title) < 10 else 84)
+    font = ImageFont.truetype(FONT, 104 if len(title) < 10 else 84 if len(title) < 14 else 70)
     text = Image.new('L', (W, H), 0)
     ImageDraw.Draw(text).text((70, 205), title, font=font, fill=255, anchor='ls')
     grad = Image.new('RGBA', (W, H))
