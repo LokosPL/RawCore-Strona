@@ -8,6 +8,7 @@ import { createApi } from './backend/api.mjs';
 import { createCoreBridge } from './backend/core-bridge.mjs';
 import { readConfig } from './scripts/check-config.mjs';
 import { createContentStore } from './backend/content-store.mjs';
+import { createPanelNews } from './backend/panel-news.mjs';
 const root = resolve('dist');
 const port = Number(process.env.PORT || 3214);
 const db = openStore(process.env.DATABASE_PATH || 'data/rawcraft.sqlite');
@@ -22,9 +23,11 @@ const transport=process.env.CORE_TRANSPORT||'https';
 if(!['https','bridge'].includes(transport))throw Error('CORE_TRANSPORT: dozwolone https albo bridge.');
 if(transport==='bridge'&&(process.env.PUBLIC_ORIGIN!=='https://www.rawcraft.pl'||process.env.CORE_LOGIN_MODE!=='core-v1'))throw Error('Most wymaga HTTPS strony i CORE_LOGIN_MODE=core-v1.');
 const bridge=transport==='bridge'?createCoreBridge({key:process.env.CORE_API_KEY}):null;
+const panelNews=createPanelNews({content,key:process.env.CORE_API_KEY});
 const api = createApi({ db, catalog: configuration.products, topupSettings: configuration.topup, legalSettings: configuration.legal, bridge, content, assets });
 const server = http.createServer(async (req,res) => {
   if (bridge && await bridge.handle(req,res)) return;
+  if (await panelNews(req,res)) return;
   const adminPage=await api.adminPage(req,res);
   if(adminPage){if(adminPage==='allowed')serveSite(req,res,root,seo,true);return;}
   if (await api(req, res)) return;

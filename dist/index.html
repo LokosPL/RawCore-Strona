@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="zlote-akcenty.css?v=2">
   <link rel="stylesheet" href="responsive.css?v=glowki-wejscie-2">
   <link rel="stylesheet" href="motion-polish.css?v=chest-ambient-5">
-  <link rel="stylesheet" href="wydarzenia.css?v=agenda-1">
+  <link rel="stylesheet" href="wydarzenia.css?v=plan-1">
   <link rel="stylesheet" href="rankingi.css?v=podium-glow-3">
   <link rel="stylesheet" href="aktualnosci.css?v=smooth-zoom-7">
   <link rel="stylesheet" href="ui-polish.css?v=windows-1">
@@ -93,7 +93,7 @@
   <script src="nowa-glowna.js?v=steve-6" defer></script>
   <script src="konto.js?v=promocje-1" defer></script>
   <script src="news-community.js?v=notifications-5" defer></script>
-  <script src="wydarzenia.js?v=agenda-2" defer></script>
+  <script src="wydarzenia.js?v=plan-1" defer></script>
   <script src="powiadomienia.js?v=events-delete-2" defer></script>
 </head>
 <body>
@@ -107,12 +107,13 @@
         <a href="/" data-route="home"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3zM9 20v-8h6v8"/></svg>Strona główna</a>
         <a href="/sklep" data-route="sklep"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Sklep</a>
         <a href="/aktualnosci" data-route="aktualnosci"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h15v18H6zM6 7H2v12a2 2 0 0 0 4 0M10 7h7m-7 4h7m-7 4h7"/></svg>Aktualności</a>
+        <a href="/plan" data-route="plan"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18M7 15h3m4 0h3"/></svg>Plan</a>
         <a href="/faq" data-route="faq"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3h.01"/></svg>FAQ</a>
         <a href="/kontakt" data-route="kontakt"><svg class="icon nova-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>Kontakt</a>
       </nav>
       <div class="header-actions"><button type="button" class="notification-bell" data-notifications-open aria-label="Powiadomienia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-notifications-count hidden>0</span></button><div class="account-nav"><button class="profile-button" data-account="toggle" aria-expanded="false" aria-controls="account-menu"><span class="account-trigger-avatar" data-account-head><span class="skin-stage skin-guest skin-guest-head"><span class="skin-placeholder" aria-hidden="true">?</span><canvas data-skin="guest-head" width="96" height="96" role="img" aria-label="Minecraftowa główka ze znakiem zapytania — konto niezalogowane"></canvas></span></span><span class="account-trigger-identity"><span id="header-nickname">Twój profil</span><small data-account-session>Niezalogowano</small></span><span class="account-chevron" aria-hidden="true"><i data-icon="chevron"></i></span></button><section id="account-menu" class="account-dropdown" aria-label="Twoje konto Minecraft" hidden><div class="account-dropdown-top"><span class="account-menu-avatar" data-account-head><span class="skin-stage skin-guest skin-guest-head"><span class="skin-placeholder" aria-hidden="true">?</span><canvas data-skin="guest-head" width="96" height="96" role="img" aria-label="Minecraftowa główka ze znakiem zapytania — konto niezalogowane"></canvas></span></span><div><small>TWOJE KONTO</small><strong data-menu-name>Witaj na RawCraft</strong><span data-menu-rank>Połącz konto Minecraft</span></div><button type="button" class="account-refresh" data-account="refresh-menu" data-account-tools aria-label="Odśwież dane" title="Odśwież dane" hidden><i data-icon="refresh"></i></button></div><div data-account-member hidden><div class="account-dropdown-balance"><span>Portfel gracza</span><strong data-menu-balance>—</strong></div><div class="account-dropdown-links"><button type="button" data-account="details"><i data-icon="profile"></i><span>Szczegółowe informacje<small>Skin, ranga i statystyki</small></span><i data-icon="arrow"></i></button><button type="button" data-account="history"><i data-icon="receipt"></i><span>Historia doładowań<small>Wpłaty, bonusy i status realizacji</small></span><i data-icon="arrow"></i></button><button type="button" data-account="wallet"><i data-icon="wallet"></i><span>Doładuj portfel<small>Zasil swoje konto na serwerze</small></span><i data-icon="arrow"></i></button></div><a href="/admin" data-admin-link hidden class="account-admin-link">Panel administracyjny <span aria-hidden="true">↗</span></a><button type="button" class="account-dropdown-logout" data-account="logout">Wyloguj się<i data-icon="arrow"></i></button></div><div class="account-dropdown-guest" data-account-guest><p>Zaloguj się kodem z gry, aby sprawdzić swój portfel i rangę.</p><button type="button" class="button button-outline" data-account="login">Połącz konto Minecraft<i data-icon="arrow"></i></button></div></section></div><button class="menu-toggle icon-button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-nav"><i data-icon="menu"></i></button></div>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Nawigacja mobilna" hidden><a href="/" data-route="home">Strona główna</a><a href="/sklep" data-route="sklep">Sklep</a><a href="/aktualnosci" data-route="aktualnosci">Aktualności</a><a href="/faq" data-route="faq">FAQ</a><a href="/kontakt" data-route="kontakt">Kontakt</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Nawigacja mobilna" hidden><a href="/" data-route="home">Strona główna</a><a href="/sklep" data-route="sklep">Sklep</a><a href="/aktualnosci" data-route="aktualnosci">Aktualności</a><a href="/plan" data-route="plan">Plan wydarzeń</a><a href="/faq" data-route="faq">FAQ</a><a href="/kontakt" data-route="kontakt">Kontakt</a></nav>
   </header>
   <main id="main" tabindex="-1"></main>
   <footer class="footer"><div class="container footer-inner">

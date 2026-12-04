@@ -2,13 +2,14 @@
 ((root)=>{
  'use strict';
  const origin='https://www.rawcraft.pl',image=origin+'/assets/rawcraft-social-v1.png';
- const routes=['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/polityka-prywatnosci'];
+ const routes=['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/plan','/polityka-prywatnosci'];
  const pages={
   '/':{key:'home',label:'Strona główna',title:'RawCraft.pl — serwer Minecraft | Survival i ekonomia',description:'Oficjalna strona serwera Minecraft RawCraft. Survival, ekonomia, wydarzenia i aktualności. Dołącz do społeczności i odkryj swój świat na RawCraft.pl.'},
   '/sklep':{key:'shop',label:'Sklep',title:'Sklep RawCraft.pl — doładowania portfela Minecraft',description:'Doładuj portfel gracza RawCraft i wykorzystaj środki w grze. Wybierz kwotę doładowania i sprawdź dostępny bonus.'},
   '/regulamin':{key:'rules',label:'Regulamin',title:'Regulamin serwera Minecraft — RawCraft.pl',description:'Regulamin RawCraft.pl: zasady gry, korzystania ze strony i doładowań portfela. Zapoznaj się z zasadami społeczności serwera Minecraft.'},
   '/faq':{key:'faq',label:'FAQ',title:'FAQ — pytania i odpowiedzi o RawCraft.pl',description:'Jak dołączyć do RawCraft? Sprawdź odpowiedzi na pytania o serwer Minecraft, logowanie, portfel gracza i doładowania.'},
   '/kontakt':{key:'contact',label:'Kontakt',title:'Kontakt z administracją serwera — RawCraft.pl',description:'Skontaktuj się z administracją RawCraft na Discordzie. Uzyskaj pomoc w sprawach serwera Minecraft, konta gracza i doładowań portfela.'},
+  '/plan':{key:'plan',label:'Plan wydarzeń',title:'Plan wydarzeń na 7 dni — RawCraft.pl',description:'Plan wydarzeń serwera RawCraft: wydarzenia, noce zleceń, rotacje i boosty skupu oraz Otchłań na najbliższy tydzień.'},
   '/aktualnosci':{key:'news',label:'Aktualności',title:'Aktualności i ogłoszenia serwera — RawCraft.pl',description:'Aktualności RawCraft.pl: wiadomości administracji, zmiany i ogłoszenia społeczności serwera Minecraft.'},
   '/polityka-prywatnosci':{key:'privacy',label:'Polityka prywatności',title:'Polityka prywatności — RawCraft.pl',description:'Polityka prywatności RawCraft.pl. Informacje o przetwarzaniu danych podczas korzystania ze strony, konta Minecraft i doładowań portfela.'}
  };

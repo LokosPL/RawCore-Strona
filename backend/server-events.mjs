@@ -5,7 +5,7 @@ export function createEventFeed({now=Date.now,maxAge=60000}={}){
   let snapshot=null,receivedAt=0;
   function accept(input){
     if(input===null){snapshot=null;receivedAt=0;return true;}
-    if(!input||!integer(input.observedAt)||Math.abs(now()-input.observedAt)>120000||typeof input.automaticEnabled!=='boolean'||!clean(input.timeZone,64)||!Array.isArray(input.items)||input.items.length>12)return false;
+    if(!input||!integer(input.observedAt)||Math.abs(now()-input.observedAt)>120000||typeof input.automaticEnabled!=='boolean'||!clean(input.timeZone,64)||!Array.isArray(input.items)||input.items.length>40)return false;
     try{new Intl.DateTimeFormat('pl-PL',{timeZone:input.timeZone}).format(0);}catch{return false;}
     const items=[],ids=new Set();
     for(const item of input.items){

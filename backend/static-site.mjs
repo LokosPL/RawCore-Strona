@@ -1,7 +1,7 @@
 import {createReadStream,statSync,readFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 
-const pages=new Set(['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/polityka-prywatnosci']);
+const pages=new Set(['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/plan','/polityka-prywatnosci']);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2'};
 export function serveSite(req,res,root,seo,adminAllowed=false){
   const missing=()=>{res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:'Nie znaleziono strony');};

@@ -5,15 +5,16 @@
  const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const paths={calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18M7 15h3m4 0h3m-10 3h3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pause:'<path d="M8 5v14m8-14v14"/>',play:'<path d="m8 5 11 7-11 7z"/>',arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',meteor:'<path d="m14 4-6 6m12-4-4 4m-3-8L5 10"/><circle cx="14" cy="15" r="6"/><path d="m12 13 3 3m-4 1h1"/>',fish:'<path d="M5 7c6-5 12-3 15 5-3 8-9 10-15 5L2 20V4zm1 0v10"/><circle cx="14" cy="10" r=".5"/>',wheat:'<path d="M12 3v19M6 4c0 5 6 5 6 5m6-5c0 5-6 5-6 5M5 10c0 5 7 5 7 5m7-5c0 5-7 5-7 5M6 16c0 4 6 4 6 4m6-4c0 4-6 4-6 4"/>',hunt:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',snow:'<path d="M12 2v20M3 7l18 10M3 17 21 7M8 4l4 3 4-3M8 20l4-3 4 3M3 12l4 2-1 5M18 5l-1 5 4 2"/>',swords:'<path d="m4 3 11 11m-4-1 4 4 3-3m-3 3 5 5M20 3 9 14m4-1-4 4-3-3m3 3-5 5"/>',pumpkin:'<path d="M12 6c-9-5-13 13 0 15 13-2 9-20 0-15zm0 0V2l4 1M8 11l-2 3h4zm8 0 2 3h-4zM8 17l4 2 4-2"/>',egg:'<path d="M20 15a8 8 0 0 1-16 0C4 9 9 2 12 2s8 7 8 13zM5 11l4 3 3-3 3 3 4-3"/>'};
  paths.portal='<ellipse cx="12" cy="12" rx="6" ry="9"/><path d="M12 6c-2 2-2 10 0 12m0-12c2 2 2 10 0 12"/>';paths.coin='<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.6-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.6 2.6 1.9 2.7.8 2.7 2-1.2 2-2.7 2c-1.2 0-2.2-.5-2.8-1.4M12 6.5v11"/>';paths.trophy='<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4M12 13v4m-4 3h8"/>';
+ paths.moon='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';paths.rotate='<path d="M20 11a8 8 0 0 0-14-5L4 8m0-5v5h5m11 8v5h-5m5-5-2 2a8 8 0 0 1-14-5"/>';paths.bolt='<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>';
  paths.bell='<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6"/>';
  paths.check='<path pathLength="1" d="m5 12 4 4L19 6"/>';
  const svg=name=>`<svg class="events-icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.calendar}</svg>`;
- const eventIcon=type=>({meteory:'meteor',meteor:'meteor',wedkowanie:'fish',fishing:'fish',zniwa:'wheat',harvest:'wheat',lowy:'hunt',hunt:'hunt',lato:'sun',summer:'sun',zima:'snow',winter:'snow',zabojstwa:'swords',kills:'swords',pvp:'swords',halloween:'pumpkin',wielkanoc:'egg',easter:'egg',strefa:'swords',otchlan:'portal',skup:'coin',podsumowanie:'trophy'}[type]||'calendar');
+ const eventIcon=type=>({meteory:'meteor',meteor:'meteor',wedkowanie:'fish',fishing:'fish',zniwa:'wheat',harvest:'wheat',lowy:'hunt',hunt:'hunt',lato:'sun',summer:'sun',zima:'snow',winter:'snow',zabojstwa:'swords',kills:'swords',pvp:'swords',halloween:'pumpkin',wielkanoc:'egg',easter:'egg',strefa:'swords',otchlan:'portal',skup:'coin',podsumowanie:'trophy',noc:'moon',rotacja:'rotate',boost:'bolt'}[type]||'calendar');
  let current=null,data=null,fetchedAt=0,offset=0;
  const expanded=new Set(),expansions=new WeakMap();
  const now=()=>Date.now()+offset;
  const feedStatus=()=>data?.status==='live'&&Date.now()-fetchedAt<65000?'live':data?.observedAt?'stale':'unavailable';
- const entries=()=>Array.isArray(data?.items)?data.items.filter(i=>i&&typeof i.id==='string'&&typeof i.title==='string'&&Number.isSafeInteger(i.startsAt)&&Number.isSafeInteger(i.endsAt)&&i.endsAt>now()&&['active','upcoming','paused'].includes(i.status)).slice(0,12):[];
+ const entries=()=>Array.isArray(data?.items)?data.items.filter(i=>i&&typeof i.id==='string'&&typeof i.title==='string'&&Number.isSafeInteger(i.startsAt)&&Number.isSafeInteger(i.endsAt)&&i.endsAt>now()&&['active','upcoming','paused'].includes(i.status)).slice(0,40):[];
  function date(time,full=false){try{return new Intl.DateTimeFormat('pl-PL',{timeZone:data?.timeZone||'Europe/Warsaw',...(full?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}).format(time);}catch{return '—';}}
  function stateLabel(item){return feedStatus()!=='live'?'Plan z serwera':item.status==='active'?'Trwa':item.status==='paused'?'Wstrzymane':'Wkrótce';}
  function timeLabel(item){
@@ -121,6 +122,57 @@
  }
  async function openFromNotification(id){const dialog=document.querySelector('#modal'),wasOpen=dialog.open;try{const r=await fetch('/api/events',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();const value=await r.json();if(!Array.isArray(value.items)||!Number.isSafeInteger(value.serverTime))throw Error();data=value;fetchedAt=Date.now();offset=value.serverTime-fetchedAt;}catch{/* Pozostaje ostatni znany plan. */}if(wasOpen&&!dialog.open)return;plan(id);if(!entries().some(i=>i.id===id))toast('To wydarzenie już się zakończyło. Sprawdź pozostałe terminy.');}
 
+
+ // ---- /plan: the whole week from Survival, by day, with nights of contracts, buy-back rotations and boosts --------
+ const CATEGORIES={wydarzenia:{label:'Wydarzenia',types:null},noce:{label:'Noce zleceń',types:['noc']},skup:{label:'Skup i boosty',types:['rotacja','boost','skup']},otchlan:{label:'Otchłań',types:['otchlan']},tydzien:{label:'Tydzień',types:['strefa','podsumowanie']}};
+ const KIND={noc:'Noc zleceń',rotacja:'Rotacja skupu',boost:'Boost',skup:'Skup',otchlan:'Otchłań',strefa:'Wojna o Strefę',podsumowanie:'Podsumowanie'};
+ const categoryOf=item=>Object.entries(CATEGORIES).find(([,c])=>c.types?.includes(item.type))?.[0]||'wydarzenia';
+ const night=item=>{try{const h=Number(new Intl.DateTimeFormat('en-GB',{timeZone:data?.timeZone||'Europe/Warsaw',hour:'2-digit',hourCycle:'h23'}).format(item.startsAt));return h>=21||h<6;}catch{return false;}};
+ let page=null;
+ function openPlanPage(selected){
+  const target='/plan'+(selected?'?e='+encodeURIComponent(selected):'');
+  if(window.RawCraftNavigation?.navigate(target))return;location.href=target;
+ }
+ function renderPage(){
+  if(!page||!page.host.isConnected)return;
+  const rows=entries(),status=feedStatus();
+  const shown=rows.filter(item=>page.filter==='all'||categoryOf(item)===page.filter||page.filter==='noc-pora'&&night(item)).sort((a,b)=>(a.status==='active'?0:1)-(b.status==='active'?0:1)||a.startsAt-b.startsAt);
+  const key=JSON.stringify([status,page.filter,shown.map(i=>[i.id,i.status,i.startsAt,i.endsAt,i.title])]);
+  if(page.key===key){updateTimes();return;}page.key=key;
+  const counts={all:rows.length,'noc-pora':rows.filter(night).length};for(const id of Object.keys(CATEGORIES))counts[id]=rows.filter(i=>categoryOf(i)===id).length;
+  const filters=[['all','Wszystko'],...Object.entries(CATEGORIES).map(([id,c])=>[id,c.label]),['noc-pora','Nocą 21–6']].filter(([id])=>id==='all'||counts[id]).map(([id,label])=>`<button type="button" class="plan-filter ${page.filter===id?'is-on':''}" data-plan-filter="${id}" aria-pressed="${page.filter===id}">${safe(label)} <b>${counts[id]}</b></button>`).join('');
+  const days=new Map();for(const item of shown){const start=item.status==='active'?now():item.startsAt;const k=dayKey(start);if(!days.has(k))days.set(k,{time:start,items:[]});days.get(k).items.push(item);}
+  const source=status==='live'?'Na żywo z serwera Survival':status==='stale'?'Ostatni znany plan · czekamy na serwer':'Czekamy na terminarz z serwera';
+  const card=item=>{const active=status==='live'&&item.status==='active',kind=KIND[item.type];
+   const extra=['rewards','requirements'].map(name=>Array.isArray(item[name])&&item[name].length?`<div class="plan-extra"><h4>${name==='rewards'?'Nagrody':'Wymagania'}</h4><ul>${item[name].map(t=>'<li>'+safe(t)+'</li>').join('')}</ul></div>`:'').join('');
+   return `<li class="plan-item plan-item--${safe(categoryOf(item))} ${active?'is-active':''} ${page.selected===item.id?'is-selected':''}" id="plan-${safe(item.id).replace(/[^a-zA-Z0-9_-]/g,'-')}">
+    <div class="plan-time"><time datetime="${new Date(item.startsAt).toISOString()}">${hour(item.startsAt)}</time><span>${hour(item.endsAt)}</span></div>
+    <div class="plan-symbol">${svg(eventIcon(item.type))}</div>
+    <div class="plan-copy"><div class="plan-tags">${kind?`<span class="plan-tag">${safe(kind)}</span>`:'<span class="plan-tag plan-tag--event">Wydarzenie</span>'}${night(item)?`<span class="plan-tag plan-tag--night">${svg('moon')}Nocą</span>`:''}${item.seasonal?'<span class="plan-tag">Sezonowe</span>':''}</div>
+     <h3>${safe(item.title)}</h3>${item.description?`<p>${safe(item.description)}</p>`:''}${extra}
+     ${active?`<div class="plan-progress" role="progressbar" aria-label="Postęp" aria-valuemin="0" aria-valuemax="100" data-event-progress="${safe(item.id)}"><i></i></div>`:''}</div>
+    <div class="plan-side"><span class="event-state ${active?'is-active':item.status==='paused'?'is-paused':''}">${stateLabel(item)}</span><span class="plan-left" data-event-time="${safe(item.id)}">${timeLabel(item)}</span><span class="plan-length">${duration(item)}</span>${reminderMarkup(item)}</div></li>`;};
+  const body=shown.length?[...days.values()].map(day=>`<section class="plan-day"><h2>${safe(dayLabel(day.time))}</h2><ol>${day.items.map(card).join('')}</ol></section>`).join('')
+   :`<div class="plan-empty">${status==='live'?'W tej kategorii nic nie zaplanowano na najbliższe 7 dni.':'Terminarz pojawi się, gdy serwer Survival przekaże plan.'}</div>`;
+  page.host.innerHTML=`<div class="plan-head"><span class="events-agenda-source ${status==='live'?'is-live':''}">${source}</span><span class="plan-hint">W grze: <code>/wydarzenia</code> · godziny czasu polskiego</span></div><div class="plan-filters" role="toolbar" aria-label="Filtr planu">${filters}</div><div class="plan-days">${body}</div>`;
+  updateProgress();loadReminders();
+  if(page.selected&&!page.scrolled){const el=document.getElementById('plan-'+page.selected.replace(/[^a-zA-Z0-9_-]/g,'-'));if(el){page.scrolled=true;el.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});}}
+ }
+ async function fetchPage(){
+  if(!page||page.fetching)return;page.fetching=true;
+  try{const response=await fetch('/api/events',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(7000),headers:{Accept:'application/json'}});if(!response.ok)throw Error();const value=await response.json();if(!['live','stale','unavailable'].includes(value.status)||!Number.isSafeInteger(value.serverTime)||!Array.isArray(value.items))throw Error();data=value;fetchedAt=Date.now();offset=value.serverTime-fetchedAt;}
+  catch{if(data)data={...data,status:'stale'};}
+  finally{if(page){page.fetching=false;page.key='';renderPage();}}
+ }
+ function mountPage(){
+  const host=main.querySelector('[data-plan-page]');
+  if(!host){if(page){clearInterval(page.timer);page=null;}return;}
+  if(page?.host===host)return;
+  if(page)clearInterval(page.timer);
+  page={host,filter:'all',key:'',selected:new URLSearchParams(location.search).get('e'),scrolled:false,fetching:false,timer:0,last:0};
+  renderPage();fetchPage();
+  page.timer=setInterval(()=>{if(!page)return;if(!document.hidden&&Date.now()-fetchedAt>15000)fetchPage();else renderPage();},1000);
+ }
  async function refresh(state){
   if(current!==state||state.fetching)return;clearTimeout(state.timer);
   if(document.hidden||!state.visible){state.timer=setTimeout(()=>refresh(state),15000);return;}
@@ -136,7 +188,6 @@
   host.innerHTML=`<span class="events-strip-label">${svg('calendar')}<span>Wydarzenia</span></span><div class="events-viewport"><div class="events-track"></div></div><div class="events-actions"><button class="events-pause" type="button" aria-label="Zatrzymaj przewijanie" aria-pressed="false" hidden>${svg('pause')}</button><button class="events-plan-button" type="button" data-events-plan>Plan ${svg('arrow')}</button></div>`;
   hero.closest('.home-intro').append(host);
   const content=main.querySelector('.home-content');let agenda=null;
-  if(content){agenda=document.createElement('section');agenda.className='events-agenda panel';agenda.setAttribute('aria-labelledby','events-agenda-title');content.append(agenda);}
   const state={host,agenda,card:main.querySelector('.events-tile'),key:'',visible:true,visibleNodes:new Set(),fetching:false,timer:0,clock:0,controller:null,resize:null,visibility:null};current=state;
   if(typeof ResizeObserver==='function')state.resize=new ResizeObserver(()=>measure(state));
   if(typeof IntersectionObserver==='function'){state.visibility=new IntersectionObserver(entries=>{for(const entry of entries){const visible=entry.isIntersecting;visible?state.visibleNodes.add(entry.target):state.visibleNodes.delete(entry.target);if(entry.target===host){host.classList.toggle('is-in-view',visible);if(visible)host.classList.add('events-entered');}}state.visible=state.visibleNodes.size>0;if(state.visible&&Date.now()-fetchedAt>15000)refresh(state);});state.visibility.observe(host);if(state.card)state.visibility.observe(state.card);}else host.classList.add('is-in-view','events-entered');
@@ -152,10 +203,10 @@
   }catch{toast('Nie udało się skopiować. Wpisz /wydarzenia w grze.');}
   finally{button.disabled=false;button.removeAttribute('aria-busy');}
  }
- document.addEventListener('click',event=>{const expand=event.target.closest('[data-event-expand]');if(expand){expandEvent(expand);return;}const reminder=event.target.closest('[data-event-reminder]');if(reminder){toggleReminder(reminder);return;}const item=event.target.closest('[data-event-detail]');if(item){plan(item.dataset.eventDetail);return;}if(event.target.closest('[data-events-plan]'))plan();const copy=event.target.closest('[data-events-copy]');if(copy)copyCommand(copy);});
+ document.addEventListener('click',event=>{const expand=event.target.closest('[data-event-expand]');if(expand){expandEvent(expand);return;}const reminder=event.target.closest('[data-event-reminder]');if(reminder){toggleReminder(reminder);return;}const item=event.target.closest('[data-event-detail]');if(item){openPlanPage(item.dataset.eventDetail);return;}if(event.target.closest('[data-events-plan]'))openPlanPage();const filter=event.target.closest('[data-plan-filter]');if(filter&&page){page.filter=filter.dataset.planFilter;page.key='';renderPage();}const copy=event.target.closest('[data-events-copy]');if(copy)copyCommand(copy);});
  window.addEventListener('rawcraft:account-change',()=>loadReminders(true));
  window.RawCraftEvents={open:openFromNotification};
- new MutationObserver(records=>{if(records.some(r=>r.target===main))mount();}).observe(main,{childList:true});
+ new MutationObserver(records=>{if(records.some(r=>r.target===main)){mount();mountPage();}}).observe(main,{childList:true});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&current)refresh(current);});
- reduced.addEventListener('change',()=>{if(current)measure(current);});mount();
+ reduced.addEventListener('change',()=>{if(current)measure(current);});mount();mountPage();
 })();
