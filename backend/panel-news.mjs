@@ -4,11 +4,11 @@ import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 // Only from the VPS itself (the panel agent connects to 127.0.0.1, never through nginx) and signed with the
 // CORE_API_KEY of this website: HMAC-SHA256 of "rawcraft-panel:<path>:<time>:<sha256(body)>".
 const LOCAL=new Set(['127.0.0.1','::1','::ffff:127.0.0.1']);
-const PATHS=new Set(['/api/panel/news','/api/panel/news/delete']);
+const PATHS=new Set(['/api/panel/news','/api/panel/news/delete','/api/panel/news/list']);
 const ACTOR={accountId:'rawcraft-control',nickname:'Panel RAWCRAFT'};
 const today=time=>new Date(time).toLocaleDateString('sv-SE',{timeZone:'Europe/Warsaw'});
 
-export function createPanelNews({content,key,now=Date.now}){
+export function createPanelNews({db,content,key,now=Date.now}){
   async function body(req){
     const chunks=[];let size=0;
     for await(const chunk of req){size+=chunk.length;if(size>65536)throw Object.assign(Error('Za duży wpis.'),{status:413});chunks.push(chunk);}
@@ -35,6 +35,17 @@ export function createPanelNews({content,key,now=Date.now}){
     const items=[item,...current.items.filter(entry=>entry.id!==id)].slice(0,100);
     return content.write('news',{version:current.version,items},ACTOR);
   }
+  /** The latest posts with likes and comments, for the Aktualności page of the panel. */
+  function list(){
+    const items=content.read('news').items.slice(0,30);
+    const count=(table,extra='')=>{
+      if(!db||!items.length)return new Map();
+      return new Map(db.prepare(`SELECT post_id,count(*) AS n FROM ${table} WHERE post_id IN (${items.map(()=>'?').join(',')})${extra} GROUP BY post_id`).all(...items.map(i=>i.id)).map(r=>[r.post_id,r.n]));
+    };
+    const likes=count('news_likes'),comments=count('news_comments'," AND status='visible'");
+    return{posts:items.map(item=>({id:item.id,title:item.title,category:item.category,date:item.date,publishAt:item.publishAt||null,published:item.published!==false,
+      fromPanel:item.id.includes('-')&&/^(aktualizacja|przerwa|edycja|otwarcie|info|restart)-\d+$/.test(item.id),likes:likes.get(item.id)||0,comments:comments.get(item.id)||0,image:item.image}))};
+  }
   function remove(input){
     const current=content.read('news'),id=String(input.id||'');
     if(!current.items.some(entry=>entry.id===id))return current;
@@ -50,6 +61,7 @@ export function createPanelNews({content,key,now=Date.now}){
       const raw=await body(req);
       if(!verify(req,path,raw)){reply(401,{error:'Zły podpis panelu.'});return true;}
       const input=JSON.parse(raw.toString('utf8'));
+      if(path==='/api/panel/news/list'){reply(200,list());return true;}
       if(path==='/api/panel/news')upsert(input);else remove(input);
       reply(200,{ok:true});
     }catch(error){reply(error.status||400,{error:error.status?error.message:String(error.message||'Niepoprawny wpis.').slice(0,200)});}
