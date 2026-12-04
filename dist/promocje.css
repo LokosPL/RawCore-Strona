@@ -3,7 +3,6 @@
 @keyframes promo-shift { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
 @keyframes promo-spin { to { --promo-angle: 360deg; } }
 @keyframes promo-breathe { from { opacity: .45; transform: scale(.96); } to { opacity: .9; transform: scale(1.04); } }
-@keyframes promo-sparks { from { background-position: 0 0, 0 0; } to { background-position: 120px -240px, -90px -180px; } }
 
 .promo-gradient {
   background: linear-gradient(90deg, var(--promo-from, #ffe47a), var(--promo-to, #ff9f43), #fff6d8, var(--promo-to, #ff9f43), var(--promo-from, #ffe47a));
@@ -34,14 +33,6 @@
   position: absolute; z-index: -2; inset: -60% 30% -60% -20%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--promo-from) 30%, transparent), transparent);
   filter: blur(28px); animation: promo-breathe 3.5s ease-in-out infinite alternate;
-}
-.promo-banner-sparks {
-  position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: .55;
-  background-image:
-    radial-gradient(2px 2px at 20% 80%, var(--promo-from), transparent),
-    radial-gradient(2px 2px at 70% 60%, var(--promo-to), transparent);
-  background-size: 120px 120px, 90px 90px;
-  animation: promo-sparks 9s linear infinite;
 }
 .promo-banner-main { min-width: 0; }
 .promo-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; color: #e9dcae; }
@@ -160,6 +151,22 @@
   .promo-ribbon { bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .promo-gradient, .promo-chip, .promo-banner::before, .promo-banner-glow, .promo-banner-sparks, .promo-ribbon::before,
+  .promo-gradient, .promo-chip, .promo-banner::before, .promo-banner-glow, .promo-ribbon::before,
   .topup-bonus-callout.has-promotion::before, .promo-ribbon, .shop-banner.has-promotion::after, .promo-clock-cell b.tick { animation: none; }
 }
+
+/* Klimat wydarzenia (promo-theme.js): pogoda na stronie i w banerze, znak wydarzenia zamiast gwiazdek */
+.promo-weather { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; border-radius: inherit; }
+.promo-weather--page { position: fixed; z-index: 55; opacity: .6; }
+.shop-banner.has-promotion { overflow: hidden; }
+.promo-emblem { width: 14px; height: 14px; flex-shrink: 0; color: var(--promo-from, #ffe47a); vertical-align: -2px; }
+.promo-eyebrow .promo-emblem { width: 15px; height: 15px; }
+.promo-chip .promo-emblem { color: #160f05; width: 12px; height: 12px; }
+.promo-ribbon-emblem { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; border-radius: 50%;
+  background: color-mix(in srgb, var(--promo-from) 18%, transparent); }
+.promo-ribbon-emblem .promo-emblem { width: 16px; height: 16px; }
+/* Duży znak wydarzenia w tle banera: płatek śniegu, procent, dynia… */
+.promo-banner-mark { position: absolute; z-index: -1; right: 210px; top: 50%; transform: translateY(-50%) rotate(-8deg); opacity: .18; pointer-events: none; }
+.promo-banner-mark .promo-emblem { color: color-mix(in srgb, var(--promo-from) 70%, #fff); }
+.promo-banner-mark .promo-emblem { width: 150px; height: 150px; stroke-width: 1.3; }
+@media (max-width: 760px) { .promo-banner-mark { right: 12px; top: 18px; transform: none; } .promo-banner-mark .promo-emblem { width: 90px; height: 90px; } }

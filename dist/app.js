@@ -46,6 +46,8 @@ window.RawCraftShop=Object.freeze({getQuote:()=>window.RawCraftTopups.quote(topu
 let promotion=window.RawCraftAccount?.promotion?.()||null;
 const promoHex=value=>'#'+Number(value).toString(16).padStart(6,'0');
 const promoStyle=p=>`--promo-from:${promoHex(p.from)};--promo-to:${promoHex(p.to)}`;
+const promoEmblem=(p,cls)=>window.RawCraftPromoTheme?.emblem(p,cls)||icon('bolt');
+const promoTheme=p=>window.RawCraftPromoTheme?.theme(p)||'';
 function promoActive(){return promotion&&promotion.until>Date.now()?promotion:null;}
 function promoEnds(p){return new Date(p.until).toLocaleString('pl-PL',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
 function promoLeft(p){let s=Math.max(0,Math.floor((p.until-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60),sec=String(s%60).padStart(2,'0');return d?`${d} d ${h} h ${m} min`:h?`${h} h ${m} min ${sec} s`:`${m} min ${sec} s`;}
@@ -57,18 +59,19 @@ function homePromo(){
   const copy=document.querySelector('.shop-banner-copy');if(!copy)return;
   const banner=copy.closest('.shop-banner'),p=promoActive();
   copy.querySelector('.home-promo')?.remove();banner.classList.toggle('has-promotion',!!p);
-  if(!p){banner.removeAttribute('style');return;}
+  if(!p){banner.removeAttribute('style');banner._promoField?.stop();banner._promoField=null;delete banner.dataset.promoTheme;return;}
   banner.setAttribute('style',promoStyle(p));
   let example='';try{const q=topupView(window.RawCraftTopups.quote(10000,config.topup));example=`Wpłacasz <b>${money(q.amountGrosze/100)}</b> → na portfel <b class="promo-gradient">${money(q.totalCreditGrosze/100)}</b>`;}catch{}
   const box=document.createElement('div');box.className='home-promo';
-  box.innerHTML=`<span class="promo-chip">${icon('bolt')} ${esc(p.label)} ×${p.multiplier}</span><p>${example}</p>${promoClock(p)}`;
+  box.innerHTML=`<span class="promo-chip">${promoEmblem(p)} ${esc(p.label)} ×${p.multiplier}</span><p>${example}</p>${promoClock(p)}`;
   const title=copy.querySelector('h2');if(title)title.after(box);else copy.prepend(box);
+  banner.dataset.promoTheme=promoTheme(p);window.RawCraftPromoTheme?.attach(banner,p);
 }
 function topupView(base){return window.RawCraftTopups.promote(base,promoActive());}
 function promoBanner(){
   const p=promoActive();if(!p)return '';
   let shown;try{shown=topupView(window.RawCraftTopups.quote(topupAmount,config.topup));}catch{}
-  return `<section class="promo-banner" style="${promoStyle(p)}" aria-label="Promocja ${esc(p.label)}"><span class="promo-banner-glow" aria-hidden="true"></span><span class="promo-banner-sparks" aria-hidden="true"></span><div class="promo-banner-main"><span class="promo-eyebrow">${icon('bolt')} PROMOCJA TRWA</span><strong class="promo-gradient promo-title">${esc(p.label)}</strong><p><b class="promo-gradient promo-multiplier">×${p.multiplier}</b> wartości każdego doładowania portfela.${shown?` Wpłacasz <b>${money(shown.amountGrosze/100)}</b>, na portfel trafia <b class="promo-gradient" data-promo-example>${money(shown.totalCreditGrosze/100)}</b>.`:''}</p></div><div class="promo-banner-clock"><span>Kończy się za</span>${promoClock(p)}<small>do ${esc(promoEnds(p))}</small></div></section>`;
+  return `<section class="promo-banner" data-promo-theme="${promoTheme(p)}" style="${promoStyle(p)}" aria-label="Promocja ${esc(p.label)}"><span class="promo-banner-glow" aria-hidden="true"></span><span class="promo-banner-mark" aria-hidden="true">${window.RawCraftPromoTheme?.emblem(p)||''}</span><div class="promo-banner-main"><span class="promo-eyebrow">${promoEmblem(p)} PROMOCJA TRWA</span><strong class="promo-gradient promo-title">${esc(p.label)}</strong><p><b class="promo-gradient promo-multiplier">×${p.multiplier}</b> wartości każdego doładowania portfela.${shown?` Wpłacasz <b>${money(shown.amountGrosze/100)}</b>, na portfel trafia <b class="promo-gradient" data-promo-example>${money(shown.totalCreditGrosze/100)}</b>.`:''}</p></div><div class="promo-banner-clock"><span>Kończy się za</span>${promoClock(p)}<small>do ${esc(promoEnds(p))}</small></div></section>`;
 }
 function promoChip(p){return p?`<span class="promo-chip" style="${promoStyle(p)}">${esc(p.label)} ×${p.multiplier}</span>`:'';}
 function promoNote(quote){
@@ -88,20 +91,20 @@ function promoRibbon(){
   if(!p||hidden||location.pathname==='/sklep'){ribbon?.remove();return;}
   if(!ribbon){ribbon=document.createElement('aside');ribbon.className='promo-ribbon';document.body.append(ribbon);}
   ribbon.setAttribute('style',promoStyle(p));ribbon.setAttribute('aria-label',`Promocja ${p.label}: ×${p.multiplier} doładowania portfela`);
-  ribbon.innerHTML=`<a class="promo-ribbon-inner" href="/sklep"><span class="promo-gradient promo-ribbon-title">${esc(p.label)}</span><span class="promo-ribbon-text"><b class="promo-gradient">×${p.multiplier}</b> wartości doładowania</span><span class="promo-ribbon-left">jeszcze <b data-promo-left>${promoLeft(p)}</b></span><span class="promo-ribbon-cta">Doładuj ${icon('arrow')}</span></a><button type="button" class="promo-ribbon-close" data-promo-dismiss aria-label="Ukryj pasek promocji">${icon('close')}</button>`;
+  ribbon.innerHTML=`<a class="promo-ribbon-inner" href="/sklep"><span class="promo-ribbon-emblem">${promoEmblem(p)}</span><span class="promo-gradient promo-ribbon-title">${esc(p.label)}</span><span class="promo-ribbon-text"><b class="promo-gradient">×${p.multiplier}</b> wartości doładowania</span><span class="promo-ribbon-left">jeszcze <b data-promo-left>${promoLeft(p)}</b></span><span class="promo-ribbon-cta">Doładuj ${icon('arrow')}</span></a><button type="button" class="promo-ribbon-close" data-promo-dismiss aria-label="Ukryj pasek promocji">${icon('close')}</button>`;
   ribbon.querySelector('[data-promo-dismiss]').addEventListener('click',()=>{try{sessionStorage.setItem(promoDismissKey(p),'1');}catch{}ribbon.remove();});
 }
 function refreshPromotionViews(){
   promoRibbon();homePromo();
   const slot=document.querySelector('[data-promo-banner]');
-  if(slot){slot.innerHTML=promoBanner();updateTopupUI(null);}
+  if(slot){slot.innerHTML=promoBanner();updateTopupUI(null);const banner=slot.querySelector('.promo-banner');if(banner)window.RawCraftPromoTheme?.attach(banner,promoActive());}
 }
 window.addEventListener('rawcraft:promotion',event=>{
   const next=event.detail||null;
   if(JSON.stringify(next)===JSON.stringify(promotion))return;
   promotion=next;refreshPromotionViews();
 });
-window.addEventListener('rawcraft:route-ready',()=>{promoRibbon();homePromo();});
+window.addEventListener('rawcraft:route-ready',()=>{promoRibbon();homePromo();const banner=document.querySelector('[data-promo-banner] .promo-banner');if(banner&&!banner._promoField)window.RawCraftPromoTheme?.attach(banner,promoActive());});
 setInterval(()=>{
   if(!promotion)return;
   if(!promoActive()){promotion=null;refreshPromotionViews();return;}

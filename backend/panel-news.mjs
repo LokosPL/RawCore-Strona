@@ -44,7 +44,7 @@ export function createPanelNews({db,content,key,now=Date.now}){
     };
     const likes=count('news_likes'),comments=count('news_comments'," AND status='visible'");
     return{posts:items.map(item=>({id:item.id,title:item.title,category:item.category,date:item.date,publishAt:item.publishAt||null,published:item.published!==false,
-      fromPanel:item.id.includes('-')&&/^(aktualizacja|przerwa|edycja|otwarcie|info|restart)-\d+$/.test(item.id),likes:likes.get(item.id)||0,comments:comments.get(item.id)||0,image:item.image}))};
+      fromPanel:item.id.includes('-')&&/^(aktualizacja|przerwa|edycja|otwarcie|info|restart|promocja)-\d+$/.test(item.id),likes:likes.get(item.id)||0,comments:comments.get(item.id)||0,image:item.image}))};
   }
   function remove(input){
     const current=content.read('news'),id=String(input.id||'');

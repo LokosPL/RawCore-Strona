@@ -26,7 +26,7 @@
 .spending-place:not(.spending-place--empty) .spending-amount{color:var(--podium-color);text-shadow:0 0 24px rgba(var(--podium-rgb),.12);transition:text-shadow .5s ease}
 .spending-sparkles{position:absolute;top:55px;left:50%;width:180px;height:150px;transform:translateX(-50%);pointer-events:none;z-index:1}
 .spending-sparkles i{position:absolute;width:9px;height:9px;opacity:0;color:var(--podium-color);filter:drop-shadow(0 0 5px rgba(var(--podium-rgb),.65))}
-.spending-sparkles i:before,.spending-sparkles i:after{content:'';position:absolute;inset:0;background:currentColor;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 61%,0 50%,40% 39%)}
+.spending-sparkles i:before,.spending-sparkles i:after{content:'';position:absolute;inset:0;background:currentColor;border-radius:50%;filter:blur(.3px)}
 .spending-sparkles i:after{inset:3px;background:#fff7d6}
 .spending-sparkles i:nth-child(1){top:22%;left:6%;--spark-delay:.1s}
 .spending-sparkles i:nth-child(2){top:7%;right:10%;--spark-delay:.5s;width:7px;height:7px}
