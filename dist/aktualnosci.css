@@ -66,3 +66,9 @@
  .news-comment-form textarea::-webkit-scrollbar-button{display:none;width:0;height:0}
  .news-comment-form textarea::-webkit-scrollbar-corner{background:transparent}
 }
+
+/* Banery panoramiczne (3:1) pokazujemy w całości, bez przycinania; plakietka stoi w wierszu opisu, nie na obrazie. */
+.news-list .news-banner .article-art{height:auto;max-height:none;aspect-ratio:3/1;min-height:0}
+.news-list .news-banner .article-image img{object-fit:contain;background:#111b22}
+.news-list .news-custom-badge{position:static;display:inline-block;margin:0 auto 0 12px;padding:3px 9px;font-size:10px;line-height:1.4;vertical-align:middle}
+.news-list .article-meta{align-items:center}

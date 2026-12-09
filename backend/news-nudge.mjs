@@ -10,9 +10,14 @@ export function postTime(post){
   const day=Date.parse(String(post.date||'')+'T12:00:00Z');
   return Number.isFinite(day)?day:0;
 }
-export function recentPosts(content,now=Date.now()){
-  return content.publishedNews().filter(post=>post.engagement?.likes!==false&&now-postTime(post)<=RECENT)
-    .sort((a,b)=>postTime(b)-postTime(a)).slice(0,5).map(post=>({id:post.id,title:String(post.title||'').slice(0,120),publishedAt:postTime(post)}));
+// A short description for the in-game mailbox: the post's excerpt, else its first paragraph, as plain text.
+function excerptOf(post){
+  const source=String(post.excerpt||(Array.isArray(post.paragraphs)?post.paragraphs.find(p=>typeof p==='string'&&p.trim()):'')||'');
+  return source.replace(/[*`#]+/g,'').replace(/\s+/g,' ').trim().slice(0,420);
+}
+export function recentPosts(content,now=Date.now(),all=false){
+  return content.publishedNews().filter(post=>(all||post.engagement?.likes!==false)&&now-postTime(post)<=RECENT)
+    .sort((a,b)=>postTime(b)-postTime(a)).slice(0,5).map(post=>({id:post.id,title:String(post.title||'').slice(0,120),publishedAt:postTime(post),category:String(post.category||'').slice(0,40),excerpt:excerptOf(post)}));
 }
 export function createNewsNudge({db,content,key,now=Date.now}){
   const expected=key?'Bearer '+bridgeToken(key):null;
@@ -34,7 +39,7 @@ export function createNewsNudge({db,content,key,now=Date.now}){
       const liked=new Set(accounts.length&&ids.length?db.prepare(`SELECT DISTINCT post_id FROM news_likes WHERE account_id IN (${accounts.map(()=>'?').join(',')}) AND post_id IN (${ids.map(()=>'?').join(',')})`).all(...accounts,...ids).map(r=>r.post_id):[]);
       players[uuid]={account:accounts.length>0,unliked:ids.filter(id=>!liked.has(id))};
     }
-    reply(200,{version:1,posts,players});
+    reply(200,{version:1,posts,news:recentPosts(content,now(),true),players});
     return true;
   };
 }
