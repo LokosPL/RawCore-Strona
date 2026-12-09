@@ -1,5 +1,6 @@
 import '../dist/seo-data.js';
 import '../dist/news-view.js';
+import {activeRecoveryBanner} from './recovery-banner.mjs';
 const seo=globalThis.RawCraftSeoData;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=items=>(Array.isArray(items)?items:[]).filter(x=>typeof x==='string').map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('');
@@ -31,6 +32,11 @@ export function createSeoRenderer({html,configuration={}}){
   const url=new URL(input,seo.origin),meta=seo.metadata(url,configuration);
   let document=html.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/,'<!-- seo:start -->\n'+metaHead(meta)+'\n<!-- seo:end -->');
   document=document.replace('<main id="main" tabindex="-1"></main>','<main id="main" tabindex="-1">'+body(url,meta)+'</main>');
+  const recovery = activeRecoveryBanner();
+  if (recovery) {
+    document = document.replace('</head>', '<link rel="stylesheet" href="/recovery-banner.css"><script defer src="/recovery-banner.js"></script></head>');
+    document = document.replace('<main id="main"', recovery + '<main id="main"');
+  }
   return{html:document,robots:meta.robots};
  }
  const urls=[...seo.routes.map(p=>seo.origin+p),...news.map(n=>seo.origin+'/aktualnosci?post='+encodeURIComponent(n.id))];
