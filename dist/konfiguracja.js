@@ -304,6 +304,10 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 11. Trwały nośnik – sposób przechowywania informacji umożliwiający ich odtworzenie w niezmienionej postaci, np. e-mail.
 
+12. RawCoins (RC) – darmowa waluta sieci zdobywana wyłącznie w grze (m.in. za grę, parkour, prezenty i Koło Fortuny w Lobby), służąca do kluczy do Skrzyni Lobby i podobnych funkcji; nie jest częścią Portfela, nie można jej kupić, sprzedać ani wypłacić.
+
+13. Skrzynka (/mailbox) – lista wiadomości dla gracza w grze: aktualności ze strony, promocje, ważne ogłoszenia, rekompensaty, nagrody i rzeczy czekające na odebranie.
+
 § 3. Dostęp do serwera i zasady techniczne
 
 1. Dostęp do serwera odbywa się przez adres rawcraft.pl i wymaga spełnienia bieżących wymagań technicznych gry oraz serwera.
@@ -333,6 +337,10 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 7. Zabroniona jest sprzedaż za rzeczywiste pieniądze kont, przedmiotów, waluty, usług lub zasobów serwera pomiędzy graczami, jeśli nie została wyraźnie dozwolona przez RAWCRAFT i zgodna z zasadami Minecraft.
 
 8. Błędy i incydenty bezpieczeństwa należy zgłaszać na rawcraft@gmail.com; nie wolno wykorzystywać ich do osiągania korzyści.
+
+9. Nagrody w grze (RawCoins za grę, parkour, prezenty, Koło Fortuny i codzienne nagrody) przysługują za uczciwą grę. Zabronione jest zdobywanie ich przy użyciu makr, botów, latania, modyfikacji klienta, wykorzystywania błędów trasy parkour lub wielu kont jednej osoby; Administracja może takie nagrody cofnąć i usunąć wynik z tablicy rekordów.
+
+10. Informacje w Skrzynce (/mailbox) mają charakter informacyjny i służą wygodzie gracza; treści o promocjach, rekompensatach i zmianach w zasadach nie zastępują tego regulaminu ani warunków widocznych przed zakupem.
 
 § 5. Moderacja, blokady i odwołania
 
@@ -399,6 +407,14 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 13. Portfel jest przypisany do konkretnego Konta Minecraft i nie jest standardowo przenoszony pomiędzy Kontami. W przypadku błędnego przypisania należy zgłosić problem do Administracji.
 
 14. Zablokowanie Konta, reset mapy lub zakończenie serwera nie powodują automatycznego przepadku niewykorzystanych wpłat. Rozliczenie następuje na zasadach wynikających z zawartej umowy i właściwych przepisów.
+
+15. Promocje czasowe. RAWCRAFT może okresowo ogłaszać promocje doładowań Portfela, polegające na pomnożeniu doładowania (np. ×1,2 lub ×2) albo na dodaniu stałej kwoty od określonego progu wpłaty. Część przyznana ponad rzeczywistą wpłatę jest saldem bonusowym w rozumieniu § 2 pkt 8 i podlega pkt 7, 10 i 12 niniejszego paragrafu.
+
+16. Zakres, wysokość, próg wpłaty, czas rozpoczęcia i zakończenia promocji są podawane na stronie, w grze (w tym w Skrzynce /mailbox i w Lobby) oraz na Discordzie. Dla danego doładowania wiążące są warunki wyświetlone przed złożeniem zamówienia, także w zakresie ewentualnego łączenia promocji z bonusem 10% z pkt 3–5.
+
+17. Promocja obejmuje doładowania, których płatność została potwierdzona w czasie jej trwania i zaksięgowana przez serwer; zamówienie opłacone po zakończeniu promocji z niej nie korzysta. Skrócenie lub zakończenie promocji działa tylko na przyszłość i nie zmniejsza bonusów prawidłowo przyznanych.
+
+18. RawCoins nie są częścią Portfela, nie podlegają zamianie na gotówkę ani zwrotowi pieniędzy. W razie awarii lub przerwy w działaniu serwera RAWCRAFT może dobrowolnie przyznać graczom rekompensatę (np. RawCoins lub czasowe podwojenie RawCoins za grę); rekompensata taka nie jest uznaniem roszczenia ani zwrotem i nie ogranicza ustawowych praw konsumenta. Informacja o przyznanej rekompensacie trafia do Skrzynki gracza.
 
 § 8. Zakupy wewnątrz gry Minecraft
 
@@ -506,7 +522,7 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 § 15. Postanowienia końcowe
 
-1. Regulamin obowiązuje od 24 października 2026 r.
+1. Regulamin obowiązuje od 24 października 2026 r. Ostatnia zmiana (10 grudnia 2026 r.) doprecyzowała zasady promocji czasowych, RawCoins, rekompensat, Skrzynki i nagród w Lobby; nie zmienia zasad doładowań ani bonusu 10% dla już złożonych zamówień.
 
 2. W sprawach nieuregulowanych mają zastosowanie właściwe przepisy prawa polskiego, w szczególności Kodeksu cywilnego, ustawy o prawach konsumenta i ustawy o świadczeniu usług drogą elektroniczną, w zakresie, w jakim mają zastosowanie do danej relacji.
 
@@ -609,6 +625,21 @@ ale nie jest formalnym warunkiem złożenia oświadczenia.
       "dzial": "Pierwsze kroki",
       "pytanie": "Co mogę robić w Lobby, zanim wejdę na tryb?",
       "odpowiedz": "W Lobby czeka nieskończony parkour z tablicą rekordów, Koło fortuny (stoi w Lobby — kliknij je raz dziennie za darmo), ukryte prezenty do znalezienia i Skrzynia Lobby, którą otwierasz za RawCoins. Skrzynia losuje efekt Lobby, czasem dorzuca monety, a z szansą 0,003% voucher Premium na 3 dni na Survival."
+    },
+    {
+      "dzial": "Pierwsze kroki",
+      "pytanie": "Co to jest skrzynka /mailbox?",
+      "odpowiedz": "To Twoja poczta w grze (działa na całej sieci: /mailbox, /poczta, /skrzynka). Trafiają do niej aktualności ze strony, trwające promocje, ważne ogłoszenia (przerwa techniczna, nowa edycja, aktualizacja), rekompensaty, nagrody dzienne do odebrania, wiadomości o sprzedaży na rynku, gdy Cię nie było, oraz przypomnienie o rzeczach czekających w /odbierz po 24 godzinach. Lewy klik otwiera książkę z opisem i linkiem, a prawy od razu wykonuje wskazaną komendę. Nowa wiadomość pojawia się na ekranie jako tytuł."
+    },
+    {
+      "dzial": "Pierwsze kroki",
+      "pytanie": "Jak działa parkour w Lobby: serie, punkty i rekordy?",
+      "odpowiedz": "Na płytce w Lobby zaczynasz własną trasę. Każdy skok w czasie krótszym niż 2,2 s od poprzedniego buduje serię i podbija mnożnik punktów (do ×3,0). Na actionbarze widzisz skoki, punkty, serię i gracza z topki, którego trzeba pobić. Tablica rekordów liczy skoki, a obok pokazuje najlepsze punkty i najdłuższą serię. Pierwsze 25, 50, 100 i 200 skoków dają jednorazowo RawCoins."
+    },
+    {
+      "dzial": "Sklep i doładowania",
+      "pytanie": "Czy dostanę rekompensatę po awarii serwera?",
+      "odpowiedz": "Po dłuższej awarii możemy dobrowolnie przyznać rekompensatę, np. RawCoins i godzinę podwójnych RawCoins za grę na trybach. Wpis z opisem (ile, za co i do kiedy) znajdziesz w skrzynce /mailbox. Rekompensata nie zastępuje ustawowych praw konsumenta, a RawCoins nie są częścią płatnego Portfela."
     },
     {
       "dzial": "Pomoc i społeczność",
