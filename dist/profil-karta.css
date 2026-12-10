@@ -1,0 +1,32 @@
+/* Karta „Twój profil” na stronie głównej: czytelny układ, kafelki Portfel i RawCoins. */
+aside.profile-panel { grid-template-columns: 100px minmax(0,1fr); grid-template-rows: auto auto auto; column-gap: 18px; row-gap: 14px; padding: 18px 18px 20px; border-radius: 18px; background: linear-gradient(155deg,#182229,#0f171d 80%); }
+aside.profile-panel > .section-mini-heading { padding-bottom: 12px; }
+aside.profile-panel > .section-mini-heading h2 { font-size: 16px; }
+aside.profile-panel .avatar-stage { grid-column: 1; grid-row: 2 / 4; width: 100px; height: 160px; align-self: start; }
+aside.profile-panel .profile-info { grid-column: 2; grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 6px; }
+aside.profile-panel .profile-name { gap: 8px; }
+aside.profile-panel .profile-name strong { font-size: 20px; font-weight: 800; line-height: 1.15; }
+aside.profile-panel .profile-name > .icon { width: 20px; height: 20px; }
+aside.profile-panel .profile-caption { margin: 0 0 6px 28px; font-size: 12px; gap: 6px; }
+aside.profile-panel .profile-caption .live-dot { width: 6px; height: 6px; }
+aside.profile-panel .profile-tiles { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+aside.profile-panel .wallet-line,aside.profile-panel .profile-coins { margin: 0; padding: 12px 14px; border: 1px solid #2c3a42; border-radius: 12px; background: #ffffff05; min-width: 0; }
+aside.profile-panel .wallet-line { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+aside.profile-panel .wallet-line > div,aside.profile-panel .profile-coins { display: flex; flex-direction: column; gap: 4px; }
+aside.profile-panel .profile-coins { text-align: left; font: inherit; color: inherit; cursor: pointer; border-color: #5a4a1c80; background: linear-gradient(145deg,#2a221014,#ffffff05); transition: border-color .2s, transform .2s; }
+aside.profile-panel .profile-coins:hover { border-color: #f2ce59a0; transform: translateY(-1px); }
+aside.profile-panel .profile-coins:focus-visible { outline: 2px solid #c9b877; outline-offset: 2px; }
+aside.profile-panel .wallet-line small,aside.profile-panel .profile-coins small,aside.profile-panel .profile-stats small { color: #9fb0bc; font-size: 11px; white-space: nowrap; }
+aside.profile-panel .wallet-line b,aside.profile-panel .profile-coins b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: #f2ce59; }
+aside.profile-panel .profile-coins b { color: #ffc94d; }
+aside.profile-panel .wallet-line .button { min-height: 32px; width: auto; justify-content: center; font-size: 12px; padding: 7px 12px; flex: none; }
+aside.profile-panel .profile-stats { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; align-self: end; margin: 0; padding-top: 14px; border-top: 1px solid #ffffff0d; }
+aside.profile-panel .profile-stats > div { padding: 0; border: 0; display: flex; flex-direction: column; gap: 3px; }
+aside.profile-panel .profile-stats b { font-size: 15px; font-weight: 700; color: #edf0f6; }
+@media(max-width:520px) {
+  aside.profile-panel { grid-template-columns: 84px minmax(0,1fr); column-gap: 14px; padding: 14px; }
+  aside.profile-panel .avatar-stage { width: 84px; height: 140px; }
+  aside.profile-panel .profile-name strong { font-size: 18px; }
+  aside.profile-panel .wallet-line b,aside.profile-panel .profile-coins b { font-size: 18px; }
+}
+@media(prefers-reduced-motion:reduce) { aside.profile-panel .profile-coins { transition: none; } }

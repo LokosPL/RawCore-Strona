@@ -83,7 +83,7 @@
       ['[data-profile-balance]', player ? money(player.balanceGrosze / 100) : '—'],
       ['[data-profile-rank]', player ? rankTitle(player.rank) : '—'],
       ['[data-profile-playtime]', player ? Math.floor(player.playSeconds / 3600) + 'h' : '—'],
-      ['[data-profile-kills]', player ? (player.rawcoins ? coinText(player.rawcoins.balanceGrosze) : Number.isSafeInteger(player.moneyGrosze) ? money(player.moneyGrosze / 100) : player.kills == null ? '—' : String(player.kills)) : '—']
+      ['[data-profile-kills]', player?.rawcoins ? coinText(player.rawcoins.balanceGrosze) : '—']
     ]) document.querySelectorAll(selector).forEach(el => el.textContent = value);
     for(const [selector,value]of [['[data-menu-name]',player?.nickname||'Witaj na RawCraft'],['[data-menu-rank]',player?rankTitle(player.rank):'Połącz konto Minecraft']])document.querySelectorAll(selector).forEach(el=>el.textContent=value);
     menuBalance(menuOpen);
@@ -95,7 +95,7 @@
     if(stage){const key=player?player.skin?.texture||'pending':'guest-v1';if(stage.dataset.texture!==key){stage.dataset.texture=key;stage.innerHTML=player?skinMarkup('body','skin-home'):(window.RawCraftSkins?.guestMarkup()||skinMarkup('body','skin-home'));}}
     paintSkins();
     const thirdLabel = document.querySelector('[data-profile-third-label]');
-    if (thirdLabel) thirdLabel.textContent = player?.rawcoins ? 'RawCoins' : Number.isSafeInteger(player?.moneyGrosze) ? 'Saldo w grze' : 'Liczba zabójstw';
+    if (thirdLabel) thirdLabel.textContent = 'RawCoins';
     const caption = document.querySelector('.profile-caption');
     if (caption) {
       caption.classList.toggle('is-signed-out', !player); caption.classList.toggle('is-stale', !!player && stale());
