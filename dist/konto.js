@@ -154,6 +154,8 @@
   const coinText=grosze=>coinNumber(grosze)+' RC';
   const coinDelta=grosze=>(grosze>0?'+':grosze<0?'−':'')+coinNumber(Math.abs(grosze))+' RC';
   const coinReasons={daily:'Codzienne wejście',playtime:'Czas gry',playtime_recovery:'Czas gry (podwójnie)',prezent:'Prezent w Lobby',prezenty:'Bonus za wszystkie prezenty',parkour:'Parkour',parkour_dnia:'Parkour dnia',parkour_tydzien:'Nagroda tygodnia — parkour',kolo:'Koło fortuny',klucz:'Klucz do skrzyni Lobby',skrzynia:'Skrzynia w Lobby','skrzynia-rc':'Wygrana ze skrzyni',duplikat:'Zwrot za duplikat',transfer:'Przelew RawCoins',outage_recovery:'Rekompensata'};
+  const coinModes={lobby:'Lobby',survival:'Survival',skyblock:'Skyblock',bedwars:'BedWars',creative:'Creative'};
+  const coinReason=code=>{if(coinReasons[code])return coinReasons[code];const m=/^(playtime(?:_recovery)?):([a-z0-9_-]+)$/.exec(code||'');if(!m)return 'Zmiana salda';const mode=coinModes[m[2]]||m[2].charAt(0).toUpperCase()+m[2].slice(1);return coinReasons[m[1]]+' · '+mode};
   const coinWhen=at=>new Intl.DateTimeFormat('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(at));
   const coinIcon=()=>icon('reward');
   function coinChart(days){
@@ -163,7 +165,7 @@
   function coinRows(history,filter){
     const rows=history.filter(r=>filter==='in'?r.amount>0:filter==='out'?r.amount<0:true);
     if(!rows.length)return `<p class="coin-empty">${filter==='out'?'Jeszcze nic nie wydano.':filter==='in'?'Jeszcze nic nie zarobiono.':'Tu pojawią się Twoje RawCoins, gdy zaczniesz grać.'}</p>`;
-    return `<ol class="coin-list">${rows.map(r=>`<li><div><strong>${esc(coinReasons[r.reason]||'Zmiana salda')}</strong><time datetime="${new Date(r.at).toISOString()}">${esc(coinWhen(r.at))}</time></div><span class="coin-amount ${r.amount>0?'is-in':'is-out'}">${coinDelta(r.amount)}</span></li>`).join('')}</ol>`;
+    return `<ol class="coin-list">${rows.map(r=>`<li><div><strong>${esc(coinReason(r.reason))}</strong><time datetime="${new Date(r.at).toISOString()}">${esc(coinWhen(r.at))}</time></div><span class="coin-amount ${r.amount>0?'is-in':'is-out'}">${coinDelta(r.amount)}</span></li>`).join('')}</ol>`;
   }
   function openRawcoins(){
     if(!player){open();return;}
