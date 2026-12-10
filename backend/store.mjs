@@ -40,6 +40,10 @@ export function openStore(path = 'data/rawcraft.sqlite') {
       account_id TEXT PRIMARY KEY, texture TEXT NOT NULL, model TEXT NOT NULL, updated_at INTEGER NOT NULL,
       FOREIGN KEY(account_id) REFERENCES core_accounts(account_id)
     );
+    CREATE TABLE IF NOT EXISTS core_rawcoins (
+      account_id TEXT PRIMARY KEY, balance INTEGER NOT NULL, days TEXT NOT NULL, history TEXT NOT NULL, updated_at INTEGER NOT NULL,
+      FOREIGN KEY(account_id) REFERENCES core_accounts(account_id) ON DELETE CASCADE
+    );
     CREATE TABLE IF NOT EXISTS core_spending_positions (
       account_id TEXT PRIMARY KEY, place INTEGER, observed_at INTEGER NOT NULL,
       FOREIGN KEY(account_id) REFERENCES core_accounts(account_id) ON DELETE CASCADE

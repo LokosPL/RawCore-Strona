@@ -83,7 +83,7 @@
       ['[data-profile-balance]', player ? money(player.balanceGrosze / 100) : '—'],
       ['[data-profile-rank]', player ? rankTitle(player.rank) : '—'],
       ['[data-profile-playtime]', player ? Math.floor(player.playSeconds / 3600) + 'h' : '—'],
-      ['[data-profile-kills]', player ? (Number.isSafeInteger(player.moneyGrosze) ? money(player.moneyGrosze / 100) : player.kills == null ? '—' : String(player.kills)) : '—']
+      ['[data-profile-kills]', player ? (player.rawcoins ? coinText(player.rawcoins.balanceGrosze) : Number.isSafeInteger(player.moneyGrosze) ? money(player.moneyGrosze / 100) : player.kills == null ? '—' : String(player.kills)) : '—']
     ]) document.querySelectorAll(selector).forEach(el => el.textContent = value);
     for(const [selector,value]of [['[data-menu-name]',player?.nickname||'Witaj na RawCraft'],['[data-menu-rank]',player?rankTitle(player.rank):'Połącz konto Minecraft']])document.querySelectorAll(selector).forEach(el=>el.textContent=value);
     menuBalance(menuOpen);
@@ -95,7 +95,7 @@
     if(stage){const key=player?player.skin?.texture||'pending':'guest-v1';if(stage.dataset.texture!==key){stage.dataset.texture=key;stage.innerHTML=player?skinMarkup('body','skin-home'):(window.RawCraftSkins?.guestMarkup()||skinMarkup('body','skin-home'));}}
     paintSkins();
     const thirdLabel = document.querySelector('[data-profile-third-label]');
-    if (thirdLabel) thirdLabel.textContent = Number.isSafeInteger(player?.moneyGrosze) ? 'Saldo w grze' : 'Liczba zabójstw';
+    if (thirdLabel) thirdLabel.textContent = player?.rawcoins ? 'RawCoins' : Number.isSafeInteger(player?.moneyGrosze) ? 'Saldo w grze' : 'Liczba zabójstw';
     const caption = document.querySelector('.profile-caption');
     if (caption) {
       caption.classList.toggle('is-signed-out', !player); caption.classList.toggle('is-stale', !!player && stale());
@@ -149,7 +149,31 @@
     if (value.length < 3 || value.length > 16) return 'Nick musi mieć od 3 do 16 znaków.';
     return '';
   }
-  const profileTabs=view=>`<nav class="account-view-tabs" aria-label="Widok profilu"><button type="button" data-account="details" ${view==='overview'?'aria-current="page"':''}>${icon('profile')}Przegląd</button><button type="button" data-account="history" ${view==='history'?'aria-current="page"':''}>${icon('receipt')}Historia doładowań</button></nav>`;
+  const profileTabs=view=>`<nav class="account-view-tabs" aria-label="Widok profilu"><button type="button" data-account="details" ${view==='overview'?'aria-current="page"':''}>${icon('profile')}Przegląd</button><button type="button" data-account="rawcoins" ${view==='rawcoins'?'aria-current="page"':''}>${icon('reward')}RawCoins</button><button type="button" data-account="history" ${view==='history'?'aria-current="page"':''}>${icon('receipt')}Doładowania</button></nav>`;
+  const coinNumber=grosze=>new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(grosze/100);
+  const coinText=grosze=>coinNumber(grosze)+' RC';
+  const coinDelta=grosze=>(grosze>0?'+':grosze<0?'−':'')+coinNumber(Math.abs(grosze))+' RC';
+  const coinReasons={daily:'Codzienne wejście',playtime:'Czas gry',playtime_recovery:'Czas gry (podwójnie)',prezent:'Prezent w Lobby',prezenty:'Bonus za wszystkie prezenty',parkour:'Parkour',parkour_dnia:'Parkour dnia',parkour_tydzien:'Nagroda tygodnia — parkour',kolo:'Koło fortuny',klucz:'Klucz do skrzyni Lobby',skrzynia:'Skrzynia w Lobby','skrzynia-rc':'Wygrana ze skrzyni',duplikat:'Zwrot za duplikat',transfer:'Przelew RawCoins',outage_recovery:'Rekompensata'};
+  const coinWhen=at=>new Intl.DateTimeFormat('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(at));
+  const coinIcon=()=>icon('reward');
+  function coinChart(days){
+    const peak=Math.max(...days,1),labels=days.map((_,i)=>new Intl.DateTimeFormat('pl-PL',{weekday:'short'}).format(new Date(Date.now()-(6-i)*86400000)).replace('.',''));
+    return `<div class="coin-chart" role="img" aria-label="Zarobione RawCoins w ostatnich 7 dniach: ${days.map((d,i)=>labels[i]+' '+coinText(d)).join(', ')}">${days.map((d,i)=>`<div class="coin-chart-day${i===6?' is-today':''}"><span class="coin-chart-bar" style="height:${d>0?Math.max(8,Math.round(d/peak*64)):3}px"></span><small>${esc(labels[i])}</small></div>`).join('')}</div>`;
+  }
+  function coinRows(history,filter){
+    const rows=history.filter(r=>filter==='in'?r.amount>0:filter==='out'?r.amount<0:true);
+    if(!rows.length)return `<p class="coin-empty">${filter==='out'?'Jeszcze nic nie wydano.':filter==='in'?'Jeszcze nic nie zarobiono.':'Tu pojawią się Twoje RawCoins, gdy zaczniesz grać.'}</p>`;
+    return `<ol class="coin-list">${rows.map(r=>`<li><div><strong>${esc(coinReasons[r.reason]||'Zmiana salda')}</strong><time datetime="${new Date(r.at).toISOString()}">${esc(coinWhen(r.at))}</time></div><span class="coin-amount ${r.amount>0?'is-in':'is-out'}">${coinDelta(r.amount)}</span></li>`).join('')}</ol>`;
+  }
+  function openRawcoins(){
+    if(!player){open();return;}
+    generation++;clearTimeout(loginTimer);closeMenu();
+    const coins=player.rawcoins;
+    if(!coins){openModal(`${profileTabs('rawcoins')}<div class="coin-hero"><span class="coin-hero-label">${coinIcon()} RAWCOINS</span><p class="coin-empty">Saldo RawCoins jest chwilowo niedostępne. Odśwież dane za chwilę.</p></div><div class="account-actions"><button class="button button-outline" data-account="refresh-coins">${refreshSymbol}Odśwież dane</button></div>`);return;}
+    const today=coins.earnedDays[6]||0;
+    openModal(`${profileTabs('rawcoins')}<div class="coin-hero"><div class="coin-hero-top"><span class="coin-hero-label">${coinIcon()} RAWCOINS</span><small>wszystkie tryby</small></div><div class="coin-hero-value"><strong>${coinNumber(coins.balanceGrosze)}</strong><span>RC</span>${today>0?`<em>+${coinNumber(today)} dziś</em>`:''}</div>${coinChart(coins.earnedDays)}<small class="coin-hero-note">Ostatnie 7 dni, zarobione RC</small></div><div class="coin-filters" role="group" aria-label="Filtr historii">${[['all','Wszystko'],['in','Zarobione'],['out','Wydane']].map(([k,l])=>`<button type="button" data-account="coins-filter" data-filter="${k}" ${k==='all'?'aria-pressed="true"':'aria-pressed="false"'}>${l}</button>`).join('')}</div><div data-coin-rows>${coinRows(coins.history,'all')}</div><p class="coin-foot">RawCoins zdobywasz grając na każdym trybie. Nie można ich kupić ani wypłacić.</p>`);
+  }
+
   const orderLabels={creating:'Przygotowywanie',pending:'Oczekuje na płatność',verification:'Weryfikacja',paid:'Czeka na dostarczenie',fulfilled:'Dostarczono',cancelled:'Zamknięty test'};
   const orderDate=value=>new Intl.DateTimeFormat('pl-PL',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
   function historyRow(order){
@@ -213,7 +237,7 @@
     generation++; clearTimeout(loginTimer);
     if(typeof discordResult==='string'&&Object.hasOwn(discordResults,discordResult)){closeMenu();openModal(discordLoginMarkup(discordResult));return;}
     if (player) {
-      closeMenu();openModal(`${profileTabs('overview')}<div class="account-profile-hero">${skinMarkup('body','skin-profile')}<div class="account-profile-identity"><span class="account-profile-eyebrow">TWÓJ PROFIL</span><h2 id="modal-title">${esc(player.nickname)}</h2><span class="account-rank-badge">${esc(rankTitle(player.rank))}</span><p>Konto połączone z RawCraft</p></div></div><div class="account-summary"><div><small>Aktualna ranga</small><strong>${esc(rankTitle(player.rank))}</strong></div><div><small>Portfel</small><strong>${money(player.balanceGrosze / 100)}</strong></div>${Number.isSafeInteger(player.moneyGrosze)?'<div><small>Saldo w grze</small><strong>'+money(player.moneyGrosze/100)+'</strong></div>':''}<div><small>Czas gry</small><strong>${Math.floor(player.playSeconds/3600)}h ${Math.floor(player.playSeconds/60)%60}min</strong></div></div><p class="account-status">Dane z serwera: ${new Date(player.updatedAt).toLocaleString('pl-PL')}${stale() ? ' · oczekiwanie na synchronizację' : ''}.</p><div class="account-actions"><a href="/sklep" class="button button-primary">Przejdź do sklepu ${icon('arrow')}</a><button class="button button-outline" data-account="refresh">${refreshSymbol}Odśwież dane</button><button class="text-button" data-account="logout">Wyloguj się</button></div>`);paintSkins();
+      closeMenu();openModal(`${profileTabs('overview')}<div class="account-profile-hero">${skinMarkup('body','skin-profile')}<div class="account-profile-identity"><span class="account-profile-eyebrow">TWÓJ PROFIL</span><h2 id="modal-title">${esc(player.nickname)}</h2><span class="account-rank-badge">${esc(rankTitle(player.rank))}</span><p>Konto połączone z RawCraft</p></div></div><div class="account-summary"><div><small>Aktualna ranga</small><strong>${esc(rankTitle(player.rank))}</strong></div><div><small>Portfel</small><strong>${money(player.balanceGrosze / 100)}</strong><em>Doładuj w sklepie</em></div><button type="button" class="account-summary-coins" data-account="rawcoins" aria-label="Pokaż historię RawCoins"><small>RawCoins</small><strong>${coinIcon()}${player.rawcoins?coinText(player.rawcoins.balanceGrosze):'—'}</strong>${player.rawcoins&&player.rawcoins.earnedDays[6]>0?'<em>+'+coinText(player.rawcoins.earnedDays[6])+' dziś</em>':'<em>Zobacz historię</em>'}</button><div><small>Czas gry</small><strong>${Math.floor(player.playSeconds/3600)}h ${Math.floor(player.playSeconds/60)%60}min</strong><em>łącznie na sieci</em></div></div><p class="account-status">Dane z serwera: ${new Date(player.updatedAt).toLocaleString('pl-PL')}${stale() ? ' · oczekiwanie na synchronizację' : ''}.</p><div class="account-actions"><a href="/sklep" class="button button-primary">Przejdź do sklepu ${icon('arrow')}</a><button class="button button-outline" data-account="refresh">${refreshSymbol}Odśwież dane</button><button class="text-button" data-account="logout">Wyloguj się</button></div>`);paintSkins();
     } else if (availability.loginMode !== 'legacy') {
       if(availability.loginProvider==='discord')openDiscordLogin();else openModal(loginCodeMarkup());
     } else {
@@ -387,6 +411,13 @@
         location.assign(url.href);return;
       }
       if (button.dataset.account === 'toggle') {toggleMenu();return;}
+      if (button.dataset.account === 'rawcoins') {openRawcoins();return;}
+      if (button.dataset.account === 'refresh-coins') {button.disabled=true;await refresh();if(button.isConnected)openRawcoins();return;}
+      if (button.dataset.account === 'coins-filter') {
+        const host=button.closest('dialog,#modal')||document,rows=host.querySelector('[data-coin-rows]');
+        if(rows&&player?.rawcoins){rows.innerHTML=coinRows(player.rawcoins.history,button.dataset.filter);host.querySelectorAll('[data-account="coins-filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}
+        return;
+      }
       if (button.dataset.account === 'history') {openHistory();return;}
       if (button.dataset.account === 'history-more') {await loadHistory(button.closest('[data-history-host]'),button.dataset.cursor);return;}
       if (['login','details'].includes(button.dataset.account)) {closeMenu();open();}

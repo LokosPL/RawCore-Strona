@@ -36,6 +36,8 @@ export function createCoreAuth({db,env,fetcher,now,httpTest,body,cookie,readCook
       nickname=excluded.nickname,rank=excluded.rank,balance=excluded.balance,money=excluded.money,play_seconds=excluded.play_seconds,updated_at=excluded.updated_at`)
       .run(profile.accountId,profile.uuid,profile.nickname,profile.rank,profile.balanceGrosze,profile.moneyGrosze,profile.playSeconds,now());
     if(profile.skin)db.prepare('INSERT INTO core_skins VALUES(?,?,?,?) ON CONFLICT(account_id) DO UPDATE SET texture=excluded.texture,model=excluded.model,updated_at=excluded.updated_at').run(profile.accountId,profile.skin.texture,profile.skin.model,now());
+    if(profile.rawcoins)db.prepare('INSERT INTO core_rawcoins VALUES(?,?,?,?,?) ON CONFLICT(account_id) DO UPDATE SET balance=excluded.balance,days=excluded.days,history=excluded.history,updated_at=excluded.updated_at')
+      .run(profile.accountId,profile.rawcoins.balance,JSON.stringify(profile.rawcoins.earnedDays),JSON.stringify(profile.rawcoins.history),now());
     const position=validateSpendingPosition(profile.spendingPosition);
     if(position&&position.observedAt<=now()+120000)db.prepare('INSERT INTO core_spending_positions VALUES(?,?,?) ON CONFLICT(account_id) DO UPDATE SET place=excluded.place,observed_at=excluded.observed_at WHERE excluded.observed_at>=core_spending_positions.observed_at').run(profile.accountId,position.place,position.observedAt);
   }
@@ -44,7 +46,10 @@ export function createCoreAuth({db,env,fetcher,now,httpTest,body,cookie,readCook
     if(!p)fail(401,'Połącz ponownie konto Minecraft.');
     const skin=db.prepare('SELECT texture,model FROM core_skins WHERE account_id=?').get(accountId)||null;
     const spendingPosition=db.prepare('SELECT place,observed_at AS observedAt FROM core_spending_positions WHERE account_id=?').get(accountId)||null;
-    return {uuid:p.uuid,nickname:p.nickname,rank:p.rank,balanceGrosze:p.balance,moneyGrosze:p.money,playSeconds:p.play_seconds,kills:null,updatedAt:p.updated_at,syncPending,skin,spendingPosition,canAdmin:ownerRequired&&!!adminRole(p.rank)&&!!db.prepare('SELECT 1 FROM core_account_owners WHERE account_id=?').get(accountId)};
+    const coinRow=db.prepare('SELECT balance,days,history FROM core_rawcoins WHERE account_id=?').get(accountId);
+    let rawcoins=null;
+    if(coinRow){try{rawcoins={balanceGrosze:coinRow.balance,earnedDays:JSON.parse(coinRow.days),history:JSON.parse(coinRow.history)};}catch{rawcoins=null;}}
+    return {uuid:p.uuid,nickname:p.nickname,rank:p.rank,balanceGrosze:p.balance,moneyGrosze:p.money,playSeconds:p.play_seconds,kills:null,updatedAt:p.updated_at,syncPending,skin,spendingPosition,rawcoins,canAdmin:ownerRequired&&!!adminRole(p.rank)&&!!db.prepare('SELECT 1 FROM core_account_owners WHERE account_id=?').get(accountId)};
   }
   async function refresh(accountId){
     const cached=db.prepare('SELECT updated_at FROM core_accounts WHERE account_id=?').get(accountId);

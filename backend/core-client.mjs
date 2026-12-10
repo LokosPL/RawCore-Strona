@@ -5,6 +5,18 @@ export function validateCoreIdentity(value){
 }
 export const validateSkin=value=>value&&typeof value.texture==='string'&&/^[a-f0-9]{32,128}$/.test(value.texture)&&['classic','slim'].includes(value.model)?{texture:value.texture,model:value.model}:null;
 export const validateSpendingPosition=value=>value&&Number.isSafeInteger(value.observedAt)&&value.observedAt>0&&(value.place===null||Number.isSafeInteger(value.place)&&value.place>0)?{place:value.place,observedAt:value.observedAt}:null;
+/** RawCoins of a player (grosze): balance, 7 daily earnings (oldest first) and the newest ledger lines. Anything off → null, the tile then shows a dash. */
+export function validateRawcoins(value){
+  if(!value||typeof value!=='object'||Array.isArray(value))return null;
+  const {balance,earnedDays,history}=value;
+  if(!Number.isSafeInteger(balance)||balance<0||!Array.isArray(earnedDays)||earnedDays.length!==7||!earnedDays.every(n=>Number.isSafeInteger(n)&&n>=0)||!Array.isArray(history)||history.length>60)return null;
+  const lines=[];
+  for(const row of history){
+    if(!row||!Number.isSafeInteger(row.amount)||row.amount===0||!Number.isSafeInteger(row.at)||row.at<=0||typeof row.reason!=='string')return null;
+    lines.push({amount:row.amount,reason:row.reason.slice(0,40).replace(/[^a-z0-9_:-]/gi,''),at:row.at});
+  }
+  return {balance,earnedDays:[...earnedDays],history:lines};
+}
 export function validateCheckoutRecipient(value,nickname){
   if(!value||typeof value.accountId!=='string'||!value.accountId.length||value.accountId.length>128||/[\s\x00-\x1f\x7f]/.test(value.accountId)||typeof value.uuid!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.uuid)||typeof value.nickname!=='string'||!/^[A-Za-z0-9_]{3,16}$/.test(value.nickname)||value.nickname.toLowerCase()!==nickname.toLowerCase())throw profileError();
   return{accountId:value.accountId,uuid:value.uuid.toLowerCase(),nickname:value.nickname};
@@ -20,7 +32,8 @@ export function validateCoreProfile(value,expectedAccountId){
      !cents(playTimeMillis)||!cents(walletCents)||!cents(moneyCents))throw profileError();
   const skin=validateSkin(value.skin);
   const spendingPosition=validateSpendingPosition(value.spendingPosition);
-  return {accountId,uuid:uuid.toLowerCase(),nickname:name,rank:rank.trim(),balanceGrosze:walletCents,moneyGrosze:moneyCents,playSeconds:Math.floor(playTimeMillis/1000),...(skin?{skin}:{}),...(spendingPosition?{spendingPosition}:{})};
+  const rawcoins=validateRawcoins(value.rawcoins);
+  return {accountId,uuid:uuid.toLowerCase(),nickname:name,rank:rank.trim(),balanceGrosze:walletCents,moneyGrosze:moneyCents,playSeconds:Math.floor(playTimeMillis/1000),...(skin?{skin}:{}),...(spendingPosition?{spendingPosition}:{}),...(rawcoins?{rawcoins}:{})};
 }
 
 export function createCoreClient({url,key,fetcher=fetch}){

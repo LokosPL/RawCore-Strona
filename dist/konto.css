@@ -163,3 +163,42 @@ dialog:has(.account-profile-hero) .account-summary strong { font-variant-numeric
 
 /* Komunikat po powrocie z logowania Discord. */
 .discord-login-notice{display:flex;align-items:flex-start;gap:14px;margin:22px 0 17px;padding:17px 18px;border:1px solid rgba(235,192,55,.28);border-radius:10px;background:linear-gradient(135deg,rgba(184,145,35,.09),rgba(184,145,35,.025))}.discord-login-notice-icon{display:flex;flex-shrink:0;margin-top:2px;color:#e8c15b}.discord-login-notice-icon .icon{width:21px;height:21px}.discord-login-notice strong{display:block;color:#f1d387;font-size:13px;line-height:1.65;font-weight:650}.discord-login-notice p{margin:8px 0 0;color:#b8c5ce;font-size:12px;line-height:1.85}.discord-login-address{margin:0 0 10px;color:#a7b7c2;font-size:12px;line-height:1.7}.discord-login-address strong{color:#e2e9ed;font-weight:650}.discord-login-hint{margin:0 0 22px;color:#96a8b5;font-size:11px;line-height:1.8}.discord-login-actions{display:grid;gap:16px;margin-top:21px}.discord-login-actions .button{width:100%;gap:10px}.discord-login-help{justify-self:center;font-size:12px}.discord-login-view [data-discord-feedback]:empty{display:none}.discord-login-view [data-discord-feedback] .form-notice{margin-top:14px}@media(max-width:480px){.discord-login-notice{gap:11px;padding:15px}.discord-login-notice strong{font-size:12px}.discord-login-notice p{font-size:11px}.discord-login-actions .button{font-size:11px;padding-inline:13px}}
+
+/* RawCoins w profilu: kafelek, zakładka z wykresem i historią */
+.account-summary > div em,.account-summary-coins em { display: block; margin-top: 5px; color: #7f93a1; font-size: 11px; font-style: normal; }
+.account-summary-coins { text-align: left; font: inherit; cursor: pointer; border: 1px solid #5a4a1c70; border-radius: 9px; padding: 15px; background: linear-gradient(145deg,#2a221008,#ffffff04); color: inherit; transition: border-color .2s, transform .2s; }
+.account-summary-coins:hover { border-color: #f2ce5990; transform: translateY(-1px); }
+.account-summary-coins:focus-visible { outline: 2px solid #c9b877; outline-offset: 2px; }
+.account-summary-coins small { display: block; color: #aeb8c5; font-size: 11px; margin-bottom: 7px; }
+.account-summary-coins strong { display: flex; align-items: center; gap: 8px; font-size: 20px; color: #ffc94d; font-variant-numeric: tabular-nums; }
+.account-summary-coins .icon { width: 22px; height: 22px; flex: none; }
+.account-summary-coins em { color: #89e5b0; }
+.coin-hero { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; margin-bottom: 18px; border: 1px solid #5a4a1c; border-radius: 14px; background: linear-gradient(135deg,#2a2210,#10181d); }
+.coin-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.coin-hero-label { display: inline-flex; align-items: center; gap: 8px; color: #ffc94d; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.coin-hero-label .icon { width: 22px; height: 22px; }
+.coin-hero-top small,.coin-hero-note { color: #8fa19f; font-size: 11px; }
+.coin-hero-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 10px; }
+.coin-hero-value strong { color: #fff; font-size: clamp(32px,8vw,40px); line-height: 1; font-variant-numeric: tabular-nums; }
+.coin-hero-value span { color: #ffc94d; font-size: 18px; font-weight: 700; }
+.coin-hero-value em { margin-left: auto; color: #89e5b0; font-size: 13px; font-weight: 700; font-style: normal; }
+.coin-chart { display: flex; align-items: flex-end; gap: 8px; height: 88px; }
+.coin-chart-day { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+.coin-chart-bar { width: 100%; max-width: 30px; border-radius: 6px 6px 3px 3px; background: #5a4a1c; transition: height .4s ease; }
+.coin-chart-day.is-today .coin-chart-bar { background: #ffc94d; }
+.coin-chart-day small { color: #7f93a1; font-size: 10px; }
+.coin-filters { display: flex; gap: 8px; margin-bottom: 8px; }
+.coin-filters button { padding: 6px 14px; border: 1px solid #2c3a42; border-radius: 999px; background: transparent; color: #b7c3cd; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.coin-filters button[aria-pressed="true"] { background: #f2ce59; border-color: #f2ce59; color: #1a1608; }
+.coin-filters button:focus-visible { outline: 2px solid #c9b877; outline-offset: 2px; }
+.coin-list { list-style: none; margin: 0; padding: 0; max-height: 280px; overflow-y: auto; }
+.coin-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #1f2d35; }
+.coin-list li > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.coin-list strong { color: #e8edf2; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.coin-list time { color: #8fa19f; font-size: 12px; }
+.coin-amount { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.coin-amount.is-in { color: #89e5b0; }
+.coin-amount.is-out { color: #ff9aa3; }
+.coin-empty { padding: 26px 0; text-align: center; color: #9fb0bc; font-size: 13px; }
+.coin-foot { margin-top: 14px; color: #7f93a1; font-size: 11px; line-height: 1.6; }
+@media(prefers-reduced-motion:reduce) { .coin-chart-bar,.account-summary-coins { transition: none; } }
