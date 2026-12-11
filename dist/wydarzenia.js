@@ -9,7 +9,7 @@
  paths.bell='<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M9 21h6"/>';
  paths.check='<path pathLength="1" d="m5 12 4 4L19 6"/>';
  const svg=name=>`<svg class="events-icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.calendar}</svg>`;
- const eventIcon=type=>({meteory:'meteor',meteor:'meteor',wedkowanie:'fish',fishing:'fish',zniwa:'wheat',harvest:'wheat',lowy:'hunt',hunt:'hunt',lato:'sun',summer:'sun',zima:'snow',winter:'snow',zabojstwa:'swords',kills:'swords',pvp:'swords',halloween:'pumpkin',wielkanoc:'egg',easter:'egg',strefa:'swords',otchlan:'portal',skup:'coin',podsumowanie:'trophy',noc:'moon',rotacja:'rotate',boost:'bolt'}[type]||'calendar');
+ const eventIcon=type=>({meteory:'meteor',meteor:'meteor',wedkowanie:'fish',fishing:'fish',zniwa:'wheat',harvest:'wheat',lowy:'hunt',hunt:'hunt',lato:'sun',summer:'sun',zima:'snow',winter:'snow',zabojstwa:'swords',kills:'swords',pvp:'swords',halloween:'pumpkin',wielkanoc:'egg',easter:'egg',strefa:'swords',otchlan:'portal',skup:'coin',podsumowanie:'trophy',noc:'moon',rotacja:'rotate',boost:'bolt',bank:'coin'}[type]||'calendar');
  let current=null,data=null,fetchedAt=0,offset=0;
  const expanded=new Set(),expansions=new WeakMap();
  const now=()=>Date.now()+offset;
@@ -124,8 +124,8 @@
 
 
  // ---- /plan: the whole week from Survival, by day, with nights of contracts, buy-back rotations and boosts --------
- const CATEGORIES={wydarzenia:{label:'Wydarzenia',types:null},noce:{label:'Noce zleceń',types:['noc']},skup:{label:'Skup i boosty',types:['rotacja','boost','skup']},otchlan:{label:'Otchłań',types:['otchlan']},tydzien:{label:'Tydzień',types:['strefa','podsumowanie']}};
- const KIND={noc:'Noc zleceń',rotacja:'Rotacja skupu',boost:'Boost',skup:'Skup',otchlan:'Otchłań',strefa:'Wojna o Strefę',podsumowanie:'Podsumowanie'};
+ const CATEGORIES={wydarzenia:{label:'Wydarzenia',types:null},noce:{label:'Noce zleceń',types:['noc']},skup:{label:'Skup i boosty',types:['rotacja','boost','skup']},otchlan:{label:'Otchłań',types:['otchlan']},bank:{label:'Bank serwera',types:['bank']},tydzien:{label:'Tydzień',types:['strefa','podsumowanie']}};
+ const KIND={noc:'Noc zleceń',rotacja:'Rotacja skupu',boost:'Boost',skup:'Skup',otchlan:'Otchłań',strefa:'Wojna o Strefę',podsumowanie:'Podsumowanie',bank:'Bank serwera'};
  const categoryOf=item=>Object.entries(CATEGORIES).find(([,c])=>c.types?.includes(item.type))?.[0]||'wydarzenia';
  const night=item=>{try{const h=Number(new Intl.DateTimeFormat('en-GB',{timeZone:data?.timeZone||'Europe/Warsaw',hour:'2-digit',hourCycle:'h23'}).format(item.startsAt));return h>=21||h<6;}catch{return false;}};
  let page=null;

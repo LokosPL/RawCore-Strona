@@ -224,3 +224,4 @@
  .plan-side .event-reminder{justify-self:end}
 }
 @media(prefers-reduced-motion:reduce){.plan-progress i,.plan-filter,.plan-item{transition:none}}
+.plan-item--bank .plan-symbol{background:#3fd6c614;color:#8cf0e4}
