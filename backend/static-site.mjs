@@ -1,5 +1,6 @@
 import {createReadStream,statSync,readFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
+import {publicPageHeaders} from './security-headers.mjs';
 
 const pages=new Set(['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/plan','/polityka-prywatnosci']);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2'};
@@ -24,12 +25,12 @@ export function serveSite(req,res,root,seo,adminAllowed=false){
     if(pages.has(canonical)&&pathname!==canonical){res.writeHead(308,{Location:canonical+url.search,'Cache-Control':'no-store'}).end();return;}
     const document=pages.has(pathname),file=resolve(root,'.'+(document?'/index.html':pathname));
     if(file.toLowerCase()===resolve(root,'admin.html').toLowerCase()){missing();return;}
-    if(document&&seo){const page=seo.render(url.href);res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','X-Robots-Tag':page.robots});res.end(req.method==='HEAD'?undefined:page.html);return;}
+    if(document&&seo){const page=seo.render(url.href);res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','X-Robots-Tag':page.robots,...publicPageHeaders(page.html)});res.end(req.method==='HEAD'?undefined:page.html);return;}
     if(file!==root&&!file.startsWith(root+sep)){missing();return;}
     const stat=statSync(file),extension=extname(file);
     if(!stat.isFile()){missing();return;}
     const headers={'Content-Type':types[extension]||'application/octet-stream','X-Content-Type-Options':'nosniff','Content-Length':stat.size};
-    if(document||extension==='.html')headers['Cache-Control']='no-cache';
+    if(document||extension==='.html'){headers['Cache-Control']='no-cache';Object.assign(headers,publicPageHeaders(readFileSync(file,'utf8')));}
     else if(types[extension]){
       // Cache only public files. Account, checkout and CMS responses use their own handlers.
       const etag=`W/"${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`;
