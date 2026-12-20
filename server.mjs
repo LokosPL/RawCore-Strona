@@ -10,6 +10,7 @@ import { readConfig } from './scripts/check-config.mjs';
 import { createContentStore } from './backend/content-store.mjs';
 import { createPanelNews } from './backend/panel-news.mjs';
 import { createNewsNudge } from './backend/news-nudge.mjs';
+import { createLobbyNews } from './backend/lobby-news.mjs';
 const root = resolve('dist');
 const port = Number(process.env.PORT || 3214);
 const db = openStore(process.env.DATABASE_PATH || 'data/rawcraft.sqlite');
@@ -26,11 +27,13 @@ if(transport==='bridge'&&(process.env.PUBLIC_ORIGIN!=='https://www.rawcraft.pl'|
 const bridge=transport==='bridge'?createCoreBridge({key:process.env.CORE_API_KEY}):null;
 const panelNews=createPanelNews({db,content,key:process.env.CORE_API_KEY});
 const newsNudge=createNewsNudge({db,content,key:process.env.CORE_API_KEY});
+const lobbyNews=createLobbyNews({content,key:process.env.CORE_API_KEY});
 const api = createApi({ db, catalog: configuration.products, topupSettings: configuration.topup, legalSettings: configuration.legal, bridge, content, assets });
 const server = http.createServer(async (req,res) => {
   if (bridge && await bridge.handle(req,res)) return;
   if (await panelNews(req,res)) return;
   if (await newsNudge(req,res)) return;
+  if (await lobbyNews(req,res)) return;
   const adminPage=await api.adminPage(req,res);
   if(adminPage){if(adminPage==='allowed')serveSite(req,res,root,seo,true);return;}
   if (await api(req, res)) return;

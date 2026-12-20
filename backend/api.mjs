@@ -278,5 +278,5 @@ export function createApi({ db, catalog, topupSettings = { enabled: false }, leg
     }
     return true;
   };
-  return Object.assign(handle,{syncNotifications:()=>notifications?.syncEvents(),fulfill:()=>corePayments?.fulfill(),adminPage:createAdminPageGuard({authorize:coreAuth?.authorizeAdmin,enabled:!!content&&env.CORE_LOGIN_OWNER==='discord',rate,ip:clientIp})});
+  return Object.assign(handle,{syncNotifications:()=>notifications?.syncEvents(),fulfill:()=>corePayments?.fulfill(),adminPage:createAdminPageGuard({authorize:coreAuth?.authorizeAdmin,enabled:!!content,rate,ip:clientIp})});
 }
