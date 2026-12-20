@@ -13,7 +13,8 @@ const fail=(status,message)=>{throw Object.assign(new Error(message),{status});}
 export function createCoreAuth({db,env,fetcher,now,httpTest,body,cookie,readCookie,send,rate,bridge,migrateSession=()=>{}}){
   const configured=!!env.CORE_API_KEY&&!httpTest&&(bridge||!!env.CORE_API_URL);
   const client=configured?(bridge||createCoreClient({url:env.CORE_API_URL,key:env.CORE_API_KEY,fetcher})):null;
-  const ownerRequired=env.CORE_LOGIN_OWNER==='discord';
+  // Logowanie na stronę: tylko jednorazowy kod z /strona (konto z hasłem, premium albo Discordem — bez OAuth Discord).
+  const ownerRequired=false;
   if(env.CORE_LOGIN_OWNER&&!['discord','code'].includes(env.CORE_LOGIN_OWNER))throw Error('Niepoprawny CORE_LOGIN_OWNER');
   const connected=()=>!!configured&&(!bridge||bridge.available);
   const discord=createDiscordAuth({db,env,fetcher,now,readCookie,cookie,send,rate,client,enabled:()=>connected()&&(!bridge||bridge.ownerIdentity)});
@@ -49,7 +50,7 @@ export function createCoreAuth({db,env,fetcher,now,httpTest,body,cookie,readCook
     const coinRow=db.prepare('SELECT balance,days,history FROM core_rawcoins WHERE account_id=?').get(accountId);
     let rawcoins=null;
     if(coinRow){try{rawcoins={balanceGrosze:coinRow.balance,earnedDays:JSON.parse(coinRow.days),history:JSON.parse(coinRow.history)};}catch{rawcoins=null;}}
-    return {uuid:p.uuid,nickname:p.nickname,rank:p.rank,balanceGrosze:p.balance,moneyGrosze:p.money,playSeconds:p.play_seconds,kills:null,updatedAt:p.updated_at,syncPending,skin,spendingPosition,rawcoins,canAdmin:ownerRequired&&!!adminRole(p.rank)&&!!db.prepare('SELECT 1 FROM core_account_owners WHERE account_id=?').get(accountId)};
+    return {uuid:p.uuid,nickname:p.nickname,rank:p.rank,balanceGrosze:p.balance,moneyGrosze:p.money,playSeconds:p.play_seconds,kills:null,updatedAt:p.updated_at,syncPending,skin,spendingPosition,rawcoins,canAdmin:!!adminRole(p.rank)};
   }
   async function refresh(accountId){
     const cached=db.prepare('SELECT updated_at FROM core_accounts WHERE account_id=?').get(accountId);
@@ -138,13 +139,11 @@ export function createCoreAuth({db,env,fetcher,now,httpTest,body,cookie,readCook
   }
   async function authorizeAdmin(req,csrf=false){
     const s=session(req,csrf);
-    if(!ownerRequired||!connected()||bridge&&!bridge.ownerIdentity)fail(503,'Nie można teraz potwierdzić rangi na serwerze. Spróbuj później.');
-    const owner=db.prepare('SELECT discord_id FROM core_account_owners WHERE account_id=?').get(s.account_id);
-    if(!owner)fail(403,'Potwierdź właściciela konta przez Discord.');
-    // Uprawnienia nie korzystają z cache profilu ani rangi przesłanej przez przeglądarkę.
-    let profile;try{profile=await client.profile(s.account_id,owner.discord_id);}catch(error){if(error.status===401)throw error;fail(503,'Nie można teraz potwierdzić rangi na serwerze. Spróbuj później.');}
-    const current=session(req,csrf),currentOwner=db.prepare('SELECT discord_id FROM core_account_owners WHERE account_id=?').get(s.account_id);
-    if(current.account_id!==s.account_id||currentOwner?.discord_id!==owner.discord_id)fail(401,'Połącz ponownie konto Minecraft.');
+    if(!connected())fail(503,'Nie można teraz potwierdzić rangi na serwerze. Spróbuj później.');
+    // Uprawnienia nie korzystają z cache profilu ani rangi przesłanej przez przeglądarkę: ranga zawsze prosto z serwera.
+    let profile;try{profile=await client.profile(s.account_id);}catch(error){if(error.status===401)throw error;fail(503,'Nie można teraz potwierdzić rangi na serwerze. Spróbuj później.');}
+    const current=session(req,csrf);
+    if(current.account_id!==s.account_id)fail(401,'Połącz ponownie konto Minecraft.');
     if(profile.accountId!==s.account_id)fail(403,'Nieprawidłowe powiązanie konta.');
     save(profile);const role=adminRole(profile.rank);if(!role)fail(403,'Panel jest dostępny dla rang Właściciel i Admin.');
     return{accountId:s.account_id,nickname:profile.nickname,role,csrf:s.csrf,expiresAt:s.expires_at};

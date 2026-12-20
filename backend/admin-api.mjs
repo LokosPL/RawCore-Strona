@@ -13,7 +13,7 @@ export function createAdminApi({db,auth,content,env,bridge,paymentReady,paymentC
   async function handle(req,res,path,method,ip){
     if(!path.startsWith('/api/admin/'))return false;
     rate(ip+':admin',90,60000);
-    if(!auth||env.CORE_LOGIN_OWNER!=='discord')fail(403,'Panel wymaga połączenia konta przez Discord i Minecraft.');
+    if(!auth)fail(403,'Panel wymaga zalogowania kontem Minecraft.');
     const actor=await auth.authorizeAdmin(req,method!=='GET');
     if(method==='GET'&&path==='/api/admin/session')send(res,200,{player:{nickname:actor.nickname,role:actor.role},csrf:actor.csrf,sessionExpiresAt:actor.expiresAt});
     else if(method==='GET'&&path==='/api/admin/overview')send(res,200,{stats:stats(),health:health(),audit:content.audit(),content:{news:content.read('news').items.length,faq:content.read('faq').items.length}});
