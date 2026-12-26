@@ -35,14 +35,15 @@
   <section class="voice-section panel" aria-labelledby="voice-how"><h2 id="voice-how"><b>2</b>Zainstaluj go krok po kroku</h2><p>Zajmie to około 5 minut. Grasz przez Modrinth App, Prism albo CurseForge? Wyszukaj tam „Simple Voice Chat”, kliknij instalację i przejdź do ostatniego kroku.</p><ol class="voice-steps" data-voice-steps></ol></section>
   <section class="voice-section panel" aria-labelledby="voice-signs"><h2 id="voice-signs">Co znaczy mikrofon przy nicku</h2><ul class="voice-signs">
    <li>${mic('#89e5b0')}<span><strong>Zielony</strong>Ma moda i może rozmawiać.</span></li><li>${mic('#ffe47a')}<span><strong>Żółty</strong>Ma moda, ale głos się jeszcze nie połączył.</span></li>
-   <li>${mic('#ff727f')}<span><strong>Czerwony</strong>Wyłączył głos albo jest wyciszony.</span></li><li>${mic('#a8b7c9',true)}<span><strong>Szary, przekreślony</strong>Nie ma moda.</span></li></ul></section>
+   <li>${mic('#ff727f')}<span><strong>Czerwony</strong>Wyłączył głos albo jest wyciszony.</span></li><li>${mic('#a8b7c9',true)}<span><strong>Szary, przekreślony</strong>Nie ma moda.</span></li></ul>
+   <p>Masz moda? Gdy ktoś mówi, przy jego mikrofonie zobaczysz zielone fale. Przekreślony głośnik znaczy, że ta osoba wyłączyła głos w modzie i nikogo nie słyszy.</p></section>
   <section class="voice-section panel" aria-labelledby="voice-all"><h2 id="voice-all">Wszystkie wersje</h2><p>Od 1.21.6 do ${safe(list.games[0])}. Obok linku jest numer wersji moda.</p><div class="voice-table-wrap" data-voice-table></div></section>
   <section class="voice-help" aria-labelledby="voice-help"><h2 id="voice-help">Gdy coś nie działa</h2>
    ${question('Co mi to daje na serwerze?','Słyszysz graczy, którzy stoją obok, a oni słyszą Ciebie. Zasięg ustawisz w /glosowy. Z krótkofalówką z /krotkofalowka rozmawiasz na każdą odległość z ekipą działki i ze znajomymi. Za pierwszą minutę z modem dostajesz raz na edycję klucze i krótkofalówkę.')}
    ${question('Mikrofon jest szary, choć mam moda','Uruchamiasz grę bez dodatku. Sprawdź w launcherze, czy wybrany profil ma w nazwie Fabric, NeoForge albo Forge, i czy plik .jar leży w folderze mods.')}
    ${question('Mikrofon jest cały czas żółty','Wyjdź z serwera i wejdź jeszcze raz. Jeśli to nie pomoże, zapora albo antywirus blokuje połączenie głosowe (UDP). Zezwól Minecraftowi i Javie na dostęp do sieci. Gdy inni mają to samo, napisz do administracji.')}
    ${question('Gra się nie uruchamia po dodaniu moda','Wersja pliku nie pasuje do gry. Usuń go z folderu mods, a tutaj wybierz dokładnie tę wersję Minecrafta, którą uruchamiasz.')}
-   ${question('Nikt mnie nie słyszy','Naciśnij V i wybierz właściwy mikrofon. Sprawdź, czy nie masz włączonego wyciszenia. Głos działa na Survivalu i na trybach. W Lobby go nie ma.')}
+   ${question('Nikt mnie nie słyszy','Naciśnij V i wybierz właściwy mikrofon. Przekreślony mikrofon w lewym dolnym rogu ekranu znaczy, że masz włączone wyciszenie: wyłącz je pierwszym przyciskiem w oknie V. Głos działa na Survivalu i na trybach. W Lobby go nie ma.')}
    ${question('Czy to działa na telefonie albo w wersji Bedrock?','Nie. Mod działa tylko w Minecraft Java na komputerze. Bez moda grasz normalnie, tylko bez rozmów.')}
   </section>
   <p class="voice-credit">Mod nazywa się Simple Voice Chat, a jego autorem jest henkelmax. Pliki pobierasz z ${link(mod.author,'oficjalnej strony moda na Modrinth')}. Na naszym serwerze nic nie kosztuje.</p></div>`;
