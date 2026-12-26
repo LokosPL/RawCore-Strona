@@ -1,5 +1,6 @@
 import '../dist/seo-data.js';
 import '../dist/news-view.js';
+import '../dist/voicechat-data.js';
 import {activeRecoveryBanner} from './recovery-banner.mjs';
 const seo=globalThis.RawCraftSeoData;
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,6 +26,7 @@ export function createSeoRenderer({html,configuration={}}){
   else if(meta.key==='faq')content=(configuration.faq||[]).map(item=>`<details class="faq-item"><summary>${esc(item.question)}</summary><div>${esc(item.answer).replace(/\n/g,'<br>')}</div></details>`).join('');
   else if(meta.key==='news')return hero+globalThis.RawCraftNewsView.render(news,meta.entry?.id);
   else if(meta.key==='shop')content=`<section class="prose panel"><h2>Doładuj portfel gracza RawCraft</h2>${text(configuration.home?.shopDescription)}<p>Kwotę i dostępny bonus sprawdzisz w sklepie po załadowaniu strony. Aby kupić doładowanie bez logowania, podaj nick odbiorcy i adres e-mail. Środki trafią na konto gracza na serwerze.</p><p>Przed zakupem zapoznaj się z <a href="/regulamin">regulaminem</a> oraz <a href="/polityka-prywatnosci">polityką prywatności</a>.</p><noscript><p>Do zalogowania i obsługi płatności wymagany jest JavaScript.</p></noscript></section>`;
+  else if(meta.key==='voicechat'){const mod=globalThis.RawCraftVoiceMod;content=`<section class="prose panel"><h2>Pobierz moda Simple Voice Chat</h2><p>Wybierz swoją wersję Minecrafta i plik dla Fabric, NeoForge albo Forge. Plik włóż do folderu mods, uruchom grę z tym dodatkiem, wejdź na Survival i naciśnij V.</p><ul>${mod.games.map(game=>`<li>Minecraft ${esc(game)}: ${mod.loaders.map(l=>{const item=mod.find(mod.files,game,l.id);return `<a href="${esc(item?item.url:mod.page(game,l.id))}">${esc(l.name)}</a>`;}).join(', ')}</li>`).join('')}</ul></section>`;}
   else if(meta.key==='contact')content=`<section class="contact-box panel"><h2>Discord RawCraft</h2><p>Pomoc administracji w sprawach gry, konta Minecraft i doładowań portfela.</p>${/^https:\/\/(discord\.gg|discord\.com)\//.test(configuration.discordUrl||'')?'<a class="button button-primary" href="'+esc(configuration.discordUrl)+'">Dołącz do Discorda</a>':''}<p><a href="/faq">Sprawdź pytania i odpowiedzi</a></p></section>`;
   return hero+'<div class="container page-body">'+content+'</div>';
  }

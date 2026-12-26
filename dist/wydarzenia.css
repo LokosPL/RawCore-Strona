@@ -199,6 +199,7 @@
 .plan-symbol svg{width:22px;height:22px}
 .plan-item--noce .plan-symbol{background:#7f8cff14;color:#b9c1ff}
 .plan-item--skup .plan-symbol{background:#58d68d14;color:#8ce8b1}
+.plan-item--wymiana .plan-symbol{background:#ffd24d14;color:#ffe08a}
 .plan-item--otchlan .plan-symbol{background:#c45cff14;color:#e0a8ff}
 .plan-item--tydzien .plan-symbol{background:#58b8ff14;color:#9fd5ff}
 .plan-copy{min-width:0}

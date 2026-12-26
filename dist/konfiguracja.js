@@ -564,7 +564,11 @@ ale nie jest formalnym warunkiem złożenia oświadczenia.
     {
       "dzial": "Pierwsze kroki",
       "pytanie": "Na jakiej wersji Minecrafta mogę zagrać?",
-      "odpowiedz": "Aktualną listę obsługiwanych wersji Minecraft Java Edition znajdziesz na Discordzie RawCraft. Przed połączeniem wybierz jedną z podanych tam wersji gry."
+      "odpowiedz": "Na Minecraft Java Edition od wersji 1.21.6 do 26.4.1. Najlepiej graj na najnowszej. Wersję wybierzesz w launcherze, obok przycisku „Graj”."
+    },
+    {
+      "pytanie": "Czy mogę rozmawiać głosem z innymi graczami?",
+      "odpowiedz": "Tak, na Survivalu. Potrzebujesz darmowego moda Simple Voice Chat. Plik dla swojej wersji gry i instrukcję krok po kroku znajdziesz w zakładce Voicechat. Bez moda grasz normalnie, tylko nie słyszysz rozmów."
     },
     {
       "dzial": "Pierwsze kroki",
