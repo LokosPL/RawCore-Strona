@@ -16,7 +16,7 @@ test('cały tydzień mieści się w planie',()=>{
   assert.equal(send(121),false);
 });
 test('każde wydarzenie z serwera ma opis',()=>{
-  for(const type of ['zima','halloween','wielkanoc','lato','zabojstwa','meteory','zniwa','wedkowanie','lowy','otchlan','noc','rotacja','boost','skup','strefa','podsumowanie'])
+  for(const type of ['zima','halloween','wielkanoc','lato','zabojstwa','meteory','zniwa','wedkowanie','lowy','otchlan','noc','rotacja','boost','skup','strefa','podsumowanie','deszcz-kluczy'])
     assert.equal(guides.all.filter(g=>g.types.includes(type)).length,1,type);
   for(const g of guides.all){
     assert.ok(guides.groups.some(group=>group.id===g.group),g.id);

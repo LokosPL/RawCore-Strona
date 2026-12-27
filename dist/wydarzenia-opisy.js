@@ -7,7 +7,7 @@
   {id:'codzienne',title:'Codzienne wydarzenia',about:'Każdego dnia odbywają się wszystkie cztery, między 8:00 a 21:00. Podczas świąt mają przerwę.'},
   {id:'sezonowe',title:'Wydarzenia sezonowe',about:'Raz w roku, przez 3 dni. Każde ma własne miejsca, potwory i nagrody.'},
   {id:'otchlan',title:'Otchłań',about:'Własny Nether i End serwera, otwierane w wybranych godzinach.'},
-  {id:'tydzien',title:'Co tydzień i co noc',about:'Stałe punkty tygodnia, dla których warto wejść na serwer.'},
+  {id:'tydzien',title:'Codziennie i co tydzień',about:'Stałe punkty dnia i tygodnia, dla których warto wejść na serwer.'},
   {id:'zarobek',title:'Dni dobrego zarobku',about:'Serwer kupuje surowce drożej niż zwykle.'},
   {id:'spontaniczne',title:'Bez zapowiedzi',about:'Tych nie ma w planie. Zaczynają się nagle.'}
  ];
@@ -59,9 +59,9 @@
    steps:['Sprawdź w planie, jaki surowiec i o której.','Przygotuj zapas w ekwipunku.','Sprzedaj go w /sklep. W tym czasie nie masz limitu sztuk.'],
    rewards:['Cena wyższa nawet o 30%.','Wspólna pula to 5 000 $. Gdy się skończy, boost też się kończy.'],command:'/sklep'},
 
-  {id:'klucze',group:'spontaniczne',types:['deszcz-kluczy'],title:'Deszcz kluczy',when:'Niespodziewanie, 10 minut',about:'Klucze spadają z nieba na spawn.',
-   steps:['Widzisz duży napis na ekranie? Wejdź na /spawn.','Podejdź do klucza albo go kliknij. Od razu trafi do ekwipunku.','Zostań do końca. W ostatniej minucie spada ich najwięcej.'],
-   rewards:['Prawie zawsze Klucz Zwykły.','Bardzo rzadko Klucz Specjalny.'],command:'/spawn'},
+  {id:'klucze',group:'tydzien',types:['deszcz-kluczy'],title:'Deszcz kluczy',when:'6 razy dziennie, codziennie o innych godzinach',about:'Przez 10 minut klucze spadają z nieba na spawn.',
+   steps:['Sprawdź godzinę w planie albo na pasku u góry ekranu i wejdź na /spawn.','Podejdź do klucza albo go kliknij. Od razu trafi do ekwipunku.','Zostań do końca. W ostatniej minucie spada ich najwięcej.'],
+   rewards:['Prawie zawsze Klucz Zwykły. Z jednego deszczu zbierzesz najwyżej 3, a dziennie 4.','Bardzo rzadko Klucz Specjalny.'],command:'/spawn'},
   {id:'zabojstwa',group:'spontaniczne',types:['zabojstwa'],title:'Kontrakty Łowców',when:'Gdy uruchomi je administracja',about:'Dostajesz cel i polujesz na innego gracza.',
    steps:['Dołączasz sam, po walce z graczem poza spawnem.','/zabojstwa kontrakt pokazuje, kogo pokonać. Wygrane z rzędu dają więcej.','Nie chcesz grać? Wpisz /zabojstwa opusc.'],
    rewards:[goals('pokonanych graczy',3,8,18)+'.','Pokonywanie ciągle tej samej osoby się nie liczy.'],command:'/zabojstwa'}

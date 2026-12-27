@@ -226,6 +226,7 @@
 }
 @media(prefers-reduced-motion:reduce){.plan-progress i,.plan-filter,.plan-item{transition:none}}
 .plan-item--bank .plan-symbol{background:#3fd6c614;color:#8cf0e4}
+.plan-item--klucze .plan-symbol{background:#ffb36614;color:#ffd0a0}
 
 /* Opisy wydarzeń: przy terminie i w spisie wszystkich wydarzeń. */
 .plan-item .plan-copy,.event-guide-copy{overflow-wrap:anywhere}
