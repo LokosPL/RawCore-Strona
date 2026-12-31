@@ -7,6 +7,10 @@ Kod aplikacji działającej na VPS, wyeksportowany 29.11.2026.
 - `scripts/` zawiera sprawdzanie konfiguracji.
 - `server.mjs` uruchamia serwer Node.js. `podglad.mjs` uruchamia lokalny podgląd.
 
+## Link do Discorda
+
+Wszystkie przyciski prowadzą na adres `/discord`, a strona przekierowuje z niego na aktualne zaproszenie. Zaproszenie podaje Lobby: to ten sam link, który pokazuje `/discord` w grze. Ostatni dobry link jest zapisany w bazie strony. Wpis `discord` w `dist/konfiguracja.js` jest tylko zapasowy, na czas przed pierwszym połączeniem z Lobby.
+
 ## Lokalny podgląd
 
 Wymagany jest Node.js 22.18 lub nowszy. Projekt korzysta z modułów wbudowanych w Node.js.

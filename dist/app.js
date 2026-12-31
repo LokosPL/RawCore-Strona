@@ -266,7 +266,8 @@ async function copyAddress(button){
   }catch{reset();toast('Nie udało się skopiować. Adres: '+config.connectionAddress);}
 }
 
-function discord(){if(config.discordUrl&&/^https:\/\/(discord\.gg|discord\.com)\//.test(config.discordUrl)){window.open(config.discordUrl,'_blank','noopener,noreferrer');return;}openModal(`${dialogHeader('discord','Discord RawCraft')}<p>Tu pojawi się zaproszenie do społeczności RawCraft. Czekamy na właściwy link od administracji serwera.</p><a class="button button-outline" href="/faq">W międzyczasie sprawdź FAQ ${icon('arrow')}</a>`);}
+/* Zawsze aktualne zaproszenie: serwer strony przekierowuje na link z bota, ten sam co /discord w grze. */
+function discord(){window.open('/discord','_blank','noopener,noreferrer');}
 function wallet(){window.RawCraftAccount?.wallet();}
 document.addEventListener('click',event=>{const preset=event.target.closest('[data-topup-preset]');if(preset){chooseTopup(Number(preset.dataset.topupPreset));return;}const action=event.target.closest('[data-action]')?.dataset.action;if(!action)return;const actions={join,profile,copy:copyAddress,discord,wallet,topup:reviewTopup};actions[action]?.(event.target.closest('[data-action]'));});
 document.addEventListener('change',event=>{const key=event.target.dataset?.consent;if(!['documents','immediate'].includes(key))return;shopConsents[key]=event.target.checked===true;syncConsents();});

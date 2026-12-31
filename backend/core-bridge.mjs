@@ -33,7 +33,7 @@ export const bridgeToken=key=>createHmac('sha256',key).update('rawcraft/core-bri
 const unavailable=()=>Object.assign(new Error('Serwer Minecraft jest chwilowo niedostępny. Spróbuj ponownie za chwilę.'),{status:503});
 
 // Core pozostaje na localhost. Plugin odbiera ograniczone zadania przez wychodzący HTTPS.
-export function createCoreBridge({key,now=Date.now,waitMs=7000,timeoutMs=11000,leaseMs=20000,maxPending=24}){
+export function createCoreBridge({key,now=Date.now,waitMs=7000,timeoutMs=11000,leaseMs=20000,maxPending=24,onDiscord=()=>{}}){
   if(typeof key!=='string'||key.length<32||/[\r\n]/.test(key))throw Error('Most wymaga istniejącego CORE_API_KEY o długości co najmniej 32 znaków.');
   const expected='Bearer '+bridgeToken(key),pending=new Map();
   const eventFeed=createEventFeed({now});
@@ -77,6 +77,7 @@ export function createCoreBridge({key,now=Date.now,waitMs=7000,timeoutMs=11000,l
     if(instance&&instance!==data.instance){eventFeed.clear();rankingFeed.clear();}
     instance=data.instance;lastSeen=now();ready=data.ready;features={walletTopups:data.features?.walletTopups===true,testMode:data.features?.testMode===true,liveMode:data.features?.liveMode===true,ownerIdentity:data.features?.ownerIdentity===true,guestCheckout:data.features?.guestCheckout===true};
     if(data.promotion!==undefined)promotion=parsePromotion(data.promotion,now());
+    if(data.discord!==undefined)try{onDiscord(data.discord);}catch{console.error('Nie zapisano zaproszenia Discord.');}
     if(data.events!==undefined)eventFeed.accept(data.events);
     if(data.rankings!==undefined)rankingFeed.accept(data.rankings);
     if(data.result!==undefined&&data.result!==null){

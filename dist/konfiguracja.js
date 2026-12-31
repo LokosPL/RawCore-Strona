@@ -7,6 +7,8 @@ window.RAWCRAFT_USTAWIENIA = {
   // SERWER I KONTAKT — te ustawienia zmieniasz najczęściej.
   nazwa_serwera: "RawCraft",
   adres_serwera: "rawcraft.pl",
+  // Strona sama bierze zaproszenie z bota: to samo, które pokazuje /discord w grze.
+  // Ten link jest tylko zapasowy, na wypadek gdyby bot nie podał jeszcze żadnego.
   discord: "https://discord.gg/nNqH5vW7QQ",
   email: "",
   wersja_minecraft: "",
