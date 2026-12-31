@@ -88,7 +88,7 @@ Od 100 zł otrzymasz dodatkowe 10% środków.`,
   // Pusta linia oddziela punkty. Przy zmianie treści podmień też PDF w dokumenty/.
   // Dokumenty zakupów uzupełnij przed uruchomieniem płatności.
   dokumenty: {
-    wersja: "2026-10-27-v1.5-prywatnosc1",
+    wersja: "2027-01-01-v1.6-prywatnosc2",
     gotowe_do_sprzedazy: "tak"
   },
   // POLITYKA PRYWATNOŚCI — nagłówki 1., 2. itd. tworzą rozwijane tematy.
@@ -96,7 +96,7 @@ Od 100 zł otrzymasz dodatkowe 10% środków.`,
 
 Serwer Minecraft · strona doładowań Portfela · płatności Paybylink.pl
 
-Obowiązuje od 27 października 2026 r.
+Obowiązuje od 1 stycznia 2027 r.
 
 ADMINISTRATOR: Bartłomiej Motłoch
 
@@ -148,7 +148,7 @@ Nie wymagamy podawania imienia, nazwiska ani adresu zamieszkania w celu samego d
 
 • Udostępnienie serwera, obsługa konta i Portfela: wykonanie umowy lub działania przed jej zawarciem — art. 6 ust. 1 lit. b RODO.
 
-• Doładowania, zaksięgowanie wpłat i obsługa zakupów w grze: wykonanie umowy — art. 6 ust. 1 lit. b RODO; wymagane ewidencje i rozliczenia — art. 6 ust. 1 lit. c RODO.
+• Doładowania, zaksięgowanie wpłat, wysłanie potwierdzenia umowy na e-mail i obsługa zakupów w grze: wykonanie umowy — art. 6 ust. 1 lit. b RODO; wymagane ewidencje i rozliczenia — art. 6 ust. 1 lit. c RODO.
 
 • Odpowiedzi na pytania, reklamacje i odwołania: odpowiednio art. 6 ust. 1 lit. b lub c RODO oraz art. 6 ust. 1 lit. f RODO (sprawne prowadzenie korespondencji, ochrona praw i rozpatrywanie sporów).
 
@@ -197,6 +197,8 @@ Podmioty działające na zlecenie Administratora przetwarzają dane w granicach 
 • Konto Minecraft i Portfel: przez czas utrzymywania konta i salda, a po zakończeniu korzystania z usług — przez okres potrzebny na rozliczenie umowy, obsługę reklamacji lub ochronę przed roszczeniami.
 
 • Historia wpłat i dokumenty rozliczeniowe: przez okresy wymagane przepisami podatkowymi i innymi właściwymi regulacjami; w typowym przypadku dokumentacja podatkowa jest przechowywana do upływu okresu przedawnienia zobowiązania podatkowego (zasadniczo 5 lat od końca roku, w którym upłynął termin płatności podatku).
+
+• Adres e-mail podany przy doładowaniu: razem z zamówieniem jako dowód wysłania potwierdzenia umowy; przy zamówieniu nieopłaconym usuwamy go po 30 dniach.
 
 • Logi techniczne i informacje bezpieczeństwa: co do zasady do 90 dni; dłużej, jeśli konkretne zdarzenie wymaga zabezpieczenia dowodów, analizy incydentu lub ochrony roszczeń.
 
@@ -252,19 +254,19 @@ Gdyby takie przekazywanie następowało, powinno odbywać się na podstawie mech
 
 Polityka może być aktualizowana m.in. wskutek zmian przepisów, konfiguracji strony, zasad działania Portfela lub wykorzystywanych dostawców. Aktualna wersja będzie publikowana w serwisie RAWCRAFT, a w przypadku istotnych zmian — komunikowana w sposób odpowiedni do ich charakteru.
 
-Data obowiązywania niniejszej wersji: 27 października 2026 r.
+Data obowiązywania niniejszej wersji: 1 stycznia 2027 r.
 
 RAWCRAFT | rawcraft.pl | rawcraft@gmail.com | +48 668 032 838`,
   regulamin: `
 REGULAMIN SERWERA, STRONY I DOŁADOWAŃ RAWCRAFT
-Wersja 1.5 • Obowiązuje od 24 października 2026 r.
+Wersja 1.6 • Obowiązuje od 1 stycznia 2027 r.
 
 PROJEKT / ADRES SERWERA: RAWCRAFT • rawcraft.pl
 USŁUGODAWCA: Bartłomiej Motłoch, osoba fizyczna bez zarejestrowanej działalności gospodarczej
 KONTAKT: rawcraft@gmail.com • +48 668 032 838
 ADRES: ul. Stefana Żeromskiego 4/15, 72-200 Nowogard, Polska
 
-Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Saldo służy następnie do zakupów wewnątrz serwera Minecraft. Przy doładowaniu od 100,00 zł (włącznie) Portfel otrzymuje dodatkowy bonus 10% wartości wpłaty, widoczny przed płatnością.
+Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Saldo służy następnie do zakupów wewnątrz serwera Minecraft. Przy doładowaniu od 100,00 zł (włącznie) Portfel otrzymuje dodatkowy bonus 10% wartości wpłaty, widoczny przed płatnością. Doładowanie dostarczamy od razu, dlatego po dopisaniu go do Portfela nie zwracamy pieniędzy, z wyjątkiem przypadków z § 9.
 
 § 1. Postanowienia ogólne
 
@@ -352,7 +354,7 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 4. Od decyzji moderacyjnej można odwołać się, opisując sprawę i podając nazwę konta, na adres rawcraft@gmail.com. Odwołanie jest rozpatrywane indywidualnie.
 
-5. Blokada Konta nie powoduje automatycznego przepadku niewykorzystanego opłaconego salda Portfela ani nie pozbawia użytkownika prawa do reklamacji lub ustawowego zwrotu.
+5. Blokada Konta nie powoduje automatycznego przepadku niewykorzystanego opłaconego salda Portfela ani nie pozbawia użytkownika prawa do reklamacji. Sama blokada nie jest podstawą zwrotu dostarczonego doładowania; wyjątki określa § 9.
 
 6. Ewentualne rozliczenie świadczeń dostępnych w okresie blokady odbywa się zgodnie z treścią umowy, przyczyną blokady i właściwymi przepisami prawa.
 
@@ -368,11 +370,11 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 5. Doładowanie jest przypisywane do Konta Minecraft powiązanego z profilem użytkownika. Użytkownik powinien przed zapłatą sprawdzić poprawność tego powiązania.
 
-6. Do złożenia zamówienia wymagane jest potwierdzenie regulaminu oraz użycie przycisku jednoznacznie informującego o obowiązku zapłaty. Umowa doładowania zostaje zawarta po przyjęciu zamówienia przez RAWCRAFT.
+6. Do złożenia zamówienia wymagane jest zaakceptowanie regulaminu, złożenie oświadczenia z § 9 ust. 3 oraz użycie przycisku jednoznacznie informującego o obowiązku zapłaty. Umowa doładowania zostaje zawarta po przyjęciu zamówienia przez RAWCRAFT.
 
 7. Wpłata jest realizowana za pośrednictwem operatora płatności wskazanego podczas zamówienia. RAWCRAFT nie wymaga przekazywania Administratorowi danych karty płatniczej.
 
-8. Po zawarciu umowy użytkownik otrzymuje jej potwierdzenie na trwałym nośniku, co do zasady pocztą elektroniczną. Udostępniana jest również historia doładowań i wydatków związanych z wpłatą rzeczywistych pieniędzy.
+8. Po potwierdzeniu wpłaty użytkownik otrzymuje potwierdzenie zawarcia umowy na trwałym nośniku, pocztą elektroniczną na adres podany w zamówieniu. Udostępniana jest również historia doładowań i wydatków związanych z wpłatą rzeczywistych pieniędzy.
 
 9. Zasilenie Portfela nie stanowi automatycznego zakupu jakiejkolwiek rzeczy w grze: dopiero odrębna czynność użytkownika na serwerze powoduje wydanie odpowiedniej części salda.
 
@@ -392,15 +394,15 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 6. Saldo płatne i saldo bonusowe mogą być przeznaczone na przedmioty i funkcje dostępne w sklepie wewnątrz gry, zgodnie z opisami oraz cenami pokazywanymi graczowi przed potwierdzeniem każdego zakupu.
 
-7. Saldo Portfela i bonusy nie służą do płatności poza RAWCRAFT; nie można ich standardowo wypłacać w gotówce, przekazywać na inne serwery, wymieniać na inne waluty, ani nimi handlować. Nie ogranicza to należnych prawem zwrotów wpłat i reklamacji.
+7. Saldo Portfela i bonusy nie służą do płatności poza RAWCRAFT; nie można ich wypłacać w gotówce, przekazywać na inne serwery, wymieniać na inne waluty, ani nimi handlować. Nie ogranicza to reklamacji i zwrotów należnych na podstawie § 9.
 
 8. RAWCRAFT zapewnia ewidencję rzeczywistych wpłat, naliczonych bonusów oraz wykorzystania salda na serwerze. Rozliczenie wykorzystanych jednostek powinno pozwalać ustalić, jaka część salda pochodzi z wpłat, a jaka z bonusów; użytkownik może zapytać o tę informację przez rawcraft@gmail.com.
 
 9. Dostępne saldo jest aktualizowane bez zbędnej zwłoki po skutecznym potwierdzeniu płatności. Przy braku doładowania lub błędnym bonusie użytkownik powinien zgłosić numer transakcji i nick Minecraft na rawcraft@gmail.com.
 
-10. Bonus nie jest wpłatą w pieniądzach i co do zasady nie podlega zamianie na gotówkę. Przy skutecznym zwrocie całej niewykorzystanej wpłaty odpowiadający jej niewykorzystany bonus jest anulowany; przy rozliczeniu częściowym korekta pozostającego bonusu następuje zgodnie z prawem i warunkami doładowania.
+10. Bonus nie jest wpłatą w pieniądzach i nie podlega zamianie na gotówkę ani zwrotowi. Jeżeli na podstawie § 9 RAWCRAFT zwraca wpłatę, odpowiadający jej niewykorzystany bonus jest anulowany.
 
-11. Jeżeli środki Portfela posłużyły już do zakupów w grze, ewentualny zwrot lub reklamacja są rozpatrywane z uwzględnieniem dokonanych zakupów, prawa konsumenta i konieczności uniknięcia podwójnego zwrotu tej samej wpłaty.
+11. Jeżeli środki Portfela posłużyły już do zakupów w grze, reklamacja lub zwrot należny na podstawie § 9 są rozpatrywane z uwzględnieniem dokonanych zakupów, praw konsumenta i konieczności uniknięcia podwójnego zwrotu tej samej wpłaty.
 
 12. Niewykorzystane saldo pochodzące z wpłat nie wygasa wyłącznie z powodu nieaktywności Konta. Ewentualny termin ważności bonusu musi być wyraźnie podany przed doładowaniem; jeśli go nie podano, bonus nie wygasa tylko z powodu braku aktywności.
 
@@ -434,31 +436,47 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 8. Uprawnienia konsumenckie dotyczące zakupionych w grze treści lub usług cyfrowych są oceniane według ich rzeczywistego charakteru, także gdy płatność nastąpiła za pośrednictwem wcześniej doładowanego Portfela.
 
-§ 9. Odstąpienie od umowy, zwroty i rozliczenie bonusów
+§ 9. Brak zwrotów za doładowania i wyjątki wymagane prawem
 
-1. Konsument zawierający umowę na odległość może co do zasady odstąpić od niej bez podania przyczyny w ciągu 14 dni, z zastrzeżeniem wyjątków przewidzianych przepisami prawa.
+1. Doładowanie Portfela jest dostarczane od razu po potwierdzeniu wpłaty. Po dopisaniu całej kwoty do Portfela RAWCRAFT nie zwraca za nie pieniędzy i nie zamienia salda na gotówkę. Wyjątki są wymienione w ust. 5.
 
-2. Oświadczenie o odstąpieniu można złożyć na rawcraft@gmail.com albo przesłać pisemnie na adres podany w § 1. Dla sprawnej identyfikacji zaleca się podanie identyfikatora transakcji i nazwy Konta.
+2. Konsument, który zawiera umowę na odległość, może co do zasady odstąpić od niej w ciągu 14 dni bez podania przyczyny (art. 27 ustawy z dnia 30 maja 2014 r. o prawach konsumenta). Prawo to nie przysługuje, jeżeli doładowanie zostało w całości dostarczone przed upływem tego terminu, na wyraźne życzenie konsumenta i na zasadach określonych w art. 38 ust. 1 tej ustawy.
 
-3. Samo doładowanie, automatyczne dopisanie salda płatnego i bonusowego oraz udostępnienie możliwości zakupów nie oznaczają same przez się utraty ustawowego prawa do odstąpienia od umowy.
+3. Dlatego przed zapłatą konsument składa wyraźne oświadczenie, że chce otrzymać doładowanie od razu i że wie o utracie prawa odstąpienia po dopisaniu całej kwoty do Portfela. Pole tego oświadczenia nie jest zaznaczone z góry. Bez niego nie można złożyć zamówienia na stronie.
 
-4. Przy skutecznym odstąpieniu od umowy dotyczącej niewykorzystanego doładowania RAWCRAFT zwraca należną rzeczywiście wpłaconą kwotę i koryguje odpowiadające jej niewykorzystane saldo płatne. Nieodpłatny bonus nie podwyższa kwoty pieniędzy wpłaconych przez gracza.
+4. Po wpłacie RAWCRAFT przesyła na podany adres e-mail potwierdzenie zawarcia umowy wraz z treścią oświadczenia z ust. 3 i regulaminem. Jeżeli konsument nie złożył tego oświadczenia albo RAWCRAFT nie przekazał mu potwierdzenia, konsument zachowuje prawo odstąpienia od umowy w ustawowym terminie.
 
-5. W przypadku zwrotu całego doładowania niewykorzystana część bonusu przypisanego do tej transakcji zostaje anulowana; przy częściowym zwrocie niewykorzystany bonus jest odpowiednio korygowany. Korekta bonusu nie może naruszać ustawowego prawa do zwrotu pieniędzy.
+5. RAWCRAFT zwraca pieniądze, gdy:
 
-6. Jeżeli saldo zostało już częściowo wydane na rzeczy wewnątrz gry, rozliczenie doładowania i zakupów na serwerze odbywa się zgodnie z charakterem poszczególnych świadczeń oraz ustawowymi prawami konsumenta. Nie jest dopuszczalny podwójny zwrot tej samej płatności.
+• doładowanie nie zostało dostarczone albo trafiło w złej kwocie lub na inne Konto z przyczyn leżących po stronie RAWCRAFT i nie da się tego niezwłocznie poprawić;
 
-7. Przykład rozliczenia: gracz wpłaca 100,00 zł i otrzymuje 110,00 zł salda Portfela (100,00 zł salda płatnego i 10,00 zł bonusowego). Jeśli nie dokona zakupów i skutecznie odstąpi od umowy doładowania, otrzymuje należny zwrot wpłaconych 100,00 zł, a niewykorzystane 10,00 zł bonusu zostaje anulowane.
+• płatność pobrano dwa razy albo w innej kwocie niż w zamówieniu;
 
-8. Do zakupów w grze, stanowiących treści cyfrowe niedostarczane na nośniku materialnym, stosuje się przepisy o odstąpieniu od umowy. Utrata tego prawa może nastąpić wyłącznie po spełnieniu wszystkich wymaganych ustawą warunków, w tym uprzedniej wyraźnej zgody i stosownego potwierdzenia na trwałym nośniku.
+• płatności dokonano bez zgody właściciela środka płatniczego i zostało to wyjaśnione zgodnie z § 13;
 
-9. Do usług cyfrowych oraz usług świadczonych w czasie stosuje się właściwe, odrębne przepisy dotyczące odstąpienia, rozpoczęcia świadczenia, wykonania umowy i rozliczeń.
+• umowę zawarła osoba niepełnoletnia bez wymaganej zgody przedstawiciela ustawowego, a zwrot wynika z przepisów Kodeksu cywilnego;
 
-10. Jeżeli prawo do odstąpienia przysługuje, RAWCRAFT dokonuje wymaganego zwrotu płatności w ustawowym terminie, co do zasady w ciągu 14 dni od otrzymania oświadczenia, z uwzględnieniem właściwych zasad rozliczenia umowy.
+• konsument zachował prawo odstąpienia od umowy i skutecznie z niego skorzystał;
 
-11. Zwrot jest wykonywany tym samym sposobem płatności, jakiego użył konsument, chyba że wyraźnie zaakceptuje inny, niepowodujący kosztów sposób zwrotu.
+• zwrot przysługuje z powodu niezgodności doładowania lub rzeczy kupionej w grze z umową;
 
-12. Żadne postanowienie regulaminu nie ogranicza prawa do reklamacji, obniżenia ceny, odstąpienia od umowy z powodu niezgodności treści lub usługi cyfrowej z umową ani innych uprawnień konsumenta.
+• serwer lub sklep kończy działalność, w zakresie niewykorzystanego salda płatnego;
+
+• zwrot nakazują inne bezwzględnie obowiązujące przepisy albo orzeczenie uprawnionego organu.
+
+6. Podstawą zwrotu nie jest w szczególności zmiana zdania po dostarczeniu doładowania, wydanie salda, wynik losowania w grze, przerwa w graniu ani zapowiedziany reset świata.
+
+7. Rzecz lub funkcja kupiona w grze za saldo Portfela jest dostarczana od razu po potwierdzeniu zakupu. Przed potwierdzeniem gracz widzi cenę i opis. Do takich zakupów stosuje się odpowiednio ust. 1–6.
+
+8. Jeżeli zwrot przysługuje, RAWCRAFT oddaje kwotę rzeczywiście wpłaconą w ciągu 14 dni od otrzymania zgłoszenia lub oświadczenia, tym samym sposobem płatności, chyba że konsument wyraźnie zgodzi się na inny sposób, który nie wiąże się dla niego z kosztami. Rozliczenie uwzględnia saldo już wydane, w granicach dopuszczonych przepisami.
+
+9. Bonusy i dodatki z promocji nie są wpłatą. Przy zwrocie doładowania odpowiadający mu niewykorzystany bonus jest anulowany.
+
+10. Zgłoszenie zwrotu albo oświadczenie o odstąpieniu można wysłać na rawcraft@gmail.com lub pocztą na adres z § 1. Warto podać numer zamówienia i nick. Wzór oświadczenia jest w Załączniku nr 1.
+
+11. Jeżeli płatność za dostarczone doładowanie zostanie cofnięta przez bank lub operatora, RAWCRAFT może do czasu wyjaśnienia sprawy wstrzymać możliwość wydania odpowiadającej jej części salda i przedstawić operatorowi potwierdzenie dostarczenia.
+
+12. Regulamin nie ogranicza praw, które przysługują konsumentowi na podstawie bezwzględnie obowiązujących przepisów, w tym prawa do reklamacji. Postanowienia o konsumencie stosuje się także do osoby fizycznej zawierającej umowę związaną z jej działalnością gospodarczą, jeżeli umowa nie ma dla niej charakteru zawodowego.
 
 § 10. Reklamacje i zgłaszanie nieprawidłowości
 
@@ -504,7 +522,7 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 1. RAWCRAFT jest społecznością Minecraft przeznaczoną do korzystania zgodnego z wymaganiami wiekowymi gry i platformy.
 
-2. Osoba nieposiadająca pełnej zdolności do czynności prawnych może dokonywać zakupów w zakresie dopuszczonym przez przepisy prawa; w innych przypadkach wymagana jest odpowiednia zgoda przedstawiciela ustawowego.
+2. Osoba nieposiadająca pełnej zdolności do czynności prawnych może dokonywać zakupów w zakresie dopuszczonym przez przepisy prawa; w innych przypadkach wymagana jest odpowiednia zgoda przedstawiciela ustawowego. Składając zamówienie, użytkownik oświadcza, że ma ukończone 18 lat albo zgodę rodzica lub opiekuna na to doładowanie.
 
 3. Zabronione jest dokonywanie płatności przy użyciu cudzego środka płatniczego bez upoważnienia.
 
@@ -522,7 +540,7 @@ Jak działa sklep? Na stronie RAWCRAFT gracz wyłącznie doładowuje Portfel. Sa
 
 § 15. Postanowienia końcowe
 
-1. Regulamin obowiązuje od 24 października 2026 r. Ostatnia zmiana (10 grudnia 2026 r.) doprecyzowała zasady promocji czasowych, RawCoins, rekompensat, Skrzynki i nagród w Lobby; nie zmienia zasad doładowań ani bonusu 10% dla już złożonych zamówień.
+1. Regulamin w wersji 1.6 obowiązuje od 1 stycznia 2027 r. Zmiana dotyczy zasad zwrotów (§ 9), potwierdzenia zakupu na e-mail i zgody rodzica. Doładowania zamówione wcześniej są rozliczane według wersji regulaminu, którą użytkownik wtedy zaakceptował.
 
 2. W sprawach nieuregulowanych mają zastosowanie właściwe przepisy prawa polskiego, w szczególności Kodeksu cywilnego, ustawy o prawach konsumenta i ustawy o świadczeniu usług drogą elektroniczną, w zakresie, w jakim mają zastosowanie do danej relacji.
 
@@ -536,8 +554,7 @@ NOT AN OFFICIAL MINECRAFT SERVER. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR M
 
 ZAŁĄCZNIK NR 1
 Wzór oświadczenia o odstąpieniu od umowy
-Formularz jest fakultatywny. Konsument może odstąpić od umowy przez dowolne jednoznaczne oświadczenie, np. wiadomość
-e-mail.
+Formularz jest fakultatywny i dotyczy przypadków, w których prawo odstąpienia przysługuje (§ 9). Konsument może odstąpić od umowy przez dowolne jednoznaczne oświadczenie, np. wiadomość e-mail.
 Adresat: Bartłomiej Motłoch, ul. Stefana Żeromskiego 4/15, 72-200 Nowogard
 E-mail: rawcraft@gmail.com
 Niniejszym informuję o odstąpieniu od umowy dotyczącej:
@@ -549,9 +566,7 @@ Imię i nazwisko konsumenta: ...................................................
 Adres e-mail użyty przy zakupie: ......................................................................
 Data złożenia oświadczenia: ..............................................................................
 Podpis (tylko jeśli formularz jest składany na papierze): ......................................
-W przypadku skutecznego odstąpienia RAWCRAFT rozliczy zakup i niewykorzystane saldo płatne z uwzględnieniem korekty
-niewykorzystanego bonusu promocyjnego oraz obowiązujących przepisów. Podanie numeru zamówienia i nicku jest pomocne,
-ale nie jest formalnym warunkiem złożenia oświadczenia.
+W przypadku skutecznego odstąpienia RAWCRAFT rozliczy zakup i niewykorzystane saldo płatne z uwzględnieniem korekty niewykorzystanego bonusu promocyjnego oraz obowiązujących przepisów. Podanie numeru zamówienia i nicku jest pomocne, ale nie jest formalnym warunkiem złożenia oświadczenia.
 `,
 
   // PYTANIA I ODPOWIEDZI — skopiuj wpis, aby dodać kolejne pytanie.
@@ -599,6 +614,11 @@ ale nie jest formalnym warunkiem złożenia oświadczenia.
       "dzial": "Sklep i doładowania",
       "pytanie": "Co kupię na stronie?",
       "odpowiedz": "Na stronie doładujesz portfel gracza kwotą od 1 zł do 500 zł. Wybierz kwotę, podaj nick odbiorcy i adres e-mail, a następnie opłać zamówienie przez PayByLink. Logowanie na stronie nie jest wymagane. Przed płatnością dokładnie sprawdź nick — środki trafią na wskazane konto Minecraft."
+    },
+    {
+      "dzial": "Sklep i doładowania",
+      "pytanie": "Czy mogę dostać zwrot za doładowanie?",
+      "odpowiedz": "Doładowanie trafia na portfel od razu, dlatego po dostarczeniu nie zwracamy pieniędzy. Przed zapłatą zaznaczasz, że zgadzasz się na to, a potwierdzenie dostajesz na e-mail. Pieniądze oddajemy, gdy doładowanie nie doszło, płatność pobrała się dwa razy albo gdy wymaga tego prawo. Szczegóły są w § 9 regulaminu. Problem zgłoś na rawcraft@gmail.com i podaj numer zamówienia."
     },
     {
       "dzial": "Sklep i doładowania",

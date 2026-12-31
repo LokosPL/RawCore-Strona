@@ -259,7 +259,7 @@
     }
     loginTimer = setTimeout(() => poll(id, expiresAt), 2500);
   }
-  const checkoutDetails={nickname:'',email:''};
+  const checkoutDetails={nickname:window.RawCraftTopups.gameLink(location.search).nickname,email:''};
   function syncCheckoutFields(){
     const form=document.querySelector('#shop-customer');if(!form)return;
     if(!checkoutDetails.nickname&&player?.nickname&&!form.elements.nickname.value)checkoutDetails.nickname=player.nickname;
@@ -277,7 +277,7 @@
     const guest=availability.guestCheckoutEnabled===true;
     if(!guest&&!availability.paymentsEnabled)return '<p class="cart-note">Płatności są obecnie niedostępne. Wybrana kwota doładowania pozostaje zapisana.</p><button class="button button-primary" disabled>'+icon('lock')+'Płatności niedostępne</button>';
     const nickname=checkoutDetails.nickname||player?.nickname||'';
-    return `${availability.paymentTest?'<p class="cart-note"><strong>Test PayByLink</strong> · użyj wyłącznie symulacji płatności w bramce.</p>':''}<form id="checkout-customer" class="checkout-customer checkout-confirmation" data-guest-mode="${guest}" novalidate><input type="hidden" name="nickname" value="${esc(nickname)}"><input type="hidden" name="email" value="${esc(checkoutDetails.email)}"><div class="checkout-recipient-summary"><span class="checkout-recipient-label">Odbiorca doładowania</span><strong>${esc(nickname)}</strong><span class="checkout-recipient-email">${esc(checkoutDetails.email)}</span><button type="button" data-checkout-edit>Zmień dane</button></div><div id="checkout-feedback" role="status"></div><button class="button button-primary" type="submit" data-checkout-submit>Przejdź do PayByLink ${icon('arrow')}</button></form>`;
+    return `${availability.paymentTest?'<p class="cart-note"><strong>Test PayByLink</strong> · użyj wyłącznie symulacji płatności w bramce.</p>':''}<form id="checkout-customer" class="checkout-customer checkout-confirmation" data-guest-mode="${guest}" novalidate><input type="hidden" name="nickname" value="${esc(nickname)}"><input type="hidden" name="email" value="${esc(checkoutDetails.email)}"><div class="checkout-recipient-summary"><span class="checkout-recipient-label">Odbiorca doładowania</span><strong>${esc(nickname)}</strong><span class="checkout-recipient-email">${esc(checkoutDetails.email)}</span><button type="button" data-checkout-edit>Zmień dane</button></div><div id="checkout-feedback" role="status"></div><button class="button button-primary" type="submit" data-checkout-submit>Zamawiam i płacę ${icon('arrow')}</button><p class="checkout-legal">Zamówienie z obowiązkiem zapłaty. Doładowanie dostajesz od razu, dlatego potem nie zwracamy pieniędzy (<a href="/regulamin" target="_blank" rel="noopener">§ 9 regulaminu</a>).${availability.confirmationMail===true?" Potwierdzenie wyślemy na podany e-mail.":""}</p></form>`;
   }
 
   async function checkout(button) {

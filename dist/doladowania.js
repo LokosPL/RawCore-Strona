@@ -53,6 +53,14 @@
     const zl = g => (g % 100 ? (g / 100).toFixed(2).replace('.', ',') : String(g / 100)) + ' zł';
     return boost.flat ? boostLabel(promotion) + ' do każdego doładowania od ' + zl(boost.min) : boostLabel(promotion) + ' wartości doładowania';
   }
-  const consentCopy = Object.freeze({ documents: 'Akceptuję regulamin i potwierdzam zapoznanie się z polityką prywatności.', immediate: 'Wyrażam zgodę na rozpoczęcie realizacji doładowania przed upływem 14 dni i przyjmuję do wiadomości utratę prawa do odstąpienia po jego pełnej realizacji.' });
-  root.RawCraftTopups = Object.freeze({ defaults, validate, quote, promote, boostOf, boostLabel, boostSentence, consentCopy });
+  /** Dane z linku, który gracz dostał w grze. Wszystko, co nie wygląda jak nick albo kwota z oferty, jest pomijane. */
+  function gameLink(search, policy = defaults) {
+    let query; try { query = new URLSearchParams(search || ''); } catch { return { nickname: '', amountGrosze: 0 }; }
+    const nickname = /^[A-Za-z0-9_]{3,16}$/.test(query.get('nick') || '') ? query.get('nick') : '';
+    let amountGrosze = /^[1-9][0-9]{0,3}$/.test(query.get('kwota') || '') ? Number(query.get('kwota')) * 100 : 0;
+    if (amountGrosze) try { quote(amountGrosze, policy); } catch { amountGrosze = 0; }
+    return { nickname, amountGrosze };
+  }
+  const consentCopy = Object.freeze({ documents: 'Akceptuję regulamin i potwierdzam zapoznanie się z polityką prywatności. Mam ukończone 18 lat albo zgodę rodzica lub opiekuna na to doładowanie.', immediate: 'Chcę otrzymać doładowanie od razu, przed upływem 14 dni na odstąpienie od umowy. Wiem, że po dopisaniu całej kwoty do portfela stracę prawo odstąpienia i nie otrzymam zwrotu pieniędzy, poza przypadkami z § 9 regulaminu.' });
+  root.RawCraftTopups = Object.freeze({ defaults, validate, quote, promote, boostOf, boostLabel, boostSentence, gameLink, consentCopy });
 })(typeof window !== 'undefined' ? window : globalThis);

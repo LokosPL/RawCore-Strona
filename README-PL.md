@@ -18,3 +18,27 @@ Do odtworzenia produkcji potrzebna jest własna konfiguracja `.env`. Archiwum za
 ## Zakładka Voicechat
 
 Adres `/voicechat`, a z gry `/voicechat?wersja=26.3&silnik=fabric`. Lista plików moda Simple Voice Chat jest w `dist/voicechat-data.js` i działa także bez internetu. Serwer strony (`backend/voicechat.mjs`, adres `/api/voicechat`) co 3 godziny pyta Modrinth o nowe pliki i nowe wersje gry. Pobieranie prowadzi zawsze do Modrinth: licencja moda nie pozwala trzymać plików u nas. Testy: `npm test`.
+
+## Potwierdzenia doładowań na e-mail
+
+Po każdej wpłacie strona wysyła kupującemu potwierdzenie umowy z jego oświadczeniami i regulaminem w załączniku (`backend/topup-mail.mjs`). To warunek z ustawy o prawach konsumenta: bez potwierdzenia kupujący zachowuje 14 dni na odstąpienie od umowy, nawet gdy regulamin mówi o braku zwrotów.
+
+Do pliku `.env` na VPS dodaj dane skrzynki i zrestartuj stronę:
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=adres skrzynki
+SMTP_PASSWORD=hasło aplikacji
+SMTP_FROM=adres skrzynki
+```
+
+Port 465 łączy się od razu szyfrowanym połączeniem, a 587 przez STARTTLS. W Gmailu potrzebne jest hasło aplikacji (konto Google → Bezpieczeństwo → Weryfikacja dwuetapowa → Hasła do aplikacji), a nie zwykłe hasło. Stan wysyłki pokazuje panel administracji: Przegląd → Stan połączeń. Nieudana wysyłka jest ponawiana do 12 razy i nie wstrzymuje doładowania.
+
+## Regulamin i polityka prywatności
+
+Treść jest w `dist/konfiguracja.js`. Po zmianie podnieś `dokumenty.wersja` i utwórz pliki PDF od nowa: `python3 scripts/dokumenty_pdf.py`. Kupujący zawsze akceptuje wersję, która jest właśnie na stronie, a jej pełna treść zapisuje się przy zamówieniu.
+
+## Link z gry do sklepu
+
+`/sklep?nick=Nick&kwota=50` otwiera sklep z wpisanym nickiem i kwotą. Niepoprawne wartości są pomijane.

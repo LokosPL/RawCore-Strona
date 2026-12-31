@@ -3,12 +3,14 @@ import {transaction} from './store.mjs';
 import {createPayment} from './paybylink.mjs';
 import {readOrderHistory} from './order-history.mjs';
 import {checkoutEmail} from './guest-checkout.mjs';
+import {createTopupMail} from './topup-mail.mjs';
 
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 // Tryb zapisany w zamowieniu pozostaje niezmienny po restarcie i ponowieniu webhooka.
-export function createCorePayments({db,auth,bridge,env,payment,keysConfigured,topupSettings,legalSettings,fetcher,now,body,send,rate}){
+export function createCorePayments({db,auth,bridge,env,payment,keysConfigured,topupSettings,legalSettings,fetcher,now,body,send,rate,mailer}){
+  const mail=createTopupMail({db,env,now,...(mailer?{sender:mailer}:{})});
   const mode=env.PAYBYLINK_MODE,testMode=mode==='test';
   const documentsReady=legalSettings?.ready===true&&!!legalSettings.version?.trim()&&!!legalSettings.termsText?.trim()&&!!legalSettings.privacyText?.trim();
   const configured=env.PAYMENTS_ENABLED==='true'&&['test','live'].includes(mode)&&keysConfigured&&topupSettings.enabled&&(testMode||documentsReady);
@@ -32,6 +34,7 @@ export function createCorePayments({db,auth,bridge,env,payment,keysConfigured,to
         db.prepare(`INSERT INTO core_topup_orders(id,account_id,uuid,nickname,request_key,amount,bonus,total,status,created_at,test_mode) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
           .run(id,account.accountId,account.uuid,account.nickname,data.requestKey,quote.amountGrosze,quote.bonusGrosze,quote.totalCreditGrosze,'creating',now(),testMode?1:0);
         db.prepare('INSERT INTO core_topup_consents VALUES(?,?,?,?,?,?,?)').run(id,legalSettings.version,now(),globalThis.RawCraftTopups.consentCopy.documents,globalThis.RawCraftTopups.consentCopy.immediate,legalSettings.termsText||'',legalSettings.privacyText||'');
+        mail.enqueue(id,data.email);
         onCreate(id);
       });
       try{
@@ -77,7 +80,10 @@ export function createCorePayments({db,auth,bridge,env,payment,keysConfigured,to
     transaction(db,()=>{
       if(Math.round(data.amountPaid*100)!==order.amount||Math.abs(data.amountPaid*100-order.amount)>0.0001||order.transaction_id&&order.transaction_id!==data.transactionId)fail(409,'Niezgodna transakcja.');
       db.prepare("UPDATE core_topup_orders SET transaction_id=?,status=CASE WHEN status='fulfilled' THEN status ELSE 'paid' END,paid_at=COALESCE(paid_at,?) WHERE id=?").run(data.transactionId,now(),order.id);
-    });return true;
+    });
+    // Potwierdzenie umowy wychodzi razem z wpłatą; doładowanie nie czeka na serwer poczty.
+    mail.deliver().catch(()=>{});
+    return true;
   }
   let running=null;
   async function deliver(){
@@ -96,6 +102,6 @@ export function createCorePayments({db,auth,bridge,env,payment,keysConfigured,to
       }catch{/* Wynik niepewny: ten sam orderId wraca do kolejki, nigdy nowe naliczenie. */}
     }
   }
-  function fulfill(){if(!running)running=deliver().finally(()=>{running=null;});return running;}
-  return {handle,notify,fulfill,enabledFor,testMode,createOrder,summary,guestReady:()=>ready()&&bridge?.guestCheckout===true};
+  function fulfill(){mail.deliver().catch(()=>{});if(!running)running=deliver().finally(()=>{running=null;});return running;}
+  return {handle,notify,fulfill,mailState:mail.state,enabledFor,testMode,createOrder,summary,guestReady:()=>ready()&&bridge?.guestCheckout===true};
 }

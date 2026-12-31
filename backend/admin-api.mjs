@@ -1,9 +1,9 @@
 import {orderVisibilitySql,removePendingOrder,PENDING_RETENTION_MS} from './order-history.mjs';
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
 const statuses=new Set(['creating','pending','verification','paid','fulfilled','cancelled']);
-export function createAdminApi({db,auth,content,env,bridge,paymentReady,paymentChecks=()=>[],send,rate,now,assets=[],newsCommunity=null}){
+export function createAdminApi({db,auth,content,env,bridge,paymentReady,paymentChecks=()=>[],send,rate,now,assets=[],newsCommunity=null,mailState=()=>null}){
   const stats=()=>db.prepare(`SELECT COUNT(*) AS orders,COALESCE(SUM(CASE WHEN status IN ('paid','fulfilled') THEN amount ELSE 0 END),0) AS paidGrosze,SUM(CASE WHEN status='paid' THEN 1 ELSE 0 END) AS delivering,SUM(CASE WHEN status='fulfilled' THEN 1 ELSE 0 END) AS delivered FROM core_topup_orders WHERE test_mode=0`).get();
-  function health(){const events=bridge?.events?.();return{minecraft:!!bridge?.available,login:!!auth?.enabled,payments:!!paymentReady(),paymentMode:env.PAYBYLINK_MODE==='live'?'live':env.PAYBYLINK_MODE==='test'?'test':'disabled',events:events?.status||'unavailable',checkedAt:now()};}
+  function health(){const events=bridge?.events?.();return{minecraft:!!bridge?.available,login:!!auth?.enabled,payments:!!paymentReady(),paymentMode:env.PAYBYLINK_MODE==='live'?'live':env.PAYBYLINK_MODE==='test'?'test':'disabled',events:events?.status||'unavailable',mail:mailState()||{status:'off',waiting:0,sent:0},checkedAt:now()};}
   async function readBody(req,allowed=['version','items'],limit=524288){
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))fail(415,'Wymagany format JSON.');
     const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)fail(413,'Treść jest za duża.');chunks.push(chunk);}
