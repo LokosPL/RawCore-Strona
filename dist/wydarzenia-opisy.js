@@ -38,9 +38,9 @@
    steps:['Miejsca dyń pokaże /wydarzenia status. Kliknij dynię prawym przyciskiem.','Zwykły klik jest bezpieczniejszy. Kucnij i kliknij: większe ryzyko i większa nagroda.','Gdy z dyni wyjdzie Bezgłowy Jeździec, pokonaj go razem z duchami.'],
    rewards:[goals('punktów za dynie i duchy',3,8,18)+'.','Łup z dyni i nagroda za Jeźdźca.'],command:'/halloween'},
 
-  {id:'otchlan',group:'otchlan',types:['otchlan'],title:'Otchłań: Nether, End i Smok',when:'W wybranych godzinach',about:'Budowle ze skrzyniami, cztery miasta, władcy i sześć Smoków.',
+  {id:'otchlan',group:'otchlan',types:['otchlan'],title:'Otchłań: Nether, End i Smok',when:'W wybranych godzinach',about:'28 rodzajów budowli, zagadki i podziemia, cztery miasta, władcy i sześć Smoków.',
    steps:['Zbuduj portal z obsydianu. Trafisz do bezpiecznego azylu na wyspie.','Znajdź budowlę, kliknij główną skrzynię, pokonaj fale strażników i ich władcę.','Zrób Amulet, uruchom rytuał przy ołtarzu i obroń go. Otworzy się brama do Endu.','Rozbij cztery pieczęcie i pokonajcie Smoka Otchłani.'],
-   rewards:['Rzadkie zaklęcia, netheryt i części Zbroi Piekieł.','Za Smoka: łuski, Esencje i klucz dla każdego, kto pomógł.','Najlepszy gracz dostaje Jajo Smoka na swoją działkę.'],command:'/otchlan'},
+   rewards:['Rzadkie zaklęcia, netheryt i części Zbroi Piekieł.','Za Smoka: łuski, Esencje, Gwiazda Netheru i klucz dla każdego, kto pomógł.','Najlepszy gracz dostaje Jajo Smoka na swoją działkę.'],command:'/otchlan'},
 
   {id:'noc',group:'tydzien',types:['noc'],title:'Noc zleceń',when:'Codziennie od 22:00 do 6:00',about:'Co 2 godziny inny mieszkaniec spawnu płaci więcej.',
    steps:['Sprawdź w planie, kto płaci więcej o tej godzinie.','Przyjmij u niego zlecenie na spawnie.','Dokończ je nawet rano. Bonus zostaje do końca zlecenia.'],
