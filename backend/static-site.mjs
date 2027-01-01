@@ -1,7 +1,7 @@
 import {createReadStream,statSync,readFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 
-const pages=new Set(['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/plan','/duels','/voicechat','/polityka-prywatnosci']);
+const pages=new Set(['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/tryby','/survival','/rankingi','/pomoc','/plan','/duels','/voicechat','/polityka-prywatnosci']);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2'};
 export function serveSite(req,res,root,seo,adminAllowed=false){
   const missing=()=>{res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:'Nie znaleziono strony');};
@@ -16,7 +16,6 @@ export function serveSite(req,res,root,seo,adminAllowed=false){
       const html=readFileSync(resolve(root,'admin.html'),'utf8');
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Vary':'Cookie','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"});res.end(req.method==='HEAD'?undefined:html);return;
     }
-    if(canonical==='/rankingi'){res.writeHead(308,{Location:'/', 'Cache-Control':'no-store'}).end();return;}
     if(pathname==='/index.html'){res.writeHead(308,{Location:'/'+url.search,'Cache-Control':'no-store'}).end();return;}
     if(seo&&['/robots.txt','/sitemap.xml'].includes(pathname)){
       const xml=pathname==='/sitemap.xml';res.writeHead(200,{'Content-Type':xml?'application/xml; charset=utf-8':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:xml?seo.sitemap():seo.robots());return;

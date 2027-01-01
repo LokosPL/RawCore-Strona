@@ -23,9 +23,15 @@ Do odtworzenia produkcji potrzebna jest własna konfiguracja `.env`. Archiwum za
 
 Adres `/voicechat`, a z gry `/voicechat?wersja=26.3&silnik=fabric`. Lista plików moda Simple Voice Chat jest w `dist/voicechat-data.js` i działa także bez internetu. Serwer strony (`backend/voicechat.mjs`, adres `/api/voicechat`) co 3 godziny pyta Modrinth o nowe pliki i nowe wersje gry. Pobieranie prowadzi zawsze do Modrinth: licencja moda nie pozwala trzymać plików u nas. Testy: `npm test`.
 
+## Tryby, Survival, Rankingi i Pomoc
+
+Lobby co 10 sekund wysyła stan każdego widocznego trybu na `/api/core-bridge/modes` i listę trybów, które gracze mają widzieć. `backend/modes.mjs` sprawdza dane, zapamiętuje je w bazie strony i podaje na `/api/modes` oraz `/api/modes/rankingi?tryb=`. Nowy tryb z RAWCRAFT Control pojawia się więc sam w `/tryby`, na stronie głównej, w sklepie, w rankingach i w stopce, a ukryty znika (także jego podstrona). Gdy Lobby milczy ponad 12 minut, strona pisze „Brak danych”.
+
+Opisy, grafiki i treść podstrony Survival oraz Pomoc techniczna są w `dist/tryby-data.js`. Własną grafikę trybu (1280×720) dodaj jako `dist/assets/tryby/<nazwa>-v1.webp`.
+
 ## Podstrona Duels
 
-Adres `/duels` (także `/duels?ranking=sword&sklad=2v2` i `/duels?gracz=Nick`). Serwer Duels co minutę wysyła rankingi, mapy, klasy, cennik i profile do Lobby, a Lobby przesyła je kluczem mostu na `/api/core-bridge/modes`. Strona sprawdza każde pole (`backend/duels.mjs`), zapamiętuje ostatnie dane w bazie (tabela `mode_pages`) i podaje je na `/api/duels` oraz `/api/duels/gracz?nick=`. Zakładka w menu pojawia się sama, gdy tryb pierwszy raz się zgłosi; wcześniej podstrona działa pod swoim adresem i pisze, że tryb jest w przygotowaniu. Terminy edycji pochodzą z RAWCRAFT Control. Wpis w Aktualnościach, który ma w tytule albo kategorii słowo „Duels”, pokaże się też na tej podstronie. Obrazki map i ikon leżą w `dist/assets/duels`, a opisy na czas przed pierwszym startem w `dist/duels-data.js`.
+Adres `/duels` (także `/duels?ranking=sword&sklad=2v2` i `/duels?gracz=Nick`). Serwer Duels co minutę wysyła rankingi, mapy, klasy, cennik i profile do Lobby, a Lobby przesyła je kluczem mostu na `/api/core-bridge/modes`. Strona sprawdza każde pole (`backend/duels.mjs`), zapamiętuje ostatnie dane w bazie (tabela `mode_pages`) i podaje je na `/api/duels` oraz `/api/duels/gracz?nick=`. Link pojawia się sam, gdy tryb pierwszy raz się zgłosi; wcześniej podstrona działa pod swoim adresem i pisze, że tryb jest w przygotowaniu. Terminy edycji pochodzą z RAWCRAFT Control. Wpis w Aktualnościach, który ma w tytule albo kategorii słowo „Duels”, pokaże się też na tej podstronie. Obrazki map i ikon leżą w `dist/assets/duels`, a opisy na czas przed pierwszym startem w `dist/duels-data.js`.
 
 ## Potwierdzenia doładowań na e-mail
 

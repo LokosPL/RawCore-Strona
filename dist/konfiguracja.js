@@ -585,7 +585,7 @@ W przypadku skutecznego odstąpienia RAWCRAFT rozliczy zakup i niewykorzystane s
     },
     {
       "pytanie": "Czy mogę rozmawiać głosem z innymi graczami?",
-      "odpowiedz": "Tak, na Survivalu. Potrzebujesz darmowego moda Simple Voice Chat. Plik dla swojej wersji gry i instrukcję krok po kroku znajdziesz w zakładce Voicechat. Bez moda grasz normalnie, tylko nie słyszysz rozmów."
+      "odpowiedz": "Tak, na Survivalu. Potrzebujesz darmowego moda Simple Voice Chat. Plik dla swojej wersji gry i instrukcję krok po kroku znajdziesz na stronie Czat głosowy. Link jest na dole strony. Bez moda grasz normalnie, tylko nie słyszysz rozmów."
     },
     {
       "dzial": "Pierwsze kroki",

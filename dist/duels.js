@@ -14,6 +14,7 @@
 
  // ---- stan i edycja ---------------------------------------------------------------------------------------------------------
  function state(){
+  const shared=window.RawCraftModesPage?.status('duels');if(shared)return shared;
   const now=Date.now();
   if(data.opensAt>now)return{tone:'wait',title:'Start '+day.format(data.opensAt),text:'Wejście otworzy się samo o tej godzinie.'};
   if(data.endsAt&&data.endsAt<=now)return{tone:'wait',title:'Edycja zakończona',text:'Rankingi są zamknięte. Termin następnej edycji podamy tutaj.'};
@@ -24,7 +25,7 @@
   return{tone:'on',title:'Otwarte. Wbijaj!',text:'Wejdź na serwer i wybierz Duels w kompasie Lobby.'};
  }
  function statusBox(){
-  const now=state(),facts=[['W Duels',data.status==='live'?number.format(data.online):'—'],['Trwa walk',data.status==='live'?number.format(data.fights):'—'],['Edycja',data.edition?'#'+data.edition:'—']];
+  const now=state(),shared=window.RawCraftModesPage?.status('duels'),facts=[['W Duels',Number.isInteger(shared?.players)?number.format(shared.players):data.status==='live'?number.format(data.online):'—'],['Trwa walk',data.status==='live'?number.format(data.fights):'—'],['Edycja',shared?.edition||data.edition?'#'+(shared?.edition||data.edition):'—']];
   return `<div class="duels-state duels-state--${now.tone}"><span class="duels-dot" aria-hidden="true"></span><div><strong>${safe(now.title)}</strong><p>${safe(now.text)}</p></div></div><dl class="duels-facts">${facts.map(([name,value])=>`<div><dt>${name}</dt><dd>${safe(value)}</dd></div>`).join('')}</dl>`;
  }
 
@@ -64,7 +65,7 @@
  const tiers=()=>data.tiers.map(t=>`<li>${art('ranga',t.id,'')}<strong>${safe(t.title)}</strong><small>od ${number.format(t.from)} pkt</small></li>`).join('');
  const shop=()=>`${data.shop.ranks.map(r=>`<li>${art('sklep',r.id,'')}<div><strong>${safe(r.title)}</strong><p>Tydzień ${zl(r.week)}, cała edycja ${zl(r.edition)}</p><small>Karnet ${r.passDiscount>=100?'za darmo':'tańszy o '+r.passDiscount+'%'}</small></div></li>`).join('')}<li>${image('sklep-karnet','',[112,112])}<div><strong>Karnet premium</strong><p>${zl(data.shop.pass)} na całą edycję</p><small>30 poziomów: kosmetyki i pieniądze Duels</small></div></li>`;
  function calendar(){
-  const now=Date.now(),dates=[];if(data.opensAt)dates.push([data.opensAt>now?'Start edycji':'Edycja trwa od',data.opensAt]);if(data.endsAt)dates.push([data.endsAt>now?'Koniec edycji':'Edycja skończyła się',data.endsAt]);
+  const now=Date.now(),dates=[],own=window.RawCraftModesPage?.find('duels'),start=own?.opensAt||own?.startedAt||data.opensAt,end=own?own.endsAt:data.endsAt;if(start)dates.push([start>now?'Start edycji':'Edycja trwa od',start]);if(end)dates.push([end>now?'Koniec edycji':'Edycja skończyła się',end]);
   const posts=(window.RawCraftSeoData?.published(window.RAWCRAFT_PUBLIC_CONTENT||window.RAWCRAFT_CONFIG||{})||[]).filter(post=>/duels/i.test(post.title+' '+(post.category||''))).slice(0,3);
   return `${dates.length?`<dl class="duels-dates">${dates.map(([name,at])=>`<div><dt>${name}</dt><dd><time datetime="${new Date(at).toISOString()}">${safe(day.format(at))}</time></dd></div>`).join('')}</dl>`:'<p class="duels-hint">Termin następnej edycji podamy tutaj.</p>'}<p>Gdy zaczyna się nowa edycja, ranking, pieniądze Duels i karnet ruszają od nowa. Kosmetyki, klasy, poziom i historia walk zostają. Najlepsi z poprzedniej edycji dostają nagrody.</p>${posts.length?`<ul class="duels-news">${posts.map(post=>`<li><a href="/aktualnosci?post=${encodeURIComponent(post.id)}">${safe(post.title)}</a><span>${safe(post.excerpt||'')}</span></li>`).join('')}</ul>`:''}<p><a href="/aktualnosci">Wszystkie aktualności</a></p>`;
  }
@@ -77,10 +78,13 @@
   <section class="duels-section panel" aria-labelledby="duels-find"><h2 id="duels-find">Profil gracza</h2><form class="duels-find" data-duels-find><label for="duels-nick">Nick</label><input class="input" id="duels-nick" name="nick" autocomplete="off" maxlength="16" placeholder="np. Steve"><button class="button button-primary" type="submit">Pokaż profil</button></form><div data-duels-profile aria-live="polite"></div></section>
   <section class="duels-section panel" aria-labelledby="duels-kinds"><h2 id="duels-kinds">Kategorie walk</h2><p>Każda kategoria ma osobny ranking, osobno dla 1v1 i 2v2. Zestawy są takie same dla obu stron.</p><ul class="duels-cards" data-duels-categories></ul></section>
   <section class="duels-section panel" aria-labelledby="duels-maps"><h2 id="duels-maps">Mapy</h2><p>Obie strony startują w takich samych warunkach. Po każdej walce arena wraca do początku.</p><div class="duels-maps" data-duels-maps></div></section>
+  <section class="duels-section panel" aria-labelledby="duels-training"><h2 id="duels-training">Trening PvP</h2><p>Nie czujesz się pewnie? Wpisz <code>/trening</code> i walcz z botem na jednym z trzech poziomów. Trening nie zmienia rankingu ani statystyk.</p></section>
   <section class="duels-section panel" aria-labelledby="duels-classes"><h2 id="duels-classes">Klasy</h2><p>Klasy działają w kategorii „Klasy”. W rankingu walczą tylko cztery, które ma każdy.</p><ul class="duels-cards duels-cards--four" data-duels-classes></ul></section>
   <section class="duels-section panel" aria-labelledby="duels-tiers"><h2 id="duels-tiers">Rangi rankingu</h2><p>Zaczynasz od kwalifikacji. Wygrana z silniejszym daje więcej punktów.</p><ol class="duels-tiers" data-duels-tiers></ol></section>
   <section class="duels-section panel" aria-labelledby="duels-shop"><h2 id="duels-shop">ItemShop Duels</h2><p>Rangi i karnet kupujesz w grze komendą <code>/itemshop</code>, złotówkami z portfela. Działają tylko w Duels. Dają wygląd i wygodę: żadna ranga nie dodaje siły, zbroi, życia ani punktów.</p><ul class="duels-cards duels-cards--four" data-duels-shop></ul><p><a class="button button-primary" href="/sklep">Doładuj portfel</a></p></section>
-  <section class="duels-section panel" aria-labelledby="duels-news"><h2 id="duels-news">Edycja i nowości</h2><div data-duels-calendar></div></section>
+  <section class="duels-section panel" aria-labelledby="duels-looks"><h2 id="duels-looks">Kosmetyki</h2><p>Wybierasz je komendą <code>/kosmetyki</code>. Zmieniają tylko wygląd.</p><ul class="duels-cards duels-cards--four">${[['Efekt zabójstwa','Widać go tam, gdzie padł przeciwnik.'],['Animacja zwycięstwa','Gra, gdy wygrasz pojedynek.'],['Tytuł i emotka','Tytuł stoi przy nicku na wynikach. Emotkę pokażesz po walce.'],['Wygląd zbroi i broni','Chroni i zadaje tyle samo, co zwykła.']].map(([title,text])=>`<li><div><strong>${title}</strong><p>${text}</p></div></li>`).join('')}</ul><p>Zdobędziesz je za pieniądze Duels, poziomy, osiągnięcia, karnet i rangi.</p></section>
+  <section class="duels-section panel" aria-labelledby="duels-fair"><h2 id="duels-fair">Uczciwa gra, bez Pay to Win</h2><ul class="duels-fair"><li><strong>Ten sam zestaw</strong><span>Obie strony dostają te same rzeczy. Niczego nie przynosisz ze sobą.</span></li><li><strong>Kupisz tylko wygląd</strong><span>Żadna ranga nie dodaje siły, zbroi, życia ani punktów rankingu.</span></li><li><strong>Równi przeciwnicy</strong><span>Ranking ELO szuka graczy na podobnym poziomie.</span></li><li><strong>Zgłoszenia</strong><span>Na <code>/zgloszenie nick powód</code> odpowiada administracja. Widzi też Waszą ostatnią walkę.</span></li></ul></section>
+  <section class="duels-section panel" aria-labelledby="duels-news"><h2 id="duels-news">Edycje i nagrody</h2><div data-duels-calendar></div><p>Na koniec edycji liczy się najlepsze miejsce w kategorii i najwyższa ranga. Za każde z nich dostajesz jedną nagrodę.</p><ul class="duels-prizes"><li><strong>1. miejsce</strong><span>5 000 $ Duels, tytuł „Mistrz edycji” i efekt „Spadająca korona”</span></li><li><strong>2–3. miejsce</strong><span>3 000 $ i efekt „Spadająca korona”</span></li><li><strong>4–10. miejsce</strong><span>1 500 $</span></li><li><strong>11–50. miejsce</strong><span>600 $</span></li><li><strong>51–100. miejsce</strong><span>300 $</span></li><li><strong>Ranga</strong><span>od 200 $ za Srebro do 5 000 $ za Legendę RawCraft</span></li></ul></section>
   <section class="duels-help" aria-labelledby="duels-faq"><h2 id="duels-faq">Pytania</h2>
    ${question('Czy płacenie pomaga wygrać?','Nie. Obie strony mają zawsze ten sam zestaw. Za złotówki kupisz tylko wygląd, kolor rangi i karnet z kosmetykami.')}
    ${question('Co się stanie, gdy wyjdę w trakcie walki?','Przegrywasz ją. Po kolejnych ucieczkach czekasz coraz dłużej na następną walkę. Gdy to serwer się zrestartuje, walka się nie liczy.')}
@@ -109,13 +113,12 @@
  }
  document.addEventListener('click',event=>{
   const at=name=>event.target.closest?.(`[data-duels-${name}]`),board=at('board'),team=at('team'),player=at('player');
-  if(board||team){if(board)pick={board:board.dataset.duelsBoard,team:pick.team,all:false};else pick={...pick,team:team.dataset.duelsTeam,all:false};drawBoards();document.querySelector(board?`[data-duels-board="${CSS.escape(pick.board)}"]`:`[data-duels-team="${pick.team}"]`)?.focus({preventScroll:true});history.replaceState(history.state,'','/duels?'+new URLSearchParams({ranking:pick.board,...(category(pick.board)?{sklad:pick.team}:{})}));return;}
+  if(board||team){if(board)pick={board:board.dataset.duelsBoard,team:pick.team,all:false};else pick={...pick,team:team.dataset.duelsTeam,all:false};drawBoards();document.querySelector(board?`[data-duels-board="${CSS.escape(pick.board)}"]`:`[data-duels-team="${pick.team}"]`)?.focus({preventScroll:true});history.replaceState(history.state,'',location.pathname+'?'+new URLSearchParams({...(location.pathname==='/rankingi'?{tryb:'duels'}:{}),ranking:pick.board,...(category(pick.board)?{sklad:pick.team}:{})}));return;}
   if(at('all')){pick.all=!pick.all;drawBoards();return;}
   if(player){const field=document.querySelector('#duels-nick');if(field)field.value=player.dataset.duelsPlayer;find(player.dataset.duelsPlayer);document.querySelector('#duels-find')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
  });
  document.addEventListener('submit',event=>{const form=event.target.closest?.('[data-duels-find]');if(!form)return;event.preventDefault();find(new FormData(form).get('nick'));});
- // Zakladka w menu pojawia sie, gdy tryb pierwszy raz zglosi sie do strony.
- const links=()=>document.querySelectorAll('[data-duels-nav]').forEach(link=>{link.hidden=!window.RAWCRAFT_DUELS;});
- links();window.addEventListener('rawcraft:route-ready',mount);
- window.RawCraftDuelsPage={body,data:()=>data};
+ window.addEventListener('rawcraft:route-ready',mount);window.addEventListener('rawcraft:modes',()=>{if(document.querySelector('[data-duels]')){fill('status',statusBox());fill('calendar',calendar());}});
+ const boards=()=>'<div data-duels><h2>Rankingi Duels</h2><div data-duels-tabs></div><div data-duels-table aria-live="polite"></div><p class="duels-hint" data-duels-updated></p><div data-duels-profile aria-live="polite"></div></div>';
+ window.RawCraftDuelsPage={body,boards,data:()=>data};
 })();

@@ -38,7 +38,7 @@ export function parseDuels(input,now=Date.now()){
   return {label:text(input.label,80),state:input.state,online:input.players,opensAt:input.opensAt,endsAt:input.endsAt>input.opensAt?input.endsAt:0,edition:data.edition,fights:data.fights,categories,maps,classes,tiers,placements:whole(data.placements,100)?data.placements:DEFAULTS.placements,shop,tops,players,receivedAt:now};
 }
 
-export function createDuelsPage({db,key,now=Date.now}){
+export function createDuelsPage({db,key,now=Date.now,onMode=()=>{},hidden=()=>false}){
   db.exec('CREATE TABLE IF NOT EXISTS mode_pages (mode TEXT PRIMARY KEY, body TEXT NOT NULL, received_at INTEGER NOT NULL)');
   const expected=key?'Bearer '+bridgeToken(key):null;let page=null;
   try{const row=db.prepare('SELECT body,received_at FROM mode_pages WHERE mode=?').get(MODE);if(row)page=parseDuels(JSON.parse(row.body),row.received_at);}catch{page=null;}
@@ -64,12 +64,12 @@ export function createDuelsPage({db,key,now=Date.now}){
       if(req.method!=='POST'){reply(405,{error:'Niedozwolona metoda.'});return true;}
       if(!expected||!equalSecret(req.headers.authorization,expected)||req.headers.origin){reply(401,{error:'Brak dostępu.'});return true;}
       try{const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>LIMIT)throw Error();chunks.push(chunk);}const input=JSON.parse(Buffer.concat(chunks).toString('utf8'));
-        // Inne tryby nie mają jeszcze swojej podstrony: to nie jest błąd.
-        if(input?.mode===MODE)accept(input);else need(typeof input?.mode==='string');reply(200,{version:1});
+        need(typeof input?.mode==='string');onMode(input);if(input.mode===MODE&&input.data!==undefined)accept(input);reply(200,{version:1});
       }catch{reply(400,{error:'Niepoprawne dane.'});}
       return true;
     }
     if(!['GET','HEAD'].includes(req.method)){reply(405,{error:'Niedozwolona metoda.'});return true;}
+    if(hidden(MODE)){reply(404,{error:'Nie ma takiego trybu.'});return true;}
     if(path==='/api/duels'){reply(200,view(),'public, max-age=20');return true;}
     const found=player(new URL(req.url,'http://localhost').searchParams.get('nick')||'');
     if(found)reply(200,found,'public, max-age=20');else reply(404,{error:page?'Nie ma tego gracza na listach. Profil pojawi się po kilku walkach.':'Rankingi pojawią się, gdy ruszy tryb Duels.'});

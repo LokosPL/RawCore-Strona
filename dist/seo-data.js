@@ -2,13 +2,17 @@
 ((root)=>{
  'use strict';
  const origin='https://www.rawcraft.pl',image=origin+'/assets/rawcraft-social-v1.png';
- const routes=['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/plan','/duels','/voicechat','/polityka-prywatnosci'];
+ const routes=['/','/sklep','/regulamin','/faq','/kontakt','/aktualnosci','/tryby','/survival','/rankingi','/pomoc','/plan','/duels','/voicechat','/polityka-prywatnosci'];
  const pages={
   '/':{key:'home',label:'Strona główna',title:'RawCraft.pl — serwer Minecraft | Survival i ekonomia',description:'Oficjalna strona serwera Minecraft RawCraft. Survival, ekonomia, wydarzenia i aktualności. Dołącz do społeczności i odkryj swój świat na RawCraft.pl.'},
   '/sklep':{key:'shop',label:'Sklep',title:'Sklep RawCraft.pl — doładowania portfela Minecraft',description:'Doładuj portfel gracza RawCraft i wykorzystaj środki w grze. Wybierz kwotę doładowania i sprawdź dostępny bonus.'},
   '/regulamin':{key:'rules',label:'Regulamin',title:'Regulamin serwera Minecraft — RawCraft.pl',description:'Regulamin RawCraft.pl: zasady gry, korzystania ze strony i doładowań portfela. Zapoznaj się z zasadami społeczności serwera Minecraft.'},
   '/faq':{key:'faq',label:'FAQ',title:'FAQ — pytania i odpowiedzi o RawCraft.pl',description:'Jak dołączyć do RawCraft? Sprawdź odpowiedzi na pytania o serwer Minecraft, logowanie, portfel gracza i doładowania.'},
   '/kontakt':{key:'contact',label:'Kontakt',title:'Kontakt z administracją serwera — RawCraft.pl',description:'Skontaktuj się z administracją RawCraft na Discordzie. Uzyskaj pomoc w sprawach serwera Minecraft, konta gracza i doładowań portfela.'},
+  '/tryby':{key:'modes',label:'Tryby',title:'Tryby gry na RawCraft.pl — Survival, Duels i kolejne',description:'Wszystkie tryby serwera Minecraft RawCraft: które są otwarte, ilu graczy gra teraz, jaka trwa edycja i kiedy startują nowe.'},
+  '/survival':{key:'survival',label:'Survival',title:'RawCraft Survival — działki, Otchłań i ekonomia',description:'RawCraft Survival: własna działka z ulepszeniami, Otchłań i End, zlecenia, wydarzenia, skrzynie, przepustka edycyjna i rankingi na serwerze Minecraft.'},
+  '/rankingi':{key:'rankings',label:'Rankingi',title:'Rankingi graczy RawCraft.pl — Survival i Duels',description:'Najlepsi gracze serwera RawCraft: działki, pieniądze, walki i odkrywcy Survivala, rankingi Duels oraz podium portfela.'},
+  '/pomoc':{key:'help',label:'Pomoc techniczna',title:'Pomoc techniczna — RawCraft.pl',description:'Nie możesz wejść na serwer, nie działa logowanie albo nie doszło doładowanie? Sprawdź, co zrobić krok po kroku.'},
   '/plan':{key:'plan',label:'Plan wydarzeń',title:'Plan wydarzeń na 7 dni — RawCraft.pl',description:'Plan wydarzeń serwera RawCraft: wydarzenia, noce zleceń, rotacje i boosty skupu oraz Otchłań na najbliższy tydzień.'},
   '/duels':{key:'duels',label:'Duels',title:'RawCraft Duels — pojedynki 1v1 i 2v2 w Minecraft',description:'RawCraft Duels: pojedynki 1v1 i 2v2 w jedenastu kategoriach, także Sumo i Creeper, klasy i ranking. Sprawdź najlepszych graczy, profile i terminy edycji.'},
   '/voicechat':{key:'voicechat',label:'Voicechat',title:'Voicechat — mod do rozmów głosem na RawCraft.pl',description:'Pobierz moda Simple Voice Chat na Minecraft od 1.21.6 do najnowszej wersji i zainstaluj go w 5 minut. Rozmawiaj głosem z graczami na RawCraft.'},
