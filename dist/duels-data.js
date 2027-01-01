@@ -12,7 +12,9 @@
   {"id":"netherite","title":"Netherite","about":"Netheryt i mikstury. Pilnuj leczenia i efektów.","open":true},
   {"id":"bow","title":"Bow","about":"Walka z dystansu. Chowaj się, celuj i nie stój w miejscu.","open":true},
   {"id":"smp","title":"SMP PvP","about":"Jak na serwerze survival: miecz, topór, tarcza, perły i pajęczyny.","open":true},
-  {"id":"klasy","title":"Klasy","about":"Każda klasa ma swój zestaw i umiejętność. Wybierz styl, który Ci pasuje.","open":true}
+  {"id":"klasy","title":"Klasy","about":"Każda klasa ma swój zestaw i umiejętność. Wybierz styl, który Ci pasuje.","open":true},
+  {"id":"sumo","title":"Sumo","about":"Same pięści, bez zbroi. Wypchnij rywala z areny. Wygrywa, kto pierwszy weźmie 2 rundy.","open":true},
+  {"id":"creeper","title":"Creeper","about":"Stawiaj creepery i odbijaj je mieczem w rywala. Przed wybuchem chroni tarcza i bruk.","open":true}
  ],
  maps:[
   {"id":"cytadela","title":"Zaginiona Cytadela","about":"Dziedziniec zamku, który odzyskał las. Osłony przy studni i na murach.","open":true},
@@ -22,7 +24,10 @@
   {"id":"pradawni","title":"Miasto Pradawnych","about":"Ruiny pod ziemią przy świetle dusz. Brama w środku dzieli pole walki, przejdziesz przez nią i obok niej.","open":true},
   {"id":"tytani","title":"Pustynia Tytanów","about":"Kości giganta przed złotym miastem. Dużo miejsca, a żebra i ruiny dają osłonę przed łukiem.","open":true},
   {"id":"obloki","title":"Kraina Obłoków","about":"Wyspy nad chmurami połączone mostami. Kto spadnie, ten przegrywa, więc uważaj na odrzut.","open":true},
-  {"id":"krysztal","title":"Kryształowa Otchłań","about":"Jaskinia świecących kryształów. Równe dno i obsydian w środku, dobre miejsce na Crystal PvP.","open":true}
+  {"id":"krysztal","title":"Kryształowa Otchłań","about":"Jaskinia świecących kryształów. Równe dno i obsydian w środku, dobre miejsce na Crystal PvP.","open":true},
+  {"id":"dojo","title":"Dojo Świtu","about":"Sumo nad stawem. Ring ze słomianą krawędzią, a dookoła kwitną wiśnie.","open":true},
+  {"id":"wulkan","title":"Serce Wulkanu","about":"Sumo na ośmiokątnej płycie nad jeziorem lawy, we wnętrzu wulkanu.","open":true},
+  {"id":"kra","title":"Lodowa Kra","about":"Sumo na krze. Środek jest ze śniegu, a brzeg z lodu, więc na krawędzi się ślizgasz.","open":true}
  ],
  classes:[
   {"id":"wojownik","title":"Wojownik","about":"Równy we wszystkim. Dobry na początek.","ability":"Okrzyk bojowy","effect":"Szybkość I na 5 s","level":0,"price":0},
