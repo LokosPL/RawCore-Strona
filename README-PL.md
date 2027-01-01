@@ -23,6 +23,10 @@ Do odtworzenia produkcji potrzebna jest własna konfiguracja `.env`. Archiwum za
 
 Adres `/voicechat`, a z gry `/voicechat?wersja=26.3&silnik=fabric`. Lista plików moda Simple Voice Chat jest w `dist/voicechat-data.js` i działa także bez internetu. Serwer strony (`backend/voicechat.mjs`, adres `/api/voicechat`) co 3 godziny pyta Modrinth o nowe pliki i nowe wersje gry. Pobieranie prowadzi zawsze do Modrinth: licencja moda nie pozwala trzymać plików u nas. Testy: `npm test`.
 
+## Podstrona Duels
+
+Adres `/duels` (także `/duels?ranking=sword&sklad=2v2` i `/duels?gracz=Nick`). Serwer Duels co minutę wysyła rankingi, mapy, klasy, cennik i profile do Lobby, a Lobby przesyła je kluczem mostu na `/api/core-bridge/modes`. Strona sprawdza każde pole (`backend/duels.mjs`), zapamiętuje ostatnie dane w bazie (tabela `mode_pages`) i podaje je na `/api/duels` oraz `/api/duels/gracz?nick=`. Zakładka w menu pojawia się sama, gdy tryb pierwszy raz się zgłosi; wcześniej podstrona działa pod swoim adresem i pisze, że tryb jest w przygotowaniu. Terminy edycji pochodzą z RAWCRAFT Control. Wpis w Aktualnościach, który ma w tytule albo kategorii słowo „Duels”, pokaże się też na tej podstronie. Obrazki map i ikon leżą w `dist/assets/duels`, a opisy na czas przed pierwszym startem w `dist/duels-data.js`.
+
 ## Potwierdzenia doładowań na e-mail
 
 Po każdej wpłacie strona wysyła kupującemu potwierdzenie umowy z jego oświadczeniami i regulaminem w załączniku (`backend/topup-mail.mjs`). To warunek z ustawy o prawach konsumenta: bez potwierdzenia kupujący zachowuje 14 dni na odstąpienie od umowy, nawet gdy regulamin mówi o braku zwrotów.

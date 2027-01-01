@@ -12,6 +12,7 @@ import { createPanelNews } from './backend/panel-news.mjs';
 import { createNewsNudge } from './backend/news-nudge.mjs';
 import { createVoiceDownloads } from './backend/voicechat.mjs';
 import { createDiscordInvite } from './backend/discord-invite.mjs';
+import { createDuelsPage } from './backend/duels.mjs';
 const root = resolve('dist');
 const port = Number(process.env.PORT || 3214);
 const db = openStore(process.env.DATABASE_PATH || 'data/rawcraft.sqlite');
@@ -29,6 +30,7 @@ const discordInvite=createDiscordInvite({db,fallback:configuration.discordUrl||'
 const bridge=transport==='bridge'?createCoreBridge({key:process.env.CORE_API_KEY,onDiscord:discordInvite.accept}):null;
 const panelNews=createPanelNews({db,content,key:process.env.CORE_API_KEY});
 const voiceDownloads=createVoiceDownloads();
+const duelsPage=createDuelsPage({db,key:process.env.CORE_API_KEY});
 const newsNudge=createNewsNudge({db,content,key:process.env.CORE_API_KEY});
 const api = createApi({ db, catalog: configuration.products, topupSettings: configuration.topup, legalSettings: configuration.legal, bridge, content, assets });
 const server = http.createServer(async (req,res) => {
@@ -37,13 +39,14 @@ const server = http.createServer(async (req,res) => {
   if (await panelNews(req,res)) return;
   if (await newsNudge(req,res)) return;
   if (await voiceDownloads.handle(req,res)) return;
+  if (await duelsPage.handle(req,res)) return;
   const adminPage=await api.adminPage(req,res);
   if(adminPage){if(adminPage==='allowed')serveSite(req,res,root,seo,true);return;}
   if (await api(req, res)) return;
   if(new URL(req.url,'http://localhost').pathname==='/content-data.js'){
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'}).end();return;}
     const data=JSON.stringify(content.publicContent()).replace(/[<>&\u2028\u2029]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
-    res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:'window.RAWCRAFT_PUBLIC_CONTENT='+data+';');return;
+    res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:'window.RAWCRAFT_PUBLIC_CONTENT='+data+';window.RAWCRAFT_DUELS='+duelsPage.open+';');return;
   }
   serveSite(req,res,root,seo);
 });
