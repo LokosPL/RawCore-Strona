@@ -18,7 +18,7 @@ async function call(page,{url,method='GET',body,auth,origin}){
 
 test('przed pierwszymi danymi strona pokazuje, co będzie w trybie',async()=>{
   const page=createDuelsPage({db:new DatabaseSync(':memory:'),key}),answer=await call(page,{url:'/api/duels'});
-  assert.equal(page.open,false);assert.equal(answer.status,200);assert.equal(answer.value.status,'soon');assert.equal(answer.value.maps.length,11);assert.equal(answer.value.categories.length,11);assert.equal((await call(page,{url:'/api/duels/gracz?nick=Jan'})).status,404);assert.equal((await call(page,{url:'/inne'})).handled,false);
+  assert.equal(page.open,false);assert.equal(answer.status,200);assert.equal(answer.value.status,'soon');assert.equal(answer.value.maps.length,19);assert.equal(answer.value.categories.length,17);assert.equal((await call(page,{url:'/api/duels/gracz?nick=Jan'})).status,404);assert.equal((await call(page,{url:'/inne'})).handled,false);
 });
 test('dane przyjmujemy tylko z kluczem mostu i zostają po restarcie',async()=>{
   const db=new DatabaseSync(':memory:');let time=1767300000000;const page=createDuelsPage({db,key,now:()=>time}),auth='Bearer '+bridgeToken(key),url='/api/core-bridge/modes',method='POST';

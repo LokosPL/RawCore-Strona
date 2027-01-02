@@ -101,3 +101,6 @@
 @media(max-width:680px){.duels-section{padding:22px 18px}.duels-top{grid-template-columns:minmax(0,1fr);padding:22px 18px}.duels-mascot{display:none}.duels-maps{grid-template-columns:minmax(0,1fr)}.duels-profile dl{grid-template-columns:repeat(2,minmax(0,1fr))}.duels-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.duels-table th,.duels-table td{padding:9px 8px}.duels-table td:first-child{width:auto}.duels-tier{font-size:0;gap:0}.duels-table th small,.duels-table td strong+small{display:none}}
 @media(prefers-reduced-motion:reduce){.duels-tabs button{transition:none}}
 @media(max-width:480px){.duels-table th:last-child,.duels-table td:last-child{display:none}}
+
+.duels-crate{display:flex;gap:26px;align-items:center}.duels-crate>img{width:200px;height:200px;object-fit:contain;flex:none}.duels-crate>div{min-width:0}.duels-crate>div>p:last-child{margin:14px 0 0}
+@media(max-width:760px){.duels-crate{flex-direction:column;align-items:flex-start}.duels-crate>img{width:140px;height:140px;align-self:center}}

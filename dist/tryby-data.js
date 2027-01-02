@@ -4,10 +4,10 @@
  'use strict';
  const modes={
   survival:{art:'survival',page:'/survival',about:'Zajmij działkę, rozwijaj ją z ekipą, zarabiaj i wyprawiaj się do Otchłani po najlepszy łup.',tags:['Działki','Otchłań','Ekonomia']},
-  duels:{art:'duels',page:'/duels',about:'Pojedynki 1v1 i 2v2 z rankingiem. Obie strony mają zawsze ten sam zestaw.',tags:['1v1 i 2v2','Ranking ELO','Klasy']}
+  duels:{art:'duels',page:'/duels',about:'Pojedynki, SkyWars i walki na elytrach. Graj 1v1, 2v2 albo w ośmiu, każdy na każdego.',tags:['1v1, 2v2 i FFA','SkyWars','Skrzydła','Ranking']}
  };
  const states={
-  PUBLICZNY:{title:'Otwarty',tone:'on',text:'Wejdź na serwer i wybierz ten tryb w kompasie Lobby.'},
+  PUBLICZNY:{title:'Otwarty',tone:'on',text:'Wejdź na sieć i wybierz ten tryb w kompasie Lobby.'},
   PRZYGOTOWANIA:{title:'W przygotowaniu',tone:'wait',text:'Jeszcze nie ma startu. Termin podamy tutaj i na Discordzie.'},
   BETA:{title:'Beta',tone:'wait',text:'Na razie wchodzą tylko testerzy.'},
   PRZERWA:{title:'Przerwa techniczna',tone:'off',text:'Zaraz wracamy. Poczekaj w Lobby.'},
@@ -43,7 +43,7 @@
   ['Doładowanie nie doszło',['Środki zwykle są w portfelu po kilku minutach od wpłaty.','Zaloguj się na stronie i otwórz profil. Przy zamówieniu zobaczysz, co się z nim dzieje.','Nadal nic? Napisz na Discordzie i podaj nick oraz numer zamówienia. Nie wysyłaj danych karty ani hasła do banku.']],
   ['Nie widzę ikon i modeli serwera',['Przy wejściu zgódź się na paczkę zasobów.','Kliknęło Ci się „Nie”? Na liście serwerów wybierz Edytuj i ustaw Paczki zasobów: Włączone.','Wejdź na serwer jeszcze raz.']],
   ['Nie słychać czatu głosowego',['Potrzebujesz moda Simple Voice Chat w wersji dla swojej gry. Instrukcja jest na stronie Czat głosowy.','W grze naciśnij V i sprawdź, czy mikrofon jest dobrze wybrany.','Głos działa na trybach, a nie w Lobby.']],
-  ['Zgubiły się moje przedmioty',['Po śmierci rzeczy są w główce w miejscu, gdzie zginąłeś.','Sprawdź też /odbierz. Trafia tam wszystko, czego serwer nie mógł Ci dać od razu.','Jeśli to błąd, zapisz godzinę i miejsce, a potem wpisz /helpop.']]
+  ['Zgubiły się moje przedmioty',['Na Survivalu po śmierci rzeczy są w główce w miejscu, gdzie zginąłeś. W Duels niczego nie tracisz.','Sprawdź też /odbierz. Trafia tam wszystko, czego serwer nie mógł Ci dać od razu.','Jeśli to błąd, zapisz godzinę i miejsce, a potem wpisz /helpop.']]
  ];
  root.RawCraftModes={modes,states,unknown,survival,shop,help};
 })(typeof window==='object'?window:globalThis);

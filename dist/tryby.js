@@ -16,6 +16,8 @@
  const state=mode=>live()&&Object.hasOwn(base.states,mode.access)?base.states[mode.access]:base.unknown;
  const players=n=>n===1?'1 gracz':number.format(n)+(n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?' gracze':' graczy');
  function left(at){let s=Math.max(0,Math.floor((at-Date.now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d} d ${h} h ${m} min`:h?`${h} h ${m} min ${s%60} s`:`${m} min ${s%60} s`;}
+ /** Ile trwa edycja: pelne dni, a pierwszego dnia godziny. */
+ const lasting=ms=>{const d=Math.floor(ms/86400000),h=Math.max(1,Math.floor(ms/3600000));return d>=1?d===1?'1 dzień':number.format(d)+' dni':h===1?'1 godzinę':h+(h%10>=2&&h%10<=4&&(h<12||h>14)?' godziny':' godzin');};
  const clock=at=>`<b data-mode-clock="${at}">${left(at)}</b>`;
  /** Co gracz ma wiedziec w jednym zdaniu. */
  function line(mode){
@@ -25,10 +27,15 @@
   return safe(known.text);
  }
  const badge=mode=>{const s=state(mode);return `<span class="mode-badge mode-badge--${s.tone}">${safe(s.title)}</span>`;};
+ /** Od kiedy trwa edycja i kiedy sie skonczy; gdy konca nie ustalono, mowimy to wprost. */
+ function term(mode){
+  const now=Date.now(),rows=[];
+  if(mode.opensAt>now&&mode.access!=='PUBLICZNY')rows.push(['Start za',clock(mode.opensAt)]);else if(mode.startedAt)rows.push(['Trwa od',safe(new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',day:'numeric',month:'long'}).format(mode.startedAt))],['Trwa już',lasting(now-mode.startedAt)]);
+  if(mode.endsAt>now)rows.push(['Koniec za',clock(mode.endsAt)]);else if(mode.startedAt&&mode.access==='PUBLICZNY')rows.push(['Koniec edycji','bez daty']);
+  return rows;
+ }
  function facts(mode){
-  const now=Date.now(),rows=[['Gracze',live()&&Number.isInteger(mode.players)?number.format(mode.players):'—'],['Edycja',mode.edition?'#'+mode.edition:'—']];
-  if(mode.opensAt>now&&mode.access!=='PUBLICZNY')rows.push(['Start za',clock(mode.opensAt)]);else if(mode.startedAt)rows.push(['Trwa od',safe(new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',day:'numeric',month:'long'}).format(mode.startedAt))]);
-  if(mode.endsAt>now)rows.push(['Koniec za',clock(mode.endsAt)]);
+  const rows=[['Gracze',live()&&Number.isInteger(mode.players)?number.format(mode.players):'—'],['Edycja',mode.edition?'#'+mode.edition:'—'],...term(mode)];
   return `<dl class="mode-facts">${rows.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
  }
  const art=(mode,eager=false)=>`<img src="assets/tryby/${info(mode).art}-v1.webp" alt="" width="1280" height="720"${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`;
@@ -106,7 +113,8 @@
  function draw(){
   foot();const page=document.querySelector('[data-modes-page]');if(page)fill(page,modesInner());
   for(const el of document.querySelectorAll('[data-mode-status]'))fill(el,statusBox(find(el.dataset.modeStatus)));
-  fill(document.querySelector('[data-modes-home]'),all().length?`<div class="section-mini-heading"><h2>Nasze tryby</h2><a class="text-button" href="/tryby">Wszystkie tryby ${arrow}</a></div><div class="mode-grid">${all().slice(0,3).map(card).join('')}</div>`:'');
+  fill(document.querySelector('[data-modes-home]'),all().length?`<div class="section-mini-heading"><h2>W co dziś grasz?</h2><a class="text-button" href="/tryby">Wszystkie tryby ${arrow}</a></div><div class="mode-grid">${all().slice(0,3).map(card).join('')}</div>`:'');
+  fill(document.querySelector('[data-hero-modes]'),all().slice(0,4).map(mode=>{const s=state(mode);return `<a href="${safe(info(mode).page)}" class="hero-mode hero-mode--${s.tone}"><i aria-hidden="true"></i><strong>${safe(mode.label.replace(/^RawCraft /,''))}</strong><small>${live()&&mode.access==='PUBLICZNY'&&Number.isInteger(mode.players)?players(mode.players):safe(s.title)}</small></a>`;}).join(''));
   fill(document.querySelector('[data-shop-modes]'),shopBody());
   for(const el of document.querySelectorAll('[data-duels-nav]'))el.hidden=feed.known?!find('duels'):!window.RAWCRAFT_DUELS;
  }
@@ -127,7 +135,7 @@
   if(picture){const dialog=document.querySelector('#modal'),content=document.querySelector('#modal-content');content.innerHTML=`<div class="dialog-content mode-view"><h2 id="modal-title">${safe(picture.dataset.title)}</h2><img src="assets/tryby/${safe(picture.dataset.modePicture)}-v1.webp" alt="${safe(picture.dataset.title)}" width="960" height="540"></div>`;if(!dialog.open)dialog.showModal();}
  });
  window.addEventListener('rawcraft:route-ready',()=>{draw();refresh();loadLists();});
- const status=id=>{const mode=find(id);if(!feed.known||!mode)return null;const s=state(mode);return {tone:s.tone==='none'?'off':s.tone,title:s.title,text:line(mode),players:live()?mode.players:null,edition:mode.edition};};
+ const status=id=>{const mode=find(id);if(!feed.known||!mode)return null;const s=state(mode);return {tone:s.tone==='none'?'off':s.tone,title:s.title,text:line(mode),players:live()?mode.players:null,edition:mode.edition,term:term(mode)};};
  window.RawCraftModesPage={status,modesBody,survivalBody,rankingsBody,helpBody,shopBody,find,known:()=>feed.known,get feed(){return feed;}};
  draw();
 })();

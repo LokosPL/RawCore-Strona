@@ -14,7 +14,13 @@
   {"id":"smp","title":"SMP PvP","about":"Jak na serwerze survival: miecz, topór, tarcza, perły i pajęczyny.","open":true},
   {"id":"klasy","title":"Klasy","about":"Każda klasa ma swój zestaw i umiejętność. Wybierz styl, który Ci pasuje.","open":true},
   {"id":"sumo","title":"Sumo","about":"Same pięści, bez zbroi. Wypchnij rywala z areny. Wygrywa, kto pierwszy weźmie 2 rundy.","open":true},
-  {"id":"creeper","title":"Creeper","about":"Stawiaj creepery i odbijaj je mieczem w rywala. Przed wybuchem chroni tarcza i bruk.","open":true}
+  {"id":"creeper","title":"Creeper","about":"Stawiaj creepery i odbijaj je mieczem w rywala. Przed wybuchem chroni tarcza i bruk.","open":true},
+  {"id":"skywars","title":"SkyWars","about":"Wyspy w chmurach. Otwieraj skrzynie, buduj mosty i zostań ostatni.","open":true},
+  {"id":"elytra","title":"Skrzydła","about":"Walka w locie: elytra, rakiety, łuk i miecz nad miastem w chmurach.","open":true},
+  {"id":"wyscig","title":"Wyścig","about":"Leć na elytrze przez złote pierścienie. Kto pierwszy przeleci ostatni, wygrywa.","open":true},
+  {"id":"spleef","title":"Spleef","about":"Wykop śnieg spod nóg rywala. Nikt nie traci życia, ale kto spadnie, odpada.","open":true},
+  {"id":"mace","title":"Mace","about":"Buzdygan i ładunki wiatru. Im wyżej wyskoczysz, tym mocniej uderzysz.","open":true},
+  {"id":"mosty","title":"Mosty","about":"Przejdź mostem i wskocz do bramki rywala. Wygrywa, kto pierwszy zdobędzie 3 punkty.","open":true}
  ],
  maps:[
   {"id":"cytadela","title":"Zaginiona Cytadela","about":"Dziedziniec zamku, który odzyskał las. Osłony przy studni i na murach.","open":true},
@@ -27,7 +33,15 @@
   {"id":"krysztal","title":"Kryształowa Otchłań","about":"Jaskinia świecących kryształów. Równe dno i obsydian w środku, dobre miejsce na Crystal PvP.","open":true},
   {"id":"dojo","title":"Dojo Świtu","about":"Sumo nad stawem. Ring ze słomianą krawędzią, a dookoła kwitną wiśnie.","open":true},
   {"id":"wulkan","title":"Serce Wulkanu","about":"Sumo na ośmiokątnej płycie nad jeziorem lawy, we wnętrzu wulkanu.","open":true},
-  {"id":"kra","title":"Lodowa Kra","about":"Sumo na krze. Środek jest ze śniegu, a brzeg z lodu, więc na krawędzi się ślizgasz.","open":true}
+  {"id":"kra","title":"Lodowa Kra","about":"Sumo na krze. Środek jest ze śniegu, a brzeg z lodu, więc na krawędzi się ślizgasz.","open":true},
+  {"id":"archipelag","title":"Archipelag","about":"Osiem wysp z domkami i wielka wyspa z latarnią pośrodku.","open":true},
+  {"id":"pustka","title":"Ruiny Pustki","about":"Wyspy z kamienia Kresu, purpurowe wieże i portal pośrodku.","open":true},
+  {"id":"wieze","title":"Podniebne Wieże","about":"Osiem wież nad doliną, latające wyspy i łuki, przez które można przelecieć.","open":true},
+  {"id":"przelecz","title":"Przełęcz Smoka","about":"Trasa z pierścieniami dookoła gór i do świątyni w środku doliny.","open":true},
+  {"id":"lodowiec","title":"Śnieżna Wieża","about":"Trzy piętra śniegu w lodowej wieży. Pod ostatnim jest przepaść.","open":true},
+  {"id":"mosty","title":"Most Dwóch Królestw","about":"Dwie twierdze nad przepaścią i jeden most. Bramka rywala jest za jego murem.","open":true},
+  {"id":"dolina","title":"Dolina Królów","about":"Wielka pustynna dolina: ruiny miasta, oaza i posągi królów. Dużo miejsca na manewry.","open":true},
+  {"id":"bastion","title":"Nocny Bastion","about":"Obozy dwóch armii, fosa i rozbity bastion na środku. Walka przy pochodniach.","open":true}
  ],
  classes:[
   {"id":"wojownik","title":"Wojownik","about":"Równy we wszystkim. Dobry na początek.","ability":"Okrzyk bojowy","effect":"Szybkość I na 5 s","level":0,"price":0},

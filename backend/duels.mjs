@@ -21,8 +21,8 @@ const identified=(value,max,read)=>{const seen=new Set();return list(value,max,o
 export function parseDuels(input,now=Date.now()){
   need(input&&input.version===1&&input.mode===MODE&&STATES.has(input.state)&&whole(input.players,100000)&&whole(input.opensAt)&&whole(input.endsAt)&&input.data&&typeof input.data==='object');
   const data=input.data;need(data.version===1&&whole(data.edition,100000)&&data.edition>0&&whole(data.fights,100000));
-  const categories=data.categories===undefined?DEFAULTS.categories:identified(data.categories,16,one=>({title:text(one.title,32),about:text(one.about,200),open:one.open!==false}));
-  const maps=data.maps===undefined?DEFAULTS.maps:identified(data.maps,40,one=>({title:text(one.title,48),about:text(one.about,240),open:one.open!==false}));
+  const categories=data.categories===undefined?DEFAULTS.categories:identified(data.categories,40,one=>({title:text(one.title,32),about:text(one.about,200),open:one.open!==false}));
+  const maps=data.maps===undefined?DEFAULTS.maps:identified(data.maps,80,one=>({title:text(one.title,48),about:text(one.about,240),open:one.open!==false}));
   const classes=data.classes===undefined?DEFAULTS.classes:identified(data.classes,24,one=>{need(whole(one.level,1000)&&whole(one.price,1e9));return {title:text(one.title,32),about:text(one.about,200),ability:text(one.ability,40),effect:text(one.effect,120),level:one.level,price:one.price};});
   const tiers=data.tiers===undefined?DEFAULTS.tiers:identified(data.tiers,16,one=>{need(whole(one.from,100000));return {title:text(one.title,32),from:one.from};});need(tiers.length>0&&tiers[0].from===0);
   let shop=DEFAULTS.shop;if(data.shop!==undefined){need(whole(data.shop?.pass,1e6));shop={pass:data.shop.pass,ranks:identified(data.shop.ranks,8,one=>{need(whole(one.week,1e6)&&whole(one.edition,1e6)&&whole(one.passDiscount,100));return {title:text(one.title,32),week:one.week,edition:one.edition,passDiscount:one.passDiscount};})};}

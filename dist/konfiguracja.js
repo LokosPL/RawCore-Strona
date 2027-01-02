@@ -38,19 +38,19 @@ Dołącz do społeczności RawCraft na Discordzie i bądź na bieżąco z wydarz
   // STRONA GŁÓWNA — znaki | rozdzielają tryby; Enter tworzy nową linię opisu.
   strona_glowna: {
     powitanie: "WITAJ NA SERWERZE",
-    tryby: "PRZETRWANIE | EKONOMIA | SPOŁECZNOŚĆ",
-    naglowek: ["Zbuduj swoją", "historię na RawCraft"],
-    wyroznij: "historię",
+    tryby: "SURVIVAL | DUELS | KOLEJNE TRYBY",
+    naglowek: ["Twoja sieć", "serwerów Minecraft"],
+    wyroznij: "serwerów",
     opis: `
-Survival, ekonomia i własne miejsce na serwerze.
-Dołącz do społeczności RawCraft i zacznij swoją przygodę już dziś!
+Buduj na Survivalu, walcz w Duels i wracaj po nowe tryby.
+Jedno konto, jeden portfel i jedna ekipa na całej sieci.
 `,
     napis_przycisku: "Dołącz do Discorda",
     zalety: [
       {
         ikona: "piorun",
-        tytul: "Stabilny serwer",
-        opis: "Bez lagów i przerw"
+        tytul: "Osobne serwery",
+        opis: "Każdy tryb działa na swoim"
       },
       {
         ikona: "tarcza",
@@ -60,12 +60,12 @@ Dołącz do społeczności RawCraft i zacznij swoją przygodę już dziś!
       {
         ikona: "gracze",
         tytul: "Aktywna społeczność",
-        opis: "Zawsze ktoś online"
+        opis: "Wspólny czat i Discord"
       },
       {
         ikona: "diament",
-        tytul: "Unikalne systemy",
-        opis: "Survival, Economy, Customy"
+        tytul: "Różne tryby",
+        opis: "Survival, Duels i kolejne"
       }
     ]
   },
@@ -584,8 +584,19 @@ W przypadku skutecznego odstąpienia RAWCRAFT rozliczy zakup i niewykorzystane s
       "odpowiedz": "Na Minecraft Java Edition od wersji 1.21.6 do 26.4.1. Najlepiej graj na najnowszej. Wersję wybierzesz w launcherze, obok przycisku „Graj”."
     },
     {
+      "dzial": "Pierwsze kroki",
+      "pytanie": "Jakie tryby ma RawCraft?",
+      "odpowiedz": "RawCraft to sieć serwerów. Na Survivalu masz działkę, ekipę, Otchłań i ekonomię. W Duels walczysz 1v1, 2v2 albo każdy na każdego, także w SkyWars i na elytrach. Wszystkie tryby, ich stan i terminy edycji zobaczysz na stronie Tryby. Do gry wchodzisz z kompasu w Lobby."
+    },
+    {
+      "dzial": "Pierwsze kroki",
+      "pytanie": "Co jest wspólne dla wszystkich trybów?",
+      "odpowiedz": "Konto, portfel w złotówkach, RawCoins, znajomi na czacie prywatnym, skrzynka /mailbox i Discord. Pieniądze z gry, rangi płatne, karnet i rankingi każdy tryb ma własne, więc nikt nie przenosi przewagi z jednego trybu do drugiego."
+    },
+    {
+      "dzial": "Pierwsze kroki",
       "pytanie": "Czy mogę rozmawiać głosem z innymi graczami?",
-      "odpowiedz": "Tak, na Survivalu. Potrzebujesz darmowego moda Simple Voice Chat. Plik dla swojej wersji gry i instrukcję krok po kroku znajdziesz na stronie Czat głosowy. Link jest na dole strony. Bez moda grasz normalnie, tylko nie słyszysz rozmów."
+      "odpowiedz": "Tak, na Survivalu i w Duels. Potrzebujesz darmowego moda Simple Voice Chat. Plik dla swojej wersji gry i instrukcję krok po kroku znajdziesz na stronie Czat głosowy. Link jest na dole strony. Bez moda grasz normalnie, tylko nie słyszysz rozmów."
     },
     {
       "dzial": "Pierwsze kroki",
@@ -669,8 +680,8 @@ W przypadku skutecznego odstąpienia RAWCRAFT rozliczy zakup i niewykorzystane s
     },
     {
       "dzial": "Pomoc i społeczność",
-      "pytanie": "Gdzie sprawdzę wydarzenia na serwerze?",
-      "odpowiedz": "Na stronie głównej otwórz kafelek „Wydarzenia”, aby zobaczyć terminarz. W grze wpisz /wydarzenia. Przy wydarzeniu sprawdzisz dostępne terminy i jego aktualny stan."
+      "pytanie": "Gdzie sprawdzę wydarzenia na Survivalu?",
+      "odpowiedz": "Na stronie głównej otwórz kafelek „Wydarzenia”, aby zobaczyć terminarz. Na Survivalu wpisz /wydarzenia. Przy wydarzeniu sprawdzisz dostępne terminy i jego aktualny stan."
     },
     {
       "dzial": "Pomoc i społeczność",
