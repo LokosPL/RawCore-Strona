@@ -586,7 +586,7 @@ W przypadku skutecznego odstąpienia RAWCRAFT rozliczy zakup i niewykorzystane s
     {
       "dzial": "Pierwsze kroki",
       "pytanie": "Jakie tryby ma RawCraft?",
-      "odpowiedz": "RawCraft to sieć serwerów. Na Survivalu masz działkę, ekipę, Otchłań i ekonomię. W Duels walczysz 1v1, 2v2 albo każdy na każdego, także w SkyWars i na elytrach. Wszystkie tryby, ich stan i terminy edycji zobaczysz na stronie Tryby. Do gry wchodzisz z kompasu w Lobby."
+      "odpowiedz": "RawCraft to sieć serwerów. Na Survivalu masz działkę, ekipę, Otchłań i ekonomię. W Duels walczysz 1v1, 2v2 albo każdy na każdego, także w SkyWars, Spleefie i wyścigu na elytrach. Wszystkie tryby, ich stan i terminy edycji zobaczysz na stronie Tryby. Do gry wchodzisz z kompasu w Lobby."
     },
     {
       "dzial": "Pierwsze kroki",

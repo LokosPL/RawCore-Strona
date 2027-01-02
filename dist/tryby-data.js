@@ -4,7 +4,7 @@
  'use strict';
  const modes={
   survival:{art:'survival',page:'/survival',about:'Zajmij działkę, rozwijaj ją z ekipą, zarabiaj i wyprawiaj się do Otchłani po najlepszy łup.',tags:['Działki','Otchłań','Ekonomia']},
-  duels:{art:'duels',page:'/duels',about:'Pojedynki, SkyWars i walki na elytrach. Graj 1v1, 2v2 albo w ośmiu, każdy na każdego.',tags:['1v1, 2v2 i FFA','SkyWars','Skrzydła','Ranking']}
+  duels:{art:'duels',page:'/duels',about:'Pojedynki, SkyWars i wyścigi na elytrach. Graj 1v1, 2v2 albo w ośmiu, każdy na każdego.',tags:['1v1, 2v2 i FFA','SkyWars','Wyścig','Ranking']}
  };
  const states={
   PUBLICZNY:{title:'Otwarty',tone:'on',text:'Wejdź na sieć i wybierz ten tryb w kompasie Lobby.'},

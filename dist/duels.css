@@ -69,6 +69,7 @@
 .duels-ratings img{width:30px;height:30px}
 .duels-cards{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .duels-cards--four{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.duels-cards--three{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .duels-cards li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid #27313c;border-radius:10px;background:#0b1117}
 .duels-cards img{width:56px;height:56px;object-fit:contain;flex-shrink:0}
 .duels-cards strong{font-size:15px}
